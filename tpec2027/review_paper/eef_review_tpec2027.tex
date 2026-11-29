@@ -19,8 +19,10 @@
 \definecolor{cellbg}{RGB}{243,241,239}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\lbl}{\fontsize{6}{7}\selectfont}   % smallest label size in figures (6 pt)
 
 \begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
 
 \title{Supplying Inflexible AI Data Centers with Hourly Clean Energy: A Smart-Grid Review of Internal and External Flexibility}
 
@@ -31,7 +33,7 @@ Email: alnasser@tamu.edu, m-ehsani@tamu.edu}}
 \maketitle
 
 \begin{abstract}
-Artificial-intelligence (AI) data centers are large, nearly constant loads that must be supplied reliably and, increasingly, with clean energy matched hour by hour. This paper reviews how the literature reconciles these requirements. From a structured search of 1{,}365 records, 53 studies are analyzed across three research streams---the internal flexibility of data centers, clean-energy matching for large consumers, and demand-side flexibility in the power system---and placed in the smart-grid context, as distinct from microgrid solutions. We propose a positioning model that classifies the literature by the source of flexibility and its purpose, and we compare supply options on reliability, hourly clean supply, cost and grid impact. Three findings emerge. Internal flexibility, the field's dominant assumption, is small for AI facilities: about 6\% of facility power is immediately curtailable. Hourly matching relies on procured generation and storage, whose requirements grow non-linearly above about 80\%, or on the buyer's own flexibility. Demand flexibility from other loads is substantial---7.1--29.9~GW of industrial potential in Saudi Arabia by 2030---yet it is procured only by system operators for system services. The intersection, contracting the flexibility of other grid loads to deliver hourly clean supply to an inflexible data center, is unexplored. We define it as External Energy Flexibility and derive a research agenda.
+Artificial-intelligence (AI) data centers are large, nearly constant loads that must be supplied reliably, at least cost and with clean energy matched hour by hour, without congesting grids that are already strained by new large loads. A structured search of 1{,}365 records yields 53 studies across three streams---internal data-center flexibility, clean-energy matching and demand-side flexibility---and a supplementary search adds evidence on grid impact, cost and the reliability of flexibility. We propose a positioning model by source and purpose of flexibility, and score supply options and the closest studies on reliability, cost, hourly clean supply and grid impact. Internal flexibility is small for AI facilities (about 6\% of power is curtailable), and hourly matching relies on storage, whose requirements grow non-linearly above about 80\%, or on the buyer's own flexibility. Demand flexibility from other loads is substantial---7.1--29.9~GW of industrial potential in Saudi Arabia by 2030---yet it is procured only by system operators for system services. No study covers all four criteria together, and none contracts the flexibility of other grid loads to deliver hourly clean supply to an inflexible data center. We define this option as External Energy Flexibility and derive four research questions.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -41,12 +43,12 @@ AI data centers, smart grid, demand response, aggregation, hourly matching, 24/7
 \section{Introduction}
 Data centers used about 415~TWh, or 1.5\% of global electricity, in 2024, and their consumption is projected to more than double to about 945~TWh by 2030, with AI the main driver~\cite{r40}. In the United States they used 4.4\% of electricity in 2023 and may reach 6.7--12\% by 2028~\cite{r1}; Saudi Arabia's national strategy targets about 1.5~GW of data-center capacity by 2030~\cite{r52}, and a 1.5-GW AI campus announced for NEOM is described as net-zero yet will initially draw power from thermal plants~\cite{r53}. AI facilities draw power that is high and nearly constant: in a 155{,}410-GPU production trace, immediately curtailable load averaged only about 6\% of median facility power~\cite{r26}. Grid connections for such loads can take more than five years, driving some operators toward microgrids with dedicated generation~\cite{r28}.
 
-Three requirements frame how these loads should be supplied. They must be \emph{reliable}, with availability designed to tier standards~\cite{r41}. They must be \emph{clean in a credible way}: annual matching of renewable purchases to consumption overstates real mitigation~\cite{r12}, hourly (24/7) matching is needed for system-level reductions~\cite{r10,r11}, and carbon-accounting rules are being revised toward hourly matching~\cite{r50}. And they must be \emph{affordable}, without adding to already congested grids~\cite{r27,r28}.
+Three pillars and one constraint frame how these loads, here called data centers (DCs), should be supplied. They must be \emph{reliable}, with availability designed to tier standards~\cite{r41}. They must be \emph{clean in a credible way}: annual matching of renewable purchases to consumption overstates real mitigation~\cite{r12}, hourly (24/7) matching is needed for system-level reductions~\cite{r10,r11}, and carbon-accounting rules are being revised toward hourly matching~\cite{r50}. They must be \emph{affordable}. And they must not congest the grid: in the United States, projected data-center and cryptocurrency growth could raise 2030 power-sector emissions by up to 28\% and electricity prices by up to 57\% in some regions~\cite{r67}, and in Saudi Arabia the summer peak rose from 62.3~GW in 2020 to 74.8~GW in 2024~\cite{r23}.
 
-Existing reviews cover parts of this problem: data-center demand response~\cite{r3}, demand response and smart grids~\cite{r17,r57}, aggregators~\cite{r59}, renewable-storage sizing~\cite{r30} and data-center energy estimates~\cite{r29}. None examines how the three bodies of work combine to supply an \emph{inflexible} AI data center. This paper makes three contributions: (i) a structured review of 53 studies across three research streams, framed by smart-grid and microgrid concepts; (ii) a positioning model of the literature and a comparison of supply options against the three requirements and grid impact; and (iii) the identification of an unexplored option, External Energy Flexibility, with a research agenda. Section~II describes the method, Section~III the background, Section~IV the three streams, Section~V the synthesis, and Section~VI concludes.
+Existing reviews cover parts of this problem: data-center demand response~\cite{r3}, demand response and smart grids~\cite{r17,r57}, aggregators~\cite{r59}, renewable-storage sizing~\cite{r30} and data-center energy estimates~\cite{r29}. None examines how the three bodies of work combine to supply an \emph{inflexible} AI data center on all three pillars. This paper makes three contributions: (i) a structured review of 53 studies across three research streams, complemented by evidence on grid impact and cost and framed by smart-grid and microgrid concepts; (ii) a positioning model of the literature and a scoring of supply options and of the closest studies on reliability, cost, hourly clean supply and grid impact; and (iii) the identification of an unexplored option, External Energy Flexibility, with four research questions. Section~II describes the method, Section~III the background, Section~IV the three streams, Section~V the synthesis, and Section~VI concludes.
 
 \section{Review Method}
-Searches were run in November 2026 in Crossref, which indexes IEEE, Elsevier, Springer, ACM, IOP and MDPI publications, and in IEEE Xplore, Semantic Scholar and arXiv, for publications from 2010 to 2026 on seven themes (Fig.~\ref{fig:method}). Grey literature from the IEA, LBNL, KAPSARC, standards bodies and government agencies was added, as were earlier works found by backward citation tracking. Studies were included if they (i) addressed the supply or flexibility of data centers or other large loads; (ii) proposed or evaluated a means of hourly clean-energy matching; (iii) characterized demand-side flexibility or its procurement; or (iv) provided assessment methods or Saudi-specific evidence. Peer-reviewed work was preferred; preprints were kept only for recent evidence not yet in journals. Ten foundational smart-grid and microgrid references were added to frame the contribution. The field is recent: 25 of the 53 studies date from 2024--2026 (Fig.~\ref{fig:years}).
+Searches were run in November 2026 in Crossref, which indexes IEEE, Elsevier, Springer, ACM, IOP and MDPI publications, and in IEEE Xplore, Semantic Scholar and arXiv, for publications from 2010 to 2026 on seven themes (Fig.~\ref{fig:method}). Grey literature from the IEA, LBNL, KAPSARC, standards bodies and government agencies was added, as were earlier works found by backward citation tracking. Studies were included if they (i) addressed the supply or flexibility of data centers or other large loads; (ii) proposed or evaluated a means of hourly clean-energy matching; (iii) characterized demand-side flexibility or its procurement; or (iv) provided assessment methods or Saudi-specific evidence. Peer-reviewed work was preferred; preprints were kept only for recent evidence not yet in journals. Ten foundational smart-grid and microgrid references were added to frame the contribution. A supplementary search in late November 2026 (OpenAlex, Crossref) on the grid impact of large loads, the cost of supply options and the reliability and market design of flexibility added 26 sources, of which the most relevant are cited here. The field is recent: 29 of the 68 references date from 2024--2026.
 
 \begin{figure}[!t]
 \centering
@@ -54,34 +56,29 @@ Searches were run in November 2026 in Crossref, which indexes IEEE, Elsevier, Sp
   box/.style={draw=ink2, rounded corners=2pt, fill=white, align=center, minimum height=5.4mm, inner sep=2pt},
   side/.style={draw=ink2!50, rounded corners=2pt, fill=cellbg, align=left, inner sep=3pt, text width=33mm},
   arr/.style={-{Stealth[length=1.6mm]}, draw=ink2, thick}]
-\node[box, text width=40mm] (a) {Records identified: \textbf{1,365}\\[-1pt]{\tiny Crossref, IEEE Xplore, Semantic Scholar, arXiv}};
+\node[box, text width=40mm] (a) {Records identified: \textbf{1,365}\\[-1pt]{\lbl Crossref, IEEE Xplore, Semantic Scholar, arXiv}};
 \node[box, text width=40mm, below=3mm of a] (b) {Unique records screened: \textbf{1,217}};
 \node[box, text width=40mm, below=3mm of b] (c) {Retained after title/abstract: \textbf{$\approx$85}};
 \node[box, text width=40mm, below=3mm of c] (d) {Assessed in full text: \textbf{$\approx$45}};
-\node[box, text width=40mm, below=3mm of d, fill=maroonsoft, draw=maroon] (e) {\textbf{53 studies} analyzed\\[-1pt]{\tiny + grey literature and backward citations}};
-\node[box, text width=40mm, below=3mm of e] (f) {\textbf{63 references}\\[-1pt]{\tiny + 10 smart-grid and microgrid foundations}};
+\node[box, text width=40mm, below=3mm of d, fill=maroonsoft, draw=maroon] (e) {\textbf{53 studies} analyzed\\[-1pt]{\lbl + grey literature and backward citations}};
+\node[box, text width=40mm, below=3mm of e] (f) {\textbf{68 references}\\[-1pt]{\lbl + 10 smart-grid foundations + supplementary search}};
 \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\u) -- (\v);
 \node[side, right=3mm of b.north east, anchor=north west] (t) {\textbf{Seven themes}\\
 1 AI data-center demand\\2 Reliability and supply\\3 Internal DC flexibility\\4 Clean-energy matching\\5 Demand-side flexibility\\6 Multi-objective methods\\7 Saudi power sector};
 \node[side, below=2mm of t] (s) {\textbf{Three streams}\\
-A Internal flexibility\\B Clean-energy matching\\C Demand-side flexibility};
+A Internal flexibility\\B Clean-energy matching\\C Demand-side flexibility\\[1pt]\textbf{Supplementary (+26)}\\grid impact, cost, reliability\\of flexibility, market design};
 \draw[arr, draw=maroon] (s.west |- e.east) -- (e.east);
 \end{tikzpicture}
-\caption{Review protocol, themes and the three research streams analyzed.}
+\caption{Review protocol, themes, the three research streams analyzed and the supplementary search.}
 \label{fig:method}
 \end{figure}
 
-\begin{figure}[!t]
-\centering
-\includegraphics[width=\columnwidth]{fig_years.pdf}
-\caption{References by publication year; 2024--2026 highlighted.}
-\label{fig:years}
-\end{figure}
+\section{Background: The Grid Constraint and the Three Pillars}
+\emph{Grid impact of large loads.} AI data centers are a distinct load category, with high power density and fast, large power transients that strain adequacy, transmission planning and stability~\cite{r65}. In July 2024, a 230-kV fault caused about 1{,}500~MW of data-center load in Virginia to transfer to backup supply at once~\cite{r69}. Curtailable large loads could create room on existing grids---about 76~GW in the United States at 0.25\% annual curtailment~\cite{r70}---but AI facilities can curtail little~\cite{r26}.
 
-\section{Background: Reliability and Supply Configurations}
-\emph{Reliability.} The tier classification grades data-center configurations from Tier~1 to Tier~4, each step removing single points of failure~\cite{r41}. Uninterruptible power supplies (UPS) and generators ride through disturbances, and grid-interactive UPS can provide fast frequency response with full activation within about a second~\cite{r7}, but these assets are not designed to supply a facility for hours. Any supply option must therefore preserve availability at the point of supply, while large constant loads also burden system adequacy: connection queues delay new data centers by years~\cite{r28}, and capacity-expansion studies distinguish firm, flexible and interruptible data-center load~\cite{r27}.
+\emph{Reliability.} The tier classification grades data-center configurations from Tier~1 to Tier~4, each step removing single points of failure~\cite{r41}. Uninterruptible power supplies (UPS) and generators ride through disturbances, and grid-interactive UPS can provide fast frequency response within about a second~\cite{r7}, but these assets are not designed to supply a facility for hours. Any supply option must therefore preserve availability at the point of supply. Where flexibility rather than storage supports supply, its delivery is itself uncertain~\cite{r77}, and capacity-expansion studies distinguish firm, flexible and interruptible data-center load~\cite{r27}.
 
-\emph{Supply configurations.} Three configurations dominate. (1) \emph{Direct grid supply} inherits the grid's reliability and carbon intensity. (2) \emph{On-site or colocated renewables with storage}~\cite{r8,r22} is a sizing problem: batteries are sized to a loss-of-power-supply probability~\cite{r31} or traded against loss-of-load and loss-of-energy expectations~\cite{r32}, and a review finds empirical sizing tends to waste resources~\cite{r30}. Storage dominates cost as the renewable share rises: for an industrial consumer, required storage grows non-linearly beyond about 80\%~\cite{r15}; costs are falling~\cite{r43}, but the escalation near 100\% persists~\cite{r11,r15}. (3) \emph{Contracted renewables}, through corporate power purchase agreements (PPAs)~\cite{r42} and certificates, matched annually or hourly (Section~IV-B). Siting studies increasingly weight renewable potential~\cite{r34} and water stress~\cite{r35}.
+\emph{Supply configurations and cost.} Three configurations dominate. (1) \emph{Direct grid supply} inherits the grid's reliability and carbon intensity. (2) \emph{On-site or colocated photovoltaics (PV) and storage}~\cite{r8,r22} is a sizing problem: batteries are sized to a loss-of-power-supply probability (LPSP)~\cite{r31} or traded against loss-of-load and loss-of-energy expectations~\cite{r32}, and a review finds empirical sizing tends to waste resources~\cite{r30}. Storage dominates cost as the renewable share rises: shaping wind and solar into constant supply needs storage costing about US\$20/kWh to compete~\cite{r73}, and for an industrial consumer required storage grows non-linearly beyond about 80\%~\cite{r15}; costs are falling~\cite{r43}, but the escalation near 100\% persists~\cite{r11,r15}. (3) \emph{Contracted renewables}, through corporate power purchase agreements (PPAs)~\cite{r42} and certificates, matched annually or hourly (Section~IV-B). Siting studies increasingly weight renewable potential~\cite{r34} and water stress~\cite{r35}.
 
 \section{Three Research Streams}
 \subsection{Internal Flexibility of Data Centers}
@@ -109,25 +106,7 @@ Demand response combines incentive- and price-based programs, enabling technolog
 \emph{Common assumption and appraisal.} External flexibility is procured \emph{by the system operator} for \emph{system services}; the literature does not link it to a specific consumer's supply.
 
 \subsection{Smart Grids and Microgrids}
-The smart grid adds information, communication and control across the generation, transmission, distribution, customer, market, operations and service-provider domains so that resources in all of them can be coordinated~\cite{r54,r55}, with demand-side management and renewable integration among its central functions~\cite{r56,r57}. Aggregators and virtual power plants pool distributed resources~\cite{r58}, and their lasting value comes from economies of scale and scope~\cite{r59}; model predictive control is the established method for operating flexible loads such as buildings~\cite{r60}. A microgrid, by contrast, is a group of loads and resources within clear electrical boundaries that acts as one controllable entity and can island~\cite{r61,r62,r63}. On-site renewables with storage and off-grid data-center designs are microgrid solutions (Table~\ref{tab:sgmg}, Fig.~\ref{fig:model}).
-
-\begin{table}[!t]
-\caption{Smart Grid and Microgrid Compared}
-\label{tab:sgmg}
-\centering
-\scriptsize
-\begin{tabularx}{\columnwidth}{@{}L{14mm}YY@{}}
-\toprule
-Aspect & Smart grid & Microgrid \\
-\midrule
-Scope & Interconnected system, national or regional & One site within defined electrical boundaries \\
-Coordination & Distributed: operator, aggregators, markets & One local controller \\
-Grid relation & Relies on interconnection & Can island \\
-Functions & Demand response, aggregation, metering, settlement & Local reliability, self-supply \\
-DC example & Grid-interactive DC; contracted external flexibility & On-site PV and battery; off-grid campus \\
-\bottomrule
-\end{tabularx}
-\end{table}
+The smart grid adds information, communication and control across the generation, transmission, distribution, customer, market, operations and service-provider domains so that resources in all of them can be coordinated~\cite{r54,r55}, with demand-side management and renewable integration among its central functions~\cite{r56,r57}. Aggregators and virtual power plants pool distributed resources~\cite{r58}, and their lasting value comes from economies of scale and scope~\cite{r59}; model predictive control is the established method for operating flexible loads such as buildings~\cite{r60}. A microgrid, by contrast, is a group of loads and resources within clear electrical boundaries that acts as one controllable entity and can island~\cite{r61,r62,r63}. On-site renewables with storage and off-grid data-center designs are microgrid solutions; smart-grid flexibility instead relies on interconnection, distributed coordination and settlement (Fig.~\ref{fig:model}).
 
 \begin{figure}[!t]
 \centering
@@ -171,7 +150,7 @@ DC example & Grid-interactive DC; contracted external flexibility & On-site PV a
 
 \section{Synthesis and Research Gap}
 \subsection{Positioning Model}
-Fig.~\ref{fig:position} classifies the literature by where flexibility comes from---inside the data center, the buyer's own supply assets, or other loads on the grid---and what it is used for. Every cell but one is occupied. Flexibility inside the data center serves both purposes but is small for AI loads~\cite{r26}; supply-side assets deliver hourly matching at escalating storage cost~\cite{r15}; and the flexibility of other loads serves only the system~\cite{r17,r18,r23}. No study uses the flexibility of other grid loads to provide a buyer's hourly clean supply.
+Fig.~\ref{fig:position} classifies the literature by where flexibility comes from---inside the data center, the buyer's own supply assets, or other loads on the grid---and what it is used for. Every cell but one is occupied. Flexibility inside the data center serves both purposes but is small for AI loads~\cite{r26}; supply-side assets deliver hourly matching at escalating storage cost~\cite{r15}; and the flexibility of other loads serves only the system~\cite{r17,r18,r23}.
 
 \begin{figure*}[!t]
 \centering
@@ -198,10 +177,10 @@ Fig.~\ref{fig:position} classifies the literature by where flexibility comes fro
 \end{figure*}
 
 \subsection{Supply Options Against the Requirements}
-Table~\ref{tab:options} compares the supply options. Direct grid supply and annual matching keep grid reliability but do not supply clean energy every hour~\cite{r12,r13}. Renewables with storage and hourly procurement portfolios do, but their storage needs escalate as matching approaches 100\%~\cite{r11,r15}. Internal flexibility is cheap but too small for constant AI loads~\cite{r26}.
+Table~\ref{tab:options} compares the supply options. Grid supply and annual matching keep grid reliability but are not clean every hour~\cite{r12,r13}. Renewables with storage and hourly procurement portfolios do, but their storage needs escalate as matching approaches 100\%~\cite{r11,r15}. Internal flexibility is cheap but too small for constant AI loads~\cite{r26}.
 
 \begin{table}[!t]
-\caption{Supply Options for an Inflexible AI Data Center}
+\caption{Supply Options for an Inflexible AI Data Center (DC)}
 \label{tab:options}
 \centering
 \scriptsize
@@ -210,7 +189,7 @@ Table~\ref{tab:options} compares the supply options. Direct grid supply and annu
 \toprule
 Option & Reliability & Hourly clean & Cost at high shares & Grid room \\
 \midrule
-Grid only & grid & no & tariff only & adds load~\cite{r28} \\
+Grid only & grid & no & tariff only & adds load~\cite{r67,r69} \\
 Annual matching~\cite{r42} & grid & no~\cite{r12,r13} & low & as grid \\
 RE + storage, microgrid~\cite{r30,r31,r32} & sized (LPSP) & yes & storage escalates above $\approx$80\%~\cite{r15} & reduced \\
 Hourly portfolios~\cite{r14,r16} & grid-backed & yes & premium high near 100\%~\cite{r11} & system benefit~\cite{r10} \\
@@ -221,42 +200,45 @@ Internal DC flexibility~\cite{r2,r9} & unchanged & partial & low & some~\cite{r2
 \end{table}
 
 \subsection{The Closest Studies}
-Table~\ref{tab:closest} contrasts the closest studies. Those that achieve hourly matching rely on supply-side assets whose storage needs escalate~\cite{r11,r14,r15,r16} or on the data center's own flexibility~\cite{r8,r9}, which constant AI loads lack~\cite{r26}; studies of data-center flexibility take the system planner's view~\cite{r27}; and none is set in a single-buyer market. The closest work co-locates a \emph{flexible} data center with a reverse-osmosis plant, PV and storage behind one substation, uses data-center waste heat to preheat seawater, and cuts annualized cost by 86.5\%~\cite{r22}. The option proposed here differs in five respects: it targets an \emph{inflexible} data center; it draws on a \emph{portfolio of existing} grid-connected loads rather than one co-planned plant; the coupling is \emph{contractual} through the grid rather than physical; it targets hourly matching jointly with reliability and cost; and it is benchmarked against grid supply, renewables with storage and annual matching.
+Table~\ref{tab:closest} contrasts the closest studies and scores each on the three pillars and grid impact. None covers all four. Those that achieve hourly matching rely on supply-side assets whose storage needs escalate~\cite{r11,r14,r15,r16} or on the data center's own flexibility~\cite{r8,r9}, which constant AI loads lack~\cite{r26}; studies of data-center flexibility take the system planner's view~\cite{r27}; and none is set in a single-buyer market. The closest work co-locates a \emph{flexible} data center with one reverse-osmosis plant, PV and storage, uses waste heat to preheat seawater, and cuts annualized cost by 86.5\%~\cite{r22}; the option proposed here instead serves an \emph{inflexible} data center from a \emph{portfolio of existing} loads, through \emph{contracts} rather than physical coupling, and targets all three pillars.
 
 \begin{table*}[!t]
-\caption{The Studies Closest to External Energy Flexibility}
+\caption{The Studies Closest to External Energy Flexibility, Scored on the Three Pillars and Grid Impact}
 \label{tab:closest}
 \centering
 \scriptsize
-\begin{tabularx}{\textwidth}{@{}L{21mm}L{27mm}YL{38mm}L{15mm}L{27mm}@{}}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\textwidth}{@{}L{22mm}L{24mm}YL{33mm}L{15mm}cccc@{}}
 \toprule
-Study & Data-center load & Means of matching or flexibility & Objective and method & Region & Gap relative to EEF \\
+Study & DC load & Means of matching or flexibility & Objective and method & Region & Rel. & Cost & Hourly & Grid \\
 \midrule
-Kwon et al.~\cite{r5} & Flexible (server provisioning) & Own servers; procured renewables, storage & Cost; two-stage stochastic & -- & Internal flexibility \\
-Li et al.~\cite{r8} & Flexible AI DC & On-site renewables; market & Cost; energy management & U.S. & Internal, on-site \\
-Riepin et al.~\cite{r9} & Flexible (spatio-temporal) & Renewables, storage, own shifting & 24/7 CFE cost; PyPSA & Europe & Needs DC flexibility \\
-Xu et al.~\cite{r10} & Generic C\&I buyers & Clean generation, storage, own DR & System emissions, cost; GenX & Western U.S. & Buyer's own flexibility \\
-Hwang et al.~\cite{r14} & Fixed DC, industrial & PV, wind, BESS, gas, certificates & Cost, shortfall risk; stochastic CVaR & Korea & Storage-intensive \\
-Lee et al.~\cite{r15} & Fixed industrial & Direct PPA, market, storage & Procurement cost; MILP & Korea & Storage escalates $>$80\% \\
-Ludkovski et al.~\cite{r16} & Fixed loads & Solar and wind PPA portfolio & Cost, chance-constrained CFE & U.S. (Texas) & Generation only \\
-Yang et al.~\cite{r22} & Flexible DC & Co-located desalination, PV, storage & Annualized cost; stochastic MINLP & Arid coasts & Flexible DC; one plant \\
-Khanal et al.~\cite{r27} & Firm/flexible/interruptible & DC's own shifting, curtailment & System cost; capacity expansion & PJM, Korea & Planner's view \\
+Kwon et al.~\cite{r5} & Flexible (servers) & Own servers; procured renewables, storage & Cost; two-stage stochastic & -- & -- & \checkmark & -- & -- \\
+Li et al.~\cite{r8} & Flexible AI DC & On-site renewables; market & Cost; energy management & U.S. & -- & \checkmark & -- & $\circ$ \\
+Riepin et al.~\cite{r9} & Flexible (spatio-temporal) & Renewables, storage, own shifting & 24/7 CFE cost; PyPSA & Europe & -- & \checkmark & \checkmark & $\circ$ \\
+Xu et al.~\cite{r10} & Generic large buyers & Clean generation, storage, own DR & System emissions, cost; GenX & Western U.S. & $\circ$ & \checkmark & \checkmark & \checkmark \\
+Riepin, Brown~\cite{r11} & Generic buyers & Clean generation, storage & 24/7 CFE cost, system impact; PyPSA & Europe & $\circ$ & \checkmark & \checkmark & \checkmark \\
+Hwang et al.~\cite{r14} & Fixed DC, industrial & PV, wind, BESS, gas, certificates & Cost, shortfall risk; stochastic CVaR & Korea & $\circ$ & \checkmark & \checkmark & -- \\
+Lee et al.~\cite{r15} & Fixed industrial & Direct PPA, market, storage & Procurement cost; MILP & Korea & -- & \checkmark & $\circ$ & -- \\
+Ludkovski et al.~\cite{r16} & Fixed loads & Solar and wind PPA portfolio & Cost, chance-constrained CFE & U.S. (Texas) & -- & \checkmark & \checkmark & -- \\
+Yang et al.~\cite{r22} & Flexible DC & Co-located desalination, PV, storage & Annualized cost; stochastic MINLP & Arid coasts & -- & \checkmark & -- & $\circ$ \\
+Khanal et al.~\cite{r27} & Firm, flexible, interruptible & DC's own shifting, curtailment & System cost; capacity expansion & PJM, Korea & $\circ$ & \checkmark & -- & \checkmark \\
 \midrule
-\textbf{EEF (gap)} & \textbf{Inflexible AI DC} & \textbf{Grid-injected PV; portfolio of external loads; contract} & \textbf{Hourly matching, reliability, cost} & \textbf{Single-buyer} & -- \\
+\textbf{EEF (gap)} & \textbf{Inflexible AI DC} & \textbf{Grid-injected PV; portfolio of external loads; contract} & \textbf{Hourly matching, reliability, cost, grid room} & \textbf{Single-buyer} & \checkmark & \checkmark & \checkmark & \checkmark \\
 \bottomrule
-\end{tabularx}
+\end{tabularx}\\[2pt]
+\parbox{\textwidth}{\raggedright Rel.: reliability of the consumer's own supply; Hourly: hourly clean supply (carbon-free energy, CFE); Grid: impact on the grid. \checkmark\ covered; $\circ$ partly or at system level; -- not covered.}
 \end{table*}
 
 \subsection{Research Gap and the EEF Concept}
-No study was found that (i) treats a constant-load AI data center as inflexible; (ii) pairs it with grid-injected PV sized to its annual consumption; and (iii) achieves hourly clean supply by contracting the flexibility of external loads already on the grid, evaluated jointly on reliability, cost and sustainability against the established options. We call this option \emph{External Energy Flexibility} (EEF). The data center stays fully grid-supplied, so its reliability is the grid's; its PV output is sold to the grid; and contracted flexible loads elsewhere use that output at midday and step back at night by as much as the data center uses, freeing grid room for it hour by hour (Fig.~\ref{fig:model}b). EEF is a smart-grid service rather than a microgrid: it relies on aggregation, metering and scheduling across the customer, service-provider, operations and market domains~\cite{r54}, and the scale economies of aggregation~\cite{r59} imply a minimum contract size.
+No study was found that (i) treats a constant-load AI data center as inflexible; (ii) pairs it with grid-injected PV sized to its annual consumption; and (iii) achieves hourly clean supply by contracting the flexibility of external loads already on the grid, evaluated jointly on reliability, cost and sustainability against the established options. We call this option \emph{External Energy Flexibility} (EEF). The data center stays fully grid-supplied, so its reliability is the grid's; its PV output is sold to the grid; and contracted flexible loads elsewhere use that output at midday and step back at night by as much as the data center uses, freeing grid room for it hour by hour (Fig.~\ref{fig:model}b). EEF is a smart-grid service rather than a microgrid, relying on aggregation, metering and scheduling across the customer, service-provider, operations and market domains~\cite{r54}.
 
-\subsection{Research Agenda}
-Five questions follow from the review. \emph{(1) Accounting and verification:} an hourly rule linking external flexibility to the buyer's claim, built on customer baselines~\cite{r45}, granular certificates~\cite{r51} and deliverability~\cite{r50}, without double counting. \emph{(2) Control under uncertainty:} day-ahead scheduling with model predictive correction~\cite{r60}, robust or stochastic treatment of solar and flexibility forecasts~\cite{r14,r16,r19}. \emph{(3) Contracts and market design:} how a consumer can procure flexibility in single-buyer markets, where its role is undefined~\cite{r23}, and how aggregators share value~\cite{r59}. \emph{(4) Saturation:} how much data-center capacity external flexibility can serve as its value declines with use~\cite{r23,r27,r44}. \emph{(5) Assessment:} reliability as a constraint with cost--emission Pareto fronts~\cite{r32,r39}, multi-criteria ranking~\cite{r36}, and marginal as well as average emission factors~\cite{r38,r46,r47}.
+\subsection{Research Questions}
+Four questions follow from the review. \emph{RQ1, framework and joint evaluation:} how EEF can be formalized---actors, contracts and an hourly accounting rule built on customer baselines~\cite{r45}, granular certificates~\cite{r51} and deliverability~\cite{r50}, without double counting---and how it compares with grid supply, annual matching and storage on reliability, cost, hourly clean supply and grid room, using reliability as a constraint and both average and marginal emission factors~\cite{r32,r38,r46}. \emph{RQ2, control under uncertainty:} how to schedule external flexibility day-ahead with model predictive correction~\cite{r60}, and how robust hourly matching is to solar forecast errors and to the uncertain delivery of flexibility~\cite{r16,r19,r77}. \emph{RQ3, conditions and contracts:} under which flexibility prices and cost components EEF dominates, and how a consumer can procure flexibility in single-buyer markets, where its role is undefined~\cite{r23}, with aggregators sharing value~\cite{r59}. \emph{RQ4, limits at scale:} how much data-center capacity external flexibility can serve as its value declines with use~\cite{r23,r27,r44} and as large loads strain the network~\cite{r65}.
 
 \section{Conclusion}
-This review of 53 studies finds that supplying inflexible AI data centers with hourly clean energy is constrained on three sides: internal flexibility is small for AI loads, supply-side hourly matching is storage-intensive near 100\%, and the large flexibility of other grid loads is procured only for system services. The positioning model shows a single unexplored combination---contracting external flexibility to serve a specific inflexible consumer---which we define as External Energy Flexibility, a smart-grid service distinct from microgrid self-supply. The research agenda identifies accounting, control, contracts, saturation and multi-objective assessment as the questions to answer before such a service can be deployed, with single-buyer markets such as Saudi Arabia's as a strong first case.
+This review of 53 studies, complemented by evidence on grid impact and cost, finds that supplying inflexible AI data centers reliably, cheaply and with hourly clean energy, without congesting the grid, is constrained on three sides: internal flexibility is small for AI loads, supply-side hourly matching is storage-intensive near 100\%, and the large flexibility of other grid loads is procured only for system services. The positioning model shows a single unexplored combination---contracting external flexibility to serve a specific inflexible consumer---which we define as External Energy Flexibility, a smart-grid service distinct from microgrid self-supply. No close study covers reliability, cost, hourly clean supply and grid impact together. Four research questions---framework and joint evaluation, control under uncertainty, conditions and contracts, and limits at scale---must be answered before such a service can be deployed, with single-buyer markets such as Saudi Arabia's as a strong first case.
 
 \bibliographystyle{IEEEtran}
-\bibliography{../../docs/thesis/refs}
+\bibliography{bstctl,../../docs/thesis/refs}
 
 \end{document}

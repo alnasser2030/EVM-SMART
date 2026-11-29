@@ -27,10 +27,9 @@
   https://www.iea.org/reports/energy-and-ai.
 
 \bibitem{r1}
-A.~Shehabi, S.~Smith, A.~Hubbard, A.~Newkirk, N.~Lei, M.~A.~B. Siddik,
-  B.~Holecek, J.~Koomey, E.~Masanet, and D.~Sartor, ``2024 {United States} data
-  center energy usage report,'' Lawrence Berkeley National Laboratory,
-  Berkeley, CA, USA, Tech. Rep. LBNL-2001637, Dec. 2024, doi: 10.71468/P1WC7Q.
+A.~Shehabi \emph{et~al.}, ``2024 {United States} data center energy usage
+  report,'' Lawrence Berkeley National Laboratory, Berkeley, CA, USA, Tech.
+  Rep. LBNL-2001637, Dec. 2024, doi: 10.71468/P1WC7Q.
 
 \bibitem{r52}
 {U.S. International Trade Administration}, ``{Saudi Arabia ICT}: New data
@@ -86,10 +85,17 @@ I.~Riepin and T.~Brown, ``On the means, costs, and system-level impacts of 24/7
   https://ghgprotocol.org/blog/upcoming-scope-2-public-consultation-hourly-matching-and-deliverability,
   2025.
 
-\bibitem{r27}
-S.~Khanal, G.~Roh, B.~Yao, A.~Silverman, D.~Gayme, C.~Konstantinou, J.~Kim, and
-  Y.~Dvorkin, ``Shift or curtail? how much data-center flexibility is worth
-  depends on the host power grid,'' arXiv:2608.19622, 2026.
+\bibitem{r67}
+J.~X. Johnson \emph{et~al.}, ``Power system costs and emissions from data
+  center and cryptocurrency mining expansion in the united states,''
+  \emph{Environmental Research Letters}, vol.~21, no.~11, p. 114007, Jun. 2026,
+  doi: 10.1088/1748-9326/ae6c3d.
+
+\bibitem{r23}
+M.~Petitet, S.~Wachon, and K.~Khedim, ``Evaluation and role of industrial
+  demand response in {Saudi} {Arabia},'' King Abdullah Petroleum Studies and
+  Research Center, Discussion Paper KS--2026-DP17, Apr. 2026, doi:
+  10.30573/ks--2026-dp17.
 
 \bibitem{r3}
 M.~Chen, C.~Gao, M.~Song, S.~Chen, D.~Li, and Q.~Liu, ``Internet data centers
@@ -124,11 +130,39 @@ D.~Mytton and M.~Ashtine, ``Sources of data center energy estimates: A
   comprehensive review,'' \emph{Joule}, vol.~6, no.~9, pp. 2032--2056, Sep.
   2022, doi: 10.1016/j.joule.2022.07.011.
 
+\bibitem{r65}
+E.~Ginzburg-Ganz, P.~Lifshits, R.~Machlev, J.~Belikov, Z.~Krieger, and
+  Y.~Levron, ``Technical challenges of {AI} data center integration into power
+  {Grids—A} survey,'' \emph{Energies}, vol.~19, no.~1, p. 137, Dec. 2025,
+  doi: 10.3390/en19010137.
+
+\bibitem{r69}
+{North American Electric Reliability Corporation}, ``Incident review: Large
+  load loss,'' NERC, Atlanta, GA, USA, Tech. Rep., Jan. 2025, [Online].
+  Available:
+  \url{https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf}.
+
+\bibitem{r70}
+T.~Norris, T.~Profeta, D.~Pati{\~n}o-Echeverri, and A.~Cowie-Haskell,
+  ``Rethinking load growth: Assessing the potential for integration of large
+  flexible loads in {US} power systems,'' Nicholas Institute for Energy,
+  Environment \& Sustainability, Duke University, Durham, NC, USA, Tech. Rep.
+  NI R 25-01, Feb. 2025.
+
 \bibitem{r7}
 J.~Paananen, ``Grid-interactive data centers enabling energy transition: Data
   center’s hidden potential to provide essential grid services of a future
   power system,'' \emph{IEEE Electrification Magazine}, vol.~11, no.~3, pp.
   26--34, Sep. 2023, doi: 10.1109/mele.2023.3291195.
+
+\bibitem{r77}
+C.~Silva, P.~Faria, Z.~Vale, and J.~Corchado, ``Demand response performance and
+  uncertainty: A systematic literature review,'' \emph{Energy Strategy
+  Reviews}, vol.~41, p. 100857, May 2022, doi: 10.1016/j.esr.2022.100857.
+
+\bibitem{r27}
+S.~Khanal \emph{et~al.}, ``Shift or curtail? how much data-center flexibility
+  is worth depends on the host power grid,'' arXiv:2608.19622, 2026.
 
 \bibitem{r8}
 S.~Li, L.~Tong, and T.~D. Mount, ``Energy management for renewable-colocated
@@ -153,6 +187,11 @@ H.~Baghaee, M.~Mirsalim, G.~Gharehpetian, and H.~Talebi,
   ``Reliability/cost-based multi-objective pareto optimal design of stand-alone
   {wind/PV/FC} generation microgrid system,'' \emph{Energy}, vol. 115, pp.
   1022--1041, Nov. 2016, doi: 10.1016/j.energy.2016.09.007.
+
+\bibitem{r73}
+M.~S. Ziegler \emph{et~al.}, ``Storage requirements and costs of shaping
+  renewable energy toward grid decarbonization,'' \emph{Joule}, vol.~3, no.~9,
+  pp. 2134--2153, Sep. 2019, doi: 10.1016/j.joule.2019.06.012.
 
 \bibitem{r15}
 Y.~J. Lee, E.~J. Choi, and S.~W. Kim, ``Integrated procurement strategies for
@@ -299,12 +338,6 @@ R.~O’Connell, A.~Phadke, M.~O’Boyle, C.~T. Clack, P.~Denholm, and B.~Ernst,
 L.~Hirth, ``The market value of variable renewables,'' \emph{Energy Economics},
   vol.~38, pp. 218--236, Jul. 2013, doi: 10.1016/j.eneco.2013.02.004.
 
-\bibitem{r23}
-M.~Petitet, S.~Wachon, and K.~Khedim, ``Evaluation and role of industrial
-  demand response in {Saudi} {Arabia},'' King Abdullah Petroleum Studies and
-  Research Center, Discussion Paper KS--2026-DP17, Apr. 2026, doi:
-  10.30573/ks--2026-dp17.
-
 \bibitem{r36}
 A.~A. Amiri, M.~N. Wahid, A.~S. Al-Buraiki, and A.~Al-Sharafi, ``A strategic
   multi-criteria decision-making framework for renewable energy source
@@ -348,10 +381,9 @@ D.~Pudjianto, C.~Ramsay, and G.~Strbac, ``Virtual power plant and system
   10.1049/iet-rpg:20060023.
 
 \bibitem{r60}
-J.~Drgoňa, J.~Arroyo, I.~Cupeiro~Figueroa, D.~Blum, K.~Arendt, D.~Kim, E.~P.
-  Ollé, J.~Oravec, M.~Wetter, D.~L. Vrabie, and L.~Helsen, ``All you need to
-  know about model predictive control for buildings,'' \emph{Annual Reviews in
-  Control}, vol.~50, pp. 190--232, 2020, doi: 10.1016/j.arcontrol.2020.09.001.
+J.~Drgoňa \emph{et~al.}, ``All you need to know about model predictive control
+  for buildings,'' \emph{Annual Reviews in Control}, vol.~50, pp. 190--232,
+  2020, doi: 10.1016/j.arcontrol.2020.09.001.
 
 \bibitem{r61}
 N.~Hatziargyriou, H.~Asano, R.~Iravani, and C.~Marnay, ``Microgrids,''
@@ -373,11 +405,5 @@ A.~S. AbdElrazek, M.~Soliman, and M.~Khalid, ``Evaluating the techno-economic
   an electric vehicle charging station in {Khobar}, {Saudi} {Arabia},'' in
   \emph{2024 Saudi Arabia Smart Grid (SASG)}, Dec. 2024, pp. 1--10, doi:
   10.1109/sasg64132.2024.11535896.
-
-\bibitem{r39}
-D.~Mazzeo, G.~Oliveti, C.~Baglivo, and P.~M. Congedo, ``Energy
-  reliability-constrained method for the multi-objective optimization of a
-  photovoltaic-wind hybrid system with battery storage,'' \emph{Energy}, vol.
-  156, pp. 688--708, Aug. 2018, doi: 10.1016/j.energy.2018.04.062.
 
 \end{thebibliography}

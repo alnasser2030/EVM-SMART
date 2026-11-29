@@ -2,8 +2,9 @@
 
 - `eef_review_tpec2027.pdf` — compiled paper (IEEE conference format, 6 pages including references; limit 6).
 - `eef_review_tpec2027.tex` — source. Authors as in the companion paper: Ali Awad Ali Nasser and Mehrdad Ehsani (Texas A&M ECE).
-- Diagrams are TikZ inside the `.tex`: Fig. 1 review protocol, Fig. 4 microgrid vs smart-grid supply, Fig. 5 positioning model.
-- `make_review_figures.py` — data figures: Fig. 2 references by year (from `docs/thesis/refs.bib`), Fig. 3 illustrative hourly mismatch.
+- Diagrams are TikZ inside the `.tex`: Fig. 1 review protocol (with the supplementary search), Fig. 3 microgrid vs smart-grid supply, Fig. 4 positioning model. Tables: I supply options against the pillars; II closest studies scored on reliability, cost, hourly clean supply and grid impact.
+- `make_review_figures.py` — Fig. 2 illustrative hourly mismatch; it also writes `fig_years.pdf` (references cited by year), which the paper no longer includes (its counts are in the text: 29 of 68 from 2024–2026).
+- `bstctl.bib` — IEEE rule: more than six authors are shortened to the first author et al.
 - References: `docs/thesis/refs.bib` (the Chapter 2 bibliography). The paper cites the 63 references of the first Chapter 2 search; Chapter 2 has since grown to 89, and BibTeX includes only the cited ones.
 
 Build:

@@ -68,7 +68,7 @@ def fig_mismatch():
     ax.text(12, 1.55, "midday surplus", ha="center", fontsize=6.6, color=INK2)
     ax.text(2.6, .42, "night deficit", ha="center", fontsize=6.6, color=INK2)
     ax.text(21.4, .42, "evening deficit", ha="center", fontsize=6.6, color=INK2)
-    ax.set_xlim(0, 24); ax.set_ylim(0, 3.6)
+    ax.set_xlim(0, 24); ax.set_ylim(0, 4.6)                 # headroom so the legend clears the PV peak
     ax.set_xticks(range(0, 25, 6)); ax.set_xlabel("Hour of day", labelpad=1)
     ax.set_ylabel("Power (p.u. of load)")
     ax.grid(axis="y", color=GRID, lw=.6); ax.set_axisbelow(True)
