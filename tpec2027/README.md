@@ -15,6 +15,8 @@ cd paper && pdflatex eef_tpec2027 && bibtex eef_tpec2027 && pdflatex eef_tpec202
 ```
 
 ## Number check (paper ↔ results)
+The paper reports costs in US$/kWh. The model writes them in US$/MWh, as below: divide by 1,000 (e.g. break-even 89.2 $/MWh = 0.089 $/kWh).
+
 | Paper statement | Source file | Value |
 |---|---|---|
 | AM hourly matching 40.4% | results/baseline.csv | 0.4043 |

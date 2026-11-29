@@ -16,7 +16,8 @@ INK, INK2, MUTED, GRID, SURF = "#0b0b0b", "#52514e", "#8a8984", "#e4e3df", "#fff
 BLUE, ORANGE, AQUA = "#2a78d6", "#eb6834", "#1baf7a"
 plt.rcParams.update({"font.family": "serif", "font.serif": ["DejaVu Serif"], "font.size": 8,
                      "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
-                     "axes.linewidth": 0.6, "legend.frameon": False, "savefig.facecolor": SURF})
+                     "axes.linewidth": 0.6, "legend.frameon": False, "savefig.facecolor": SURF,
+                     "pdf.fonttype": 42, "ps.fonttype": 42})          # TrueType, no Type 3 fonts (IEEE PDF eXpress)
 W1 = 3.5   # single column width (in)
 
 
@@ -141,7 +142,7 @@ def fig_cost():
     ax.fill_between(X, lo, hi, color=BLUE, alpha=0.12, lw=0)
     ax.plot(X, mid, color=BLUE, lw=1.6, label="RE+BESS (mid; band = low–high cost)")
     for price, ls in ((25, (0, (1, 1.5))), (50, (0, (4, 2))), (75, "-")):
-        ax.plot(X, [s * price / 1e6 for s in sh], color=AQUA, lw=1.3, ls=ls, label=f"EEF at US${price}/MWh shifted")
+        ax.plot(X, [s * price / 1e6 for s in sh], color=AQUA, lw=1.3, ls=ls, label=f"EEF at US${price / 1000:.3f}/kWh shifted")
     ax.set_xlabel("Hourly matching target (CFE, %)"); ax.set_ylabel("Annual cost (MUS$/yr)")
     ax.set_xlim(min(X), max(X)); ax.set_ylim(0, max(hi) * 1.05)
     style(ax); ax.legend(fontsize=6, loc="upper left")
@@ -194,12 +195,13 @@ def fig_pillars():
 
 # ---------------------------------------------------------------- Fig. 4 choice of target and size
 def fig_target_size():
-    """(a) cost per MWh of data-center load above the tariff across hourly-matching targets (value case:
+    """(a) cost per kWh of data-center load above the tariff across hourly-matching targets (value case:
     grid reinforcement US$125/kW-yr + carbon US$50/t; 100-MW data center) with the share of summer evenings
     freed by EEF; (b) EEF's saving against the cheapest alternative and against the battery across sizes at 90%."""
     rows = [r for r in rd("displacement_costs.csv") if r["value_case"] == "grid+carbon"]
     X = [float(r["displacement_pct"]) for r in rows]
-    g = {k: [float(r[k]) for r in rows] for k in ("grid", "am", "battery_mid", "eef_mid", "summer_evening_cover")}
+    g = {k: [float(r[k]) / (1 if k == "summer_evening_cover" else 1000) for r in rows]      # US$/MWh -> US$/kWh
+         for k in ("grid", "am", "battery_mid", "eef_mid", "summer_evening_cover")}
     lo, hi = 85.0, 99.5
     fig, (a, b) = plt.subplots(2, 1, figsize=(W1, 3.55), gridspec_kw=dict(height_ratios=[1.25, 1], hspace=.55))
     a.axvspan(lo, hi, color=AQUA, alpha=.12, lw=0)
@@ -208,10 +210,11 @@ def fig_target_size():
     a.plot(X, g["battery_mid"], color=BLUE, lw=1.5, marker="o", ms=2, label="RE+BESS")
     a.plot(X, g["eef_mid"], color=AQUA, lw=1.8, marker="s", ms=2, label="EEF")
     a.axvline(90, color=INK, lw=.7, ls=(0, (3, 2)))
-    a.text(90.6, 3, "90%", fontsize=6.5, color=INK)
-    a.text((lo + hi) / 2, 12, "EEF\nworks", ha="center", fontsize=6.5, color="#0f7a55")
-    a.set_xlim(40, 100.5); a.set_ylim(0, 76)
-    a.set_xlabel("Hourly matching target (CFE, %)", labelpad=1); a.set_ylabel(r"US\$/MWh of DC load")
+    a.text(90.6, .003, "90%", fontsize=6.5, color=INK)
+    a.text((lo + hi) / 2, .012, "EEF\nworks", ha="center", fontsize=6.5, color="#0f7a55")
+    a.set_xlim(40, 100.5); a.set_ylim(0, .076)
+    a.yaxis.set_major_formatter(plt.FormatStrFormatter("%.2f"))
+    a.set_xlabel("Hourly matching target (CFE, %)", labelpad=1); a.set_ylabel(r"US\$/kWh of DC load")
     style(a); a.legend(fontsize=6, loc="upper left", ncol=2, handlelength=1.5)
     t = a.twinx()
     t.plot(X, [100 * v for v in g["summer_evening_cover"]], color=ORANGE, lw=1.1, ls=(0, (1.5, 1.5)))
@@ -223,25 +226,26 @@ def fig_target_size():
     a.set_title("(a) Cost and summer evenings freed across targets (100 MW)", fontsize=7, loc="left")
     # (b) size at 90%: a fixed EEF contract overhead F spreads over the data-center size S
     r90 = next(r for r in rows if float(r["displacement_pct"]) == 90.0)
-    F = 0.25e6 / 8760                               # US$/MWh for a 1-MW data center
-    e_var = float(r90["eef_mid"]) - F / 100          # EEF cost without the overhead
-    cheapest = min(float(r90["grid"]), float(r90["am"]), float(r90["battery_mid"]))
+    F = 0.25e6 / 8760 / 1000                        # US$/kWh for a 1-MW data center
+    e_var = float(r90["eef_mid"]) / 1000 - F / 100   # EEF cost without the overhead, US$/kWh
+    cheapest = min(float(r90["grid"]), float(r90["am"]), float(r90["battery_mid"])) / 1000
     import numpy as np
     S = np.logspace(-1, np.log10(1500), 300)
-    sv = cheapest - (e_var + F / S); sb = float(r90["battery_mid"]) - (e_var + F / S)
+    sv = cheapest - (e_var + F / S); sb = float(r90["battery_mid"]) / 1000 - (e_var + F / S)
     b.axhline(0, color=INK, lw=.7)
     b.plot(S, sb, color=BLUE, lw=1.3, label="vs. RE+BESS")
     b.plot(S, sv, color=AQUA, lw=1.8, label="vs. cheapest alternative (AM)")
     s0 = F / (cheapest - e_var)
     b.axvspan(s0, 1500, color=AQUA, alpha=.12, lw=0)
-    b.text(np.sqrt(s0 * 1500), -22, f"EEF works: {s0:.0f} MW – 1.5 GW", ha="center", fontsize=6.5, color="#0f7a55")
-    b.set_xscale("log"); b.set_xlim(.1, 1500); b.set_ylim(-30, 25)
+    b.text(np.sqrt(s0 * 1500), -.022, f"EEF works: {s0:.0f} MW – 1.5 GW", ha="center", fontsize=6.5, color="#0f7a55")
+    b.set_xscale("log"); b.set_xlim(.1, 1500); b.set_ylim(-.030, .025)
+    b.yaxis.set_major_formatter(plt.FormatStrFormatter("%.2f"))
     b.set_xticks([.1, 1, 10, 100, 1500]); b.set_xticklabels(["0.1", "1", "10", "100", "1,500"])
-    b.set_xlabel("Data-center size (MW)", labelpad=1); b.set_ylabel(r"EEF saving (US\$/MWh)")
+    b.set_xlabel("Data-center size (MW)", labelpad=1); b.set_ylabel(r"EEF saving (US\$/kWh)")
     style(b); b.legend(fontsize=6, loc="upper left", handlelength=1.5)
     b.set_title("(b) Saving across data-center sizes at 90%", fontsize=7, loc="left")
     save(fig, "fig4_target_size")
-    print("size threshold vs cheapest", round(s0, 1), "MW; vs battery", round(F / (float(r90["battery_mid"]) - e_var), 1), "MW")
+    print("size threshold vs cheapest", round(s0, 1), "MW; vs battery", round(F / (float(r90["battery_mid"]) / 1000 - e_var), 1), "MW")
 
 
 if __name__ == "__main__":
