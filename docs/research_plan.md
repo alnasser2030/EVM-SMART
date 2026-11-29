@@ -149,7 +149,7 @@ Full framework: [`docs/implementation/eef_saudi_framework.md`](implementation/ee
 |---|---|
 | Ch. 2 literature review | Draft v3 (Nov 29), restructured problem → three pillars (reliability, sustainability, cost) → means (internal / external flexibility) → gap mapped to RQ1–RQ4; new sections on the grid impact of large loads and on cost; pillar-coverage matrix (Table 2.3); 89 refs (63 from the main search and foundations + 26 from a supplementary search); TAMU PDF, 32 pp |
 | Ch. 3 planning model | drafted in LaTeX (`docs/thesis/chapter3_planning_model.pdf`, 26 pp): concept, LPs, cost rule, derivation of 90% and the size range, scenarios along both curves (42–100%, 0.1 MW–6 GW), Saudi grid context, code |
-| **Paper 1** (TPEC 2027): review | *Supplying Inflexible AI Data Centers with Hourly Clean Energy: A Smart-Grid Review of Internal and External Flexibility*, 6 pp (`tpec2027/review_paper/`); submit by **30 Nov 2026** |
+| **Paper 1** (TPEC 2027): review | *Flexibility for 24/7 Carbon-Free AI Data Centers: A Review with a Saudi Arabian Perspective*, 6 pp (`tpec2027/review_paper/`); submit by **30 Nov 2026** |
 | **Paper 2** (TPEC 2027): EEF model | *External Energy Flexibility: Hourly Clean Supply for Inflexible AI Data Centers Using Existing Grid Loads*, 6 pp (`tpec2027/paper/`); submit by **30 Nov 2026**. Authors of both: Ali Awad Ali Nasser, Mehrdad Ehsani |
 | Dissertation format | Paper-based (planned): Paper 1 → literature chapter, Paper 2 → EEF chapter; later papers for RQ2–RQ4. Confirm the TAMU ECE rules with the advisor |
 | Prelim film | `media/prelim_film/` (11 sections, ≈ 16 min, with an interactive HTML version) |
