@@ -1,0 +1,127 @@
+% The EEF system in three layers: (a) power, (b) control and data, (c) money and credits.
+%   pdflatex fig_eef_layers.tex  ->  fig_eef_layers.pdf
+%   page 1: three panels side by side (Paper 2, Fig. 1, full text width)
+%   pages 2-4: one panel each, larger and with prices and contracts (dissertation, Chapter 3)
+% Every panel keeps the six boxes in the same places so the layers can be compared at a glance.
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{pvblue}{RGB}{207,224,243}
+\definecolor{gridgray}{RGB}{226,226,224}
+\definecolor{flexgreen}{RGB}{198,232,211}
+\definecolor{aggr}{RGB}{233,226,245}
+\definecolor{reg}{RGB}{246,234,210}
+\definecolor{ink}{RGB}{25,25,25}
+\definecolor{off}{RGB}{185,185,185}
+\definecolor{green2}{RGB}{20,130,70}
+\definecolor{money}{RGB}{150,95,10}
+
+\newif\ifdetail
+% font sizes: paper (compact) or dissertation (detail)
+\newcommand{\fT}{\ifdetail\fontsize{10}{11}\else\fontsize{7.1}{8}\fi\selectfont}   % box titles
+\newcommand{\fS}{\ifdetail\fontsize{8}{9.2}\else\fontsize{6.1}{6.9}\fi\selectfont}  % box subtitles
+\newcommand{\fL}{\ifdetail\fontsize{8.4}{9.6}\else\fontsize{6.4}{7.2}\fi\selectfont}  % arrow labels
+\newcommand{\fP}{\ifdetail\fontsize{11}{12}\else\fontsize{8.2}{9}\fi\selectfont}    % panel titles
+
+% geometry in units (x, y are scaled per figure)
+\def\hw{0.69}\def\hh{0.65}
+\def\cxA{0.69}\def\cxB{2.925}\def\cxC{5.16}
+\def\cyT{3.35}\def\cyB{0.9}
+
+% \nb{cx}{cy}{fill}{title}{subtitle}{on/off}
+\newcommand{\nb}[6]{%
+  \ifnum#6=1
+    \draw[rounded corners=2.5pt, line width=0.6pt, ink!80, fill=white] ({#1-\hw},{#2-\hh}) rectangle ({#1+\hw},{#2+\hh});
+    \begin{scope}\clip[rounded corners=2.5pt] ({#1-\hw},{#2-\hh}) rectangle ({#1+\hw},{#2+\hh});
+      \fill[#3] ({#1-\hw},{#2+\hh-0.42}) rectangle ({#1+\hw},{#2+\hh});\end{scope}
+    \draw[rounded corners=2.5pt, line width=0.6pt, ink!80] ({#1-\hw},{#2-\hh}) rectangle ({#1+\hw},{#2+\hh});
+    \node[font=\bfseries\fT, text=ink, inner sep=0pt] at (#1,{#2+\hh-0.21}) {#4};
+    \node[font=\fS, text=ink, align=center, inner sep=0pt] at (#1,{#2-0.2}) {#5};
+  \else
+    \draw[rounded corners=2.5pt, line width=0.5pt, off, fill=gray!6] ({#1-\hw},{#2-\hh}) rectangle ({#1+\hw},{#2+\hh});
+    \node[font=\bfseries\fT, text=off, inner sep=0pt] at (#1,{#2+\hh-0.21}) {#4};
+  \fi}
+\newcommand{\DCname}{\ifdetail AI data center\else Data center\fi}
+
+\tikzset{
+  energy/.style={-{Stealth[length=1.9mm,width=1.6mm]}, line width=1.0pt, ink},
+  ctrl/.style={-{Stealth[length=1.6mm,width=1.4mm]}, line width=0.65pt, ink, dash pattern=on 2.4pt off 1.6pt},
+  ctrlboth/.style={{Stealth[length=1.6mm,width=1.4mm]}-{Stealth[length=1.6mm,width=1.4mm]}, line width=0.65pt, ink, dash pattern=on 2.4pt off 1.6pt},
+  cash/.style={-{Stealth[length=1.9mm,width=1.6mm]}, line width=1.0pt, money},
+  credit/.style={-{Stealth[length=1.6mm,width=1.4mm]}, line width=0.9pt, ink, dash pattern=on 0.4pt off 1.6pt},
+  lb/.style={font=\fL, text=ink, align=center, inner sep=0.8pt},
+}
+
+% ------------------------------------------------------------------ (a) power
+\newcommand{\panelPower}{%
+  \nb{\cxA}{\cyT}{pvblue}{PV plant}{\ifdetail sized to the DC's\\annual energy\else DC-owned\fi}{1}
+  \nb{\cxB}{\cyT}{gridgray}{Grid}{single buyer\\+ operator}{1}
+  \nb{\cxC}{\cyT}{flexgreen}{Flex. loads}{\ifdetail desalination, cooling,\\pumping, industry\else desal., cooling,\\pumping\fi}{1}
+  \nb{\cxA}{\cyB}{pvblue}{\DCname}{\ifdetail constant 100 MW\\(876 GWh/yr)\else constant load\fi}{1}
+  \nb{\cxB}{\cyB}{aggr}{Aggregator}{}{0}
+  \nb{\cxC}{\cyB}{reg}{Registry}{}{0}
+  \draw[energy] (1.38,3.5) -- (2.235,3.5) node[lb, midway, above] {all\\PV};
+  \draw[energy] (3.615,3.66) -- (4.47,3.66) node[lb, midway, above] {absorb\\PV};
+  \draw[energy, green2] (4.47,3.08) -- (3.615,3.08) node[lb, midway, below, text=green2] {step\\back};
+  \draw[energy] (2.6,2.7) -- (2.6,2.12) -- (\cxA,2.12) -- (\cxA,1.55);
+  \node[lb, anchor=south] at (1.62,2.14) {\ifdetail all DC energy, every hour\else all DC energy\fi};
+  \ifdetail
+    \node[lb, anchor=north, text=green2] at (4.6,2.55) {noon: absorb up to the PV surplus\\night: reduce by the DC load};
+  \fi}
+
+% ------------------------------------------------------------------ (b) control and data
+\newcommand{\panelControl}{%
+  \nb{\cxA}{\cyT}{pvblue}{PV plant}{}{0}
+  \nb{\cxB}{\cyT}{gridgray}{Grid}{\ifdetail operator:\\network checks\else operator\fi}{1}
+  \nb{\cxC}{\cyT}{flexgreen}{Flex. loads}{\ifdetail follow set-points\\within their limits\else follow\\set-points\fi}{1}
+  \nb{\cxA}{\cyB}{pvblue}{\DCname}{\ifdetail never controlled\\by EEF\else never\\controlled\fi}{1}
+  \nb{\cxB}{\cyB}{aggr}{Aggregator}{\ifdetail planning (years)\\day-ahead (24 h)\\intraday MPC (minutes)\\settlement (monthly)\else day-ahead\\intraday MPC\\settlement\fi}{1}
+  \nb{\cxC}{\cyB}{reg}{Registry}{\ifdetail M\&V against\\baselines\else M\&V\fi}{1}
+  \draw[ctrlboth] (\cxB,2.7) -- (\cxB,1.55);
+  \node[lb, anchor=east] at (2.86,2.12) {\ifdetail day-ahead schedule,\\network check (C5)\else network\\check\fi};
+  \draw[ctrl] (3.615,1.35) -- (4.62,2.7);
+  \node[lb, anchor=west] at (4.22,1.92) {\ifdetail set-points\\(C4)\else set-points\fi};
+  \draw[ctrl] (5.55,2.7) -- (5.55,1.55) node[lb, midway, right] {meter\\data};
+  \draw[ctrlboth] (3.615,0.72) -- (4.47,0.72) node[lb, midway, above] {verified\\shifts};
+  \draw[ctrl] (1.38,1.05) -- (2.235,1.05) node[lb, midway, above] {load\\data};}
+
+% ------------------------------------------------------------------ (c) money and credits
+\newcommand{\panelMoney}{%
+  \nb{\cxA}{\cyT}{pvblue}{PV plant}{\ifdetail owner: the DC\\(or an IPP)\else owner: DC\fi}{1}
+  \nb{\cxB}{\cyT}{gridgray}{Grid}{\ifdetail single buyer\\+ utility\else buyer +\\utility\fi}{1}
+  \nb{\cxC}{\cyT}{flexgreen}{Flex. loads}{\ifdetail energy bill\\nearly unchanged\else bill nearly\\unchanged\fi}{1}
+  \nb{\cxA}{\cyB}{pvblue}{\DCname}{pays tariff\\+ EEF fee}{1}
+  \nb{\cxB}{\cyB}{aggr}{Aggregator}{\ifdetail keeps a margin\else margin\fi}{1}
+  \nb{\cxC}{\cyB}{reg}{Registry}{\ifdetail issues hourly\\certificates\else hourly\\certificates\fi}{1}
+  \draw[cash] (2.235,3.5) -- (1.38,3.5) node[lb, midway, above, text=money] {\ifdetail PPA\\(C2)\else PPA\fi};
+  \draw[cash] (1.22,1.55) -- (2.45,2.7);
+  \node[lb, anchor=east, text=money] at (1.6,2.22) {\ifdetail tariff for all kWh,\\as today (C1)\else tariff\\(as today)\fi};
+  \draw[cash] (1.38,0.9) -- (2.235,0.9) node[lb, midway, above, text=money] {\ifdetail EEF fee\\(C3)\else EEF\\fee\fi};
+  \draw[cash] (3.615,1.35) -- (4.62,2.7);
+  \node[lb, anchor=west, text=money] at (4.22,1.92) {\ifdetail payments\\(C4)\else payments\fi};
+  \draw[credit] (\cxC,0.25) -- (\cxC,0.0) -- (\cxA,0.0) -- (\cxA,0.25);
+  \node[lb, fill=white, inner sep=1.2pt] at (\cxB,0.0) {\ifdetail hourly credits to the data center (C6)\else hourly credits\fi};}
+
+\begin{document}
+% ================================================================== page 1: paper, three panels
+\detailfalse
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
+  \foreach \dx/\t/\p in {0/{(a) Power}/1, 6.15/{(b) Control and data}/2, 12.3/{(c) Money and credits}/3}{
+    \begin{scope}[shift={(\dx,0)}]
+      \node[font=\bfseries\fP, anchor=west, inner sep=0pt] at (0,4.32) {\t};
+      \ifnum\p=1 \panelPower\fi
+      \ifnum\p=2 \panelControl\fi
+      \ifnum\p=3 \panelMoney\fi
+    \end{scope}}
+  \foreach \x in {6.0, 12.15}{\draw[line width=0.4pt, gray!45] (\x,-0.1) -- (\x,4.4);}
+\end{tikzpicture}
+
+% ================================================================== pages 2-4: dissertation, one panel each
+\detailtrue
+\begin{tikzpicture}[x=2.45cm, y=1.75cm, line cap=round, line join=round]\panelPower\end{tikzpicture}
+\begin{tikzpicture}[x=2.45cm, y=1.75cm, line cap=round, line join=round]\panelControl\end{tikzpicture}
+\begin{tikzpicture}[x=2.45cm, y=1.75cm, line cap=round, line join=round]\panelMoney\end{tikzpicture}
+\end{document}

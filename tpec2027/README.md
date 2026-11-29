@@ -4,7 +4,8 @@
 - `paper/eef_tpec2027.tex` — source. Authors: Ali Awad Ali Nasser and Mehrdad Ehsani (Texas A&M ECE).
 - `model/eef_model.py` — LP models (EEF minimum flexibility / maximum CFE; RE+BESS minimum storage), HiGHS via SciPy.
 - `model/run_experiments.py` — runs all scenarios → `results/*.csv`.
-- `figures/make_figures.py` — Figs. 1–4 from the results.
+- `figures/make_figures.py` — the result figures (Figs. 2–4 of the paper).
+- `figures/fig_eef_layers.tex` — Fig. 1, the EEF system in three layers (TikZ; `pdflatex fig_eef_layers.tex`). Page 1: power, control and money side by side for the paper. Pages 2–4: each layer on its own with contracts C1–C6, for dissertation Chapter 3 (Figs. 3.2–3.4). `figures/fig1_eef_system.tex` is the combined system figure (Chapter 3, Fig. 3.1).
 - `data/` — Riyadh hourly PV (PVGIS-SARAH3, 2020) and `parameters.md` with all sources.
 
 Reproduce:

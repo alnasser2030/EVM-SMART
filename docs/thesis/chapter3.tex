@@ -26,7 +26,7 @@ Because absorption and reduction overlap in daylight, the loads' physical deviat
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig1_eef_system.pdf}
-\caption{The EEF system. Solid arrows: energy (green: the flexible loads step back by the data center's load); dashed: contracts, dispatch and verification; dotted: hourly credits. The data center takes all its energy from the grid and none of the PV output.}
+\caption{The EEF system with all its layers together. Solid arrows: energy (green: the flexible loads step back by the data center's load); dashed: contracts, dispatch and verification; dotted: hourly credits. The data center takes all its energy from the grid and none of the PV output. Figures~\ref{fig:3-power}--\ref{fig:3-money} show each layer on its own.}
 \label{fig:3-arch}
 \end{figure}
 
@@ -44,6 +44,56 @@ EEF is controlled in four layers, all acting on the flexible loads and none on t
 \item \emph{settlement} (monthly): verifies shifts against baselines, issues credits and pays the loads.
 \end{itemize}
 Because control never acts on the data center, the worst case of EEF is annual matching with unchanged reliability. The day-ahead and intraday layers are the subject of Chapter~4.
+
+\subsection{Three Layers: Power, Control and Money}\label{sec:3-layers}
+
+Figure~\ref{fig:3-arch} draws every flow in one picture. Figures~\ref{fig:3-power}--\ref{fig:3-money} separate them into three layers. The six actors keep the same places in each figure, and an actor drawn in gray takes no part in that layer. Six contracts, C1--C6 in Table~\ref{tab:3-contracts}, tie the layers together.
+
+\emph{Power} (Figure~\ref{fig:3-power}). Energy follows the four rules of Section~\ref{sec:3-2}: all PV output goes to the grid, the flexible loads absorb it, and the same loads step back by the data center's load; the data center takes all its energy from the grid. The aggregator and the registry move no energy.
+
+\emph{Control and data} (Figure~\ref{fig:3-control}). The aggregator runs the four control layers above. It receives the data center's load data, sends set-points to the flexible loads (C4), submits its day-ahead schedule to the system operator for a network check (C5), and passes the metered shifts to the registry for verification. No signal goes to the data center, and EEF does not dispatch the PV plant.
+
+\emph{Money and credits} (Figure~\ref{fig:3-money}). The data center keeps paying the regulated tariff for all its consumption, as it does today (C1), and SPPC pays the PV plant under the power purchase agreement (C2). The only new payment is the EEF fee from the data center to the aggregator (C3), which keeps a margin and pays the flexible loads (C4). The loads' energy bills stay nearly the same, because each load moves consumption within its window instead of adding it; the payments under C4 also cover the small shifting losses. The registry issues the hourly credits that the data center uses for its claims (C6).
+
+\begin{table}[!htbp]
+\centering
+\caption{The six EEF contracts.}
+\label{tab:3-contracts}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Contract & Parties & Layer & Main terms \\
+\midrule
+C1 & Connection and supply & Data center and the utility (Saudi Energy; National Grid SA for a transmission connection) & Money & All consumption at the regulated tariff; firm supply; unchanged by EEF \\
+C2 & PV power purchase agreement & PV owner and SPPC & Money & All PV output injected and sold to SPPC at the PPA price (Section~\ref{sec:3-env}) \\
+C3 & EEF service agreement & Data center and aggregator & Money & Hourly obligation to step back by up to the data center's load within the contracted $P^F$; fee below the break-even price; no right to curtail the data center \\
+C4 & Flexibility agreements & Aggregator and each flexible load & Control, money & Baseline method, up and down limits, notice times, energy neutrality within the window, payments, penalties; priority override for water security \\
+C5 & Dispatch and settlement protocol & Aggregator, National Grid SA and SPPC & Control & Day-ahead schedule, network check, intraday updates, data exchange, monthly settlement \\
+C6 & Registry and claims & Aggregator, data center and the registry & Credits & PV certificates to the absorbing loads; hourly credits to the data center; no double counting with other services \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth,page=2]{fig_eef_layers.pdf}
+\caption{Power layer. All PV output is sold to the grid; the flexible loads absorb it and step back (green) by the data center's load, so the data center takes all its energy from the grid. Gray: actors that move no energy.}
+\label{fig:3-power}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth,page=3]{fig_eef_layers.pdf}
+\caption{Control and data layer (dashed). The aggregator schedules only the flexible loads, after the system operator's network check, and the registry verifies the metered shifts. The data center is never controlled, and EEF does not dispatch the PV plant (gray).}
+\label{fig:3-control}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\textwidth,page=4]{fig_eef_layers.pdf}
+\caption{Money (brown) and credits (dotted). The data center pays the tariff as today plus the EEF fee; the aggregator pays the flexible loads; the registry issues hourly credits to the data center. Labels C1--C6 refer to Table~\ref{tab:3-contracts}.}
+\label{fig:3-money}
+\end{figure}
 
 \section{Supply Configurations and Metrics}\label{sec:3-3}
 
