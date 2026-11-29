@@ -1,0 +1,10 @@
+capex_USD_per_kWp,discount_pct,lcoe_floor,fair_price_NREP_plus_reinforcement,dc_neutral_price,ceiling_tariff,fair_price_recovers_cost,payback_at_fair_simple_yr,payback_at_fair_discounted_yr
+low 400,6,23.5,27.8,48.6,48.0,yes,11,17
+low 400,8,26.9,27.8,52.0,48.0,yes,11,23
+low 400,10,30.6,27.8,55.6,48.0,no,11,not within 25
+mid 550,6,30.2,27.8,55.3,48.0,no,14,not within 25
+mid 550,8,34.9,27.8,60.0,48.0,no,14,not within 25
+mid 550,10,39.9,27.8,65.0,48.0,no,14,not within 25
+high 700,6,36.9,27.8,62.0,48.0,no,19,not within 25
+high 700,8,42.9,27.8,67.9,48.0,no,19,not within 25
+high 700,10,49.2,27.8,74.3,48.0,no,19,not within 25

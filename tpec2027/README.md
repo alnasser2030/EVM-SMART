@@ -68,3 +68,11 @@ EEF needs 2.03 MW of flexible load per MW at 90%, so the small pool (7.1 GW) is 
 `model/check_scaling.py` → `results/scaling_check.csv`: re-solving 90% at 10, 100 and 1,000 MW gives identical results per MW (2.0288 MW of flexibility, 13.195 MWh of battery, 49.57% of the load shifted), which is why size enters only through the contract overhead and the pool. The full write-up is dissertation Chapter 3 (`docs/thesis/chapter3_planning_model.pdf`).
 
 Sources: [KAPSARC DP00535, 2026](https://www.kapsarc.org/media/4pclfn4u/dp00535-evaluation-and-role-of-industrial-demand-response-in-saudi-arabia_ar-updated-to-kapsarc-8-6-26.pdf) (r23); [MEES, 1 May 2026](https://www.mees.com/2026/5/1/power-water/saudi-arabia-advances-power-system-upgrades/3f0e7c60-4560-11f1-9788-03a57d8a2e9f) (paywalled; the 77.08 GW figure is from its summary); [vision2030.ai](https://vision2030.ai/encyclopedia/saudi-arabia-electricity-consumption/) (secondary source, for the 90 GW).
+
+## PV selling price and payback
+`model/pv_price.py` → `results/pv_price.csv`. Per 100 MW at 90%, the window for the price SPPC pays for the EEF-linked PV (US$/MWh of PV):
+- floor: the developer's own PV cost (LCOE). For the fixed-tilt plant of the model (CF 20.96%) it is 23.5–49.2 across capex US$400–700/kWp and discount rates 6–10%.
+- fair: the NREP benchmark plus the reinforcement EEF saves the grid, 13.6 + 14.2 = **27.8** (10.4 halalas/kWh; 24.9–30.6 for R = 100–150). SPPC pays what it saves.
+- ceiling: the data center's own tariff, 48.
+
+The fair price recovers the PV investment when capex ≤ 495 / 416 / 355 US$/kWp at 6 / 8 / 10%. At US$400/kWp, the project IRR is 8.5% and the simple payback is 11 years within a 25-year PPA. At the fair price, with PV at the benchmark cost, EEF costs the data center US$9.6 M/yr over grid-only supply (US$10.9/MWh of its load), against US$38.7 M/yr for the battery route. The price does not change which configuration wins, because AM, RE+BESS and EEF share the same PV plant. Capex, O&M (US$10/kW-yr) and degradation (0.5%/yr) are assumptions.
