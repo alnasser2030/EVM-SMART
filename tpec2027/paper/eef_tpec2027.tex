@@ -69,7 +69,7 @@ Khanal \cite{r27} & DC tiers & Own shifting and curtailment (planner view) & PJM
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth,page=1]{fig_eef_layers.pdf}
-\caption{The EEF system in three layers; the six actors keep the same places in each panel and gray boxes take no part in that layer. (a)~Power: the data center takes all its energy from the grid and none of the PV output; the flexible loads absorb the PV and step back (green) by the data center's load. (b)~Control and data (dashed): the aggregator schedules only the flexible loads, checked by the grid operator; the data center is never controlled. (c)~Money (brown) and hourly credits (dotted).}
+\caption{The EEF system in three layers. (a)~The data center takes all its energy $L_t$ from the grid and none of the PV output $P_t$; the flexible loads absorb the PV around noon ($+u_t$) and step back by the data center's load at night ($-d_t$), shown for an illustrative day. (b)~The aggregator acts only on the flexible loads, after the operator's network check; the data center is never curtailed. Step~1, planning, is the subject of this paper. (c)~The data center pays the tariff as today plus the EEF fee $\pi$ and receives hourly credits $m_t$; the PV certificates go to the loads that absorb the PV.}
 \label{fig:arch}
 \end{figure*}
 

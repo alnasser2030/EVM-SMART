@@ -1,127 +1,324 @@
 % The EEF system in three layers: (a) power, (b) control and data, (c) money and credits.
 %   pdflatex fig_eef_layers.tex  ->  fig_eef_layers.pdf
-%   page 1: three panels side by side (Paper 2, Fig. 1, full text width)
-%   pages 2-4: one panel each, larger and with prices and contracts (dissertation, Chapter 3)
-% Every panel keeps the six boxes in the same places so the layers can be compared at a glance.
-\documentclass[tikz,border=1pt]{standalone}
+%   page 1: the three panels side by side with one legend (Paper 2, Fig. 1, full text width 18.19 cm)
+%   pages 2-4: one panel each, with contract tags C1-C6 and its own legend (dissertation, Chapter 3);
+%              include them at about 0.6\textwidth so that the 6-pt labels print at about 10 pt.
+% Drawn at final size for the paper: all text is 6 pt or larger. Symbols follow the paper:
+%   P_t PV output, L_t data-center load, u_t / d_t net up- and down-shift of the flexible loads,
+%   P^F contracted flexible power, pi EEF fee per kWh shifted, m_t credited kWh.
+\documentclass[tikz,border=0pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[scaled=0.92]{helvet}
 \renewcommand{\familydefault}{\sfdefault}
 \usetikzlibrary{arrows.meta,calc}
 
-\definecolor{pvblue}{RGB}{207,224,243}
-\definecolor{gridgray}{RGB}{226,226,224}
-\definecolor{flexgreen}{RGB}{198,232,211}
-\definecolor{aggr}{RGB}{233,226,245}
-\definecolor{reg}{RGB}{246,234,210}
+% ------------------------------------------------------------------ colours
+\definecolor{navy}{RGB}{20,44,88}
 \definecolor{ink}{RGB}{25,25,25}
-\definecolor{off}{RGB}{185,185,185}
-\definecolor{green2}{RGB}{20,130,70}
-\definecolor{money}{RGB}{150,95,10}
+\definecolor{pvblue}{RGB}{205,224,246}
+\definecolor{gridgray}{RGB}{222,222,222}
+\definecolor{flexgreen}{RGB}{200,236,206}
+\definecolor{aggr}{RGB}{228,222,248}
+\definecolor{reg}{RGB}{248,236,200}
+\definecolor{money}{RGB}{25,120,45}
+\definecolor{upC}{RGB}{55,120,200}     % +u_t: absorb PV
+\definecolor{downC}{RGB}{225,110,25}   % -d_t: step back
+\definecolor{sunY}{RGB}{245,175,20}
+\definecolor{pvdark}{RGB}{35,85,170}
+\definecolor{rackC}{RGB}{50,60,78}
+\definecolor{rackL}{RGB}{150,165,185}
+\definecolor{ledC}{RGB}{80,170,255}
+\definecolor{desC}{RGB}{60,110,160}
+\definecolor{coolC}{RGB}{40,150,200}
+\definecolor{pumpC}{RGB}{40,120,210}
+\definecolor{facC}{RGB}{75,85,100}
+\definecolor{chimC}{RGB}{200,50,40}
+\definecolor{gearC}{RGB}{110,80,180}
+\definecolor{barC}{RGB}{55,120,200}
 
+% ------------------------------------------------------------------ fonts (paper size)
 \newif\ifdetail
-% font sizes: paper (compact) or dissertation (detail)
-\newcommand{\fT}{\ifdetail\fontsize{10}{11}\else\fontsize{7.1}{8}\fi\selectfont}   % box titles
-\newcommand{\fS}{\ifdetail\fontsize{8}{9.2}\else\fontsize{6.1}{6.9}\fi\selectfont}  % box subtitles
-\newcommand{\fL}{\ifdetail\fontsize{8.4}{9.6}\else\fontsize{6.4}{7.2}\fi\selectfont}  % arrow labels
-\newcommand{\fP}{\ifdetail\fontsize{11}{12}\else\fontsize{8.2}{9}\fi\selectfont}    % panel titles
-
-% geometry in units (x, y are scaled per figure)
-\def\hw{0.69}\def\hh{0.65}
-\def\cxA{0.69}\def\cxB{2.925}\def\cxC{5.16}
-\def\cyT{3.35}\def\cyB{0.9}
-
-% \nb{cx}{cy}{fill}{title}{subtitle}{on/off}
-\newcommand{\nb}[6]{%
-  \ifnum#6=1
-    \draw[rounded corners=2.5pt, line width=0.6pt, ink!80, fill=white] ({#1-\hw},{#2-\hh}) rectangle ({#1+\hw},{#2+\hh});
-    \begin{scope}\clip[rounded corners=2.5pt] ({#1-\hw},{#2-\hh}) rectangle ({#1+\hw},{#2+\hh});
-      \fill[#3] ({#1-\hw},{#2+\hh-0.42}) rectangle ({#1+\hw},{#2+\hh});\end{scope}
-    \draw[rounded corners=2.5pt, line width=0.6pt, ink!80] ({#1-\hw},{#2-\hh}) rectangle ({#1+\hw},{#2+\hh});
-    \node[font=\bfseries\fT, text=ink, inner sep=0pt] at (#1,{#2+\hh-0.21}) {#4};
-    \node[font=\fS, text=ink, align=center, inner sep=0pt] at (#1,{#2-0.2}) {#5};
-  \else
-    \draw[rounded corners=2.5pt, line width=0.5pt, off, fill=gray!6] ({#1-\hw},{#2-\hh}) rectangle ({#1+\hw},{#2+\hh});
-    \node[font=\bfseries\fT, text=off, inner sep=0pt] at (#1,{#2+\hh-0.21}) {#4};
-  \fi}
-\newcommand{\DCname}{\ifdetail AI data center\else Data center\fi}
+\newcommand{\fH}{\fontsize{7.6}{8.5}\selectfont\bfseries}   % panel headers
+\newcommand{\fT}{\fontsize{7}{8}\selectfont\bfseries}       % box titles
+\newcommand{\fS}{\fontsize{6}{6.8}\selectfont}              % box subtitles
+\newcommand{\fL}{\fontsize{6}{6.9}\selectfont}              % labels
+\newcommand{\fN}{\fontsize{5.5}{5.5}\selectfont\bfseries}   % step numbers in circles
+\newcommand{\fB}{\fontsize{4.6}{5}\selectfont\bfseries}     % contract tags, detail pages only (about 7.5 pt in print)
 
 \tikzset{
-  energy/.style={-{Stealth[length=1.9mm,width=1.6mm]}, line width=1.0pt, ink},
-  ctrl/.style={-{Stealth[length=1.6mm,width=1.4mm]}, line width=0.65pt, ink, dash pattern=on 2.4pt off 1.6pt},
-  ctrlboth/.style={{Stealth[length=1.6mm,width=1.4mm]}-{Stealth[length=1.6mm,width=1.4mm]}, line width=0.65pt, ink, dash pattern=on 2.4pt off 1.6pt},
-  cash/.style={-{Stealth[length=1.9mm,width=1.6mm]}, line width=1.0pt, money},
-  credit/.style={-{Stealth[length=1.6mm,width=1.4mm]}, line width=0.9pt, ink, dash pattern=on 0.4pt off 1.6pt},
-  lb/.style={font=\fL, text=ink, align=center, inner sep=0.8pt},
+  energy/.style={-{Stealth[length=1.7mm,width=1.5mm]}, line width=0.9pt, ink},
+  ctrl/.style={-{Stealth[length=1.5mm,width=1.35mm]}, line width=0.6pt, ink, dash pattern=on 2.2pt off 1.4pt},
+  ctrlboth/.style={{Stealth[length=1.5mm,width=1.35mm]}-{Stealth[length=1.5mm,width=1.35mm]}, line width=0.6pt, ink, dash pattern=on 2.2pt off 1.4pt},
+  cash/.style={-{Stealth[length=1.7mm,width=1.5mm]}, line width=0.9pt, money},
+  credit/.style={-{Stealth[length=1.5mm,width=1.35mm]}, line width=0.85pt, ink, dash pattern=on 0.45pt off 1.3pt},
+  lb/.style={font=\fL, text=ink, align=center, inner sep=0.6pt},
 }
 
-% ------------------------------------------------------------------ (a) power
-\newcommand{\panelPower}{%
-  \nb{\cxA}{\cyT}{pvblue}{PV plant}{\ifdetail sized to the DC's\\annual energy\else DC-owned\fi}{1}
-  \nb{\cxB}{\cyT}{gridgray}{Grid}{single buyer\\+ operator}{1}
-  \nb{\cxC}{\cyT}{flexgreen}{Flex. loads}{\ifdetail desalination, cooling,\\pumping, industry\else desal., cooling,\\pumping\fi}{1}
-  \nb{\cxA}{\cyB}{pvblue}{\DCname}{\ifdetail constant 100 MW\\(876 GWh/yr)\else constant load\fi}{1}
-  \nb{\cxB}{\cyB}{aggr}{Aggregator}{}{0}
-  \nb{\cxC}{\cyB}{reg}{Registry}{}{0}
-  \draw[energy] (1.38,3.5) -- (2.235,3.5) node[lb, midway, above] {all\\PV};
-  \draw[energy] (3.615,3.66) -- (4.47,3.66) node[lb, midway, above] {absorb\\PV};
-  \draw[energy, green2] (4.47,3.08) -- (3.615,3.08) node[lb, midway, below, text=green2] {step\\back};
-  \draw[energy] (2.6,2.7) -- (2.6,2.12) -- (\cxA,2.12) -- (\cxA,1.55);
-  \node[lb, anchor=south] at (1.62,2.14) {\ifdetail all DC energy, every hour\else all DC energy\fi};
-  \ifdetail
-    \node[lb, anchor=north, text=green2] at (4.6,2.55) {noon: absorb up to the PV surplus\\night: reduce by the DC load};
-  \fi}
+% ------------------------------------------------------------------ geometry (cm, panel-local)
+\def\PW{5.95}\def\PH{5.45}\def\HB{4.97}       % panel width, height, header bottom
+\def\Ax{0.12}\def\Bx{1.6}                    % column A: PV plant / data center
+\def\Cx{2.12}\def\Dx{3.42}                     % column B: grid / aggregator
+\def\Ex{4.06}\def\Fx{5.83}\def\cB{2.77}                    % column C: flexible loads / registry
+\def\Ta{3.05}\def\Tb{4.85}                    % top row
+\def\Ba{0.5}\def\Bb{2.25}                     % bottom row
 
-% ------------------------------------------------------------------ (b) control and data
-\newcommand{\panelControl}{%
-  \nb{\cxA}{\cyT}{pvblue}{PV plant}{}{0}
-  \nb{\cxB}{\cyT}{gridgray}{Grid}{\ifdetail operator:\\network checks\else operator\fi}{1}
-  \nb{\cxC}{\cyT}{flexgreen}{Flex. loads}{\ifdetail follow set-points\\within their limits\else follow\\set-points\fi}{1}
-  \nb{\cxA}{\cyB}{pvblue}{\DCname}{\ifdetail never controlled\\by EEF\else never\\controlled\fi}{1}
-  \nb{\cxB}{\cyB}{aggr}{Aggregator}{\ifdetail planning (years)\\day-ahead (24 h)\\intraday MPC (minutes)\\settlement (monthly)\else day-ahead\\intraday MPC\\settlement\fi}{1}
-  \nb{\cxC}{\cyB}{reg}{Registry}{\ifdetail M\&V against\\baselines\else M\&V\fi}{1}
-  \draw[ctrlboth] (\cxB,2.7) -- (\cxB,1.55);
-  \node[lb, anchor=east] at (2.86,2.12) {\ifdetail day-ahead schedule,\\network check (C5)\else network\\check\fi};
-  \draw[ctrl] (3.615,1.35) -- (4.62,2.7);
-  \node[lb, anchor=west] at (4.22,1.92) {\ifdetail set-points\\(C4)\else set-points\fi};
-  \draw[ctrl] (5.55,2.7) -- (5.55,1.55) node[lb, midway, right] {meter\\data};
-  \draw[ctrlboth] (3.615,0.72) -- (4.47,0.72) node[lb, midway, above] {verified\\shifts};
-  \draw[ctrl] (1.38,1.05) -- (2.235,1.05) node[lb, midway, above] {load\\data};}
+% box: \bx{x1}{y1}{x2}{y2}{colour}{title}{subtitle}
+\newcommand{\bx}[7]{%
+  \fill[#5!22, rounded corners=3pt] (#1,#2) rectangle (#3,#4);
+  \begin{scope}\clip[rounded corners=3pt] (#1,#2) rectangle (#3,#4);
+    \fill[#5] (#1,{#4-0.56}) rectangle (#3,#4);
+    \draw[ink!30, line width=0.3pt] (#1,{#4-0.56}) -- (#3,{#4-0.56});
+  \end{scope}
+  \draw[rounded corners=3pt, line width=0.55pt, ink!60] (#1,#2) rectangle (#3,#4);
+  \node[font=\fT, text=ink, inner sep=0pt] at ({(#1+#3)/2},{#4-0.18}) {#6};
+  \node[font=\fS, text=ink!85, inner sep=0pt] at ({(#1+#3)/2},{#4-0.415}) {#7};}
 
-% ------------------------------------------------------------------ (c) money and credits
-\newcommand{\panelMoney}{%
-  \nb{\cxA}{\cyT}{pvblue}{PV plant}{\ifdetail owner: the DC\\(or an IPP)\else owner: DC\fi}{1}
-  \nb{\cxB}{\cyT}{gridgray}{Grid}{\ifdetail single buyer\\+ utility\else buyer +\\utility\fi}{1}
-  \nb{\cxC}{\cyT}{flexgreen}{Flex. loads}{\ifdetail energy bill\\nearly unchanged\else bill nearly\\unchanged\fi}{1}
-  \nb{\cxA}{\cyB}{pvblue}{\DCname}{pays tariff\\+ EEF fee}{1}
-  \nb{\cxB}{\cyB}{aggr}{Aggregator}{\ifdetail keeps a margin\else margin\fi}{1}
-  \nb{\cxC}{\cyB}{reg}{Registry}{\ifdetail issues hourly\\certificates\else hourly\\certificates\fi}{1}
-  \draw[cash] (2.235,3.5) -- (1.38,3.5) node[lb, midway, above, text=money] {\ifdetail PPA\\(C2)\else PPA\fi};
-  \draw[cash] (1.22,1.55) -- (2.45,2.7);
-  \node[lb, anchor=east, text=money] at (1.6,2.22) {\ifdetail tariff for all kWh,\\as today (C1)\else tariff\\(as today)\fi};
-  \draw[cash] (1.38,0.9) -- (2.235,0.9) node[lb, midway, above, text=money] {\ifdetail EEF fee\\(C3)\else EEF\\fee\fi};
-  \draw[cash] (3.615,1.35) -- (4.62,2.7);
-  \node[lb, anchor=west, text=money] at (4.22,1.92) {\ifdetail payments\\(C4)\else payments\fi};
-  \draw[credit] (\cxC,0.25) -- (\cxC,0.0) -- (\cxA,0.0) -- (\cxA,0.25);
-  \node[lb, fill=white, inner sep=1.2pt] at (\cxB,0.0) {\ifdetail hourly credits to the data center (C6)\else hourly credits\fi};}
+% contract tag (detail pages only)
+\newcommand{\ctag}[3]{\ifdetail\node[fill=navy, text=white, font=\fB, rounded corners=1pt, inner sep=0.9pt] at (#1,#2) {#3};\fi}
+
+% ------------------------------------------------------------------ icons (origin at bottom centre)
+\newcommand{\icPV}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]
+  \fill[sunY] (-0.45,0.27) circle (0.06);
+  \foreach \a in {0,45,...,315} \draw[sunY, line width=0.5pt] ($(-0.45,0.27)+(\a:0.09)$) -- ($(-0.45,0.27)+(\a:0.135)$);
+  \foreach \dx in {-0.1,0.33}{
+    \draw[gray!60!black, line width=0.5pt] (\dx-0.1,-0.2) -- (\dx-0.1,0.0) (\dx+0.08,-0.2) -- (\dx+0.08,0.05);
+    \fill[pvdark] (\dx-0.21,-0.04) -- (\dx+0.13,-0.04) -- (\dx+0.21,0.24) -- (\dx-0.13,0.24) -- cycle;
+    \foreach \t in {0.25,0.5,0.75} \draw[white!75!pvdark, line width=0.25pt] ($(\dx-0.21,-0.04)!\t!(\dx+0.13,-0.04)$) -- ($(\dx-0.13,0.24)!\t!(\dx+0.21,0.24)$);
+    \draw[white!75!pvdark, line width=0.25pt] (\dx-0.17,0.1) -- (\dx+0.17,0.1);}
+  \draw[gray!60!black, line width=0.5pt] (-0.4,-0.2) -- (0.6,-0.2);
+\end{scope}}
+\newcommand{\icPylon}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3, line width=0.45pt, ink!85]
+  \foreach \dx in {-0.18,0.18}{
+    \draw (\dx-0.1,0) -- (\dx-0.025,0.44) -- (\dx,0.52) -- (\dx+0.025,0.44) -- (\dx+0.1,0);
+    \draw (\dx-0.15,0.42) -- (\dx+0.15,0.42) (\dx-0.12,0.32) -- (\dx+0.12,0.32);
+    \draw (\dx-0.083,0.07) -- (\dx+0.05,0.30) (\dx+0.083,0.07) -- (\dx-0.05,0.30) (\dx-0.09,0.04) -- (\dx+0.09,0.04);
+    \foreach \s in {-1,1}{\draw (\dx+\s*0.14,0.42) -- (\dx+\s*0.14,0.38) (\dx+\s*0.11,0.32) -- (\dx+\s*0.11,0.28);}}
+\end{scope}}
+\newcommand{\icRack}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]
+  \foreach \dx in {-0.2,0,0.2}{
+    \fill[rackC, rounded corners=0.6pt] (\dx-0.085,0) rectangle (\dx+0.085,0.38);
+    \foreach \y in {0.06,0.13,0.20,0.27,0.34}{
+      \draw[rackL, line width=0.35pt] (\dx-0.06,\y) -- (\dx+0.025,\y);
+      \fill[ledC] (\dx+0.05,\y) circle (0.01);}}
+\end{scope}}
+\newcommand{\icDesal}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]
+  \fill[desC] (-0.15,0) rectangle (0.03,0.13);
+  \fill[desC] (-0.135,0.13) arc (180:0:0.035) (-0.055,0.13) arc (180:0:0.035);
+  \foreach \x in {-0.12,-0.07,-0.02} \fill[white] (\x,0.04) rectangle (\x+0.025,0.07);
+  \fill[desC!70] (0.05,0) rectangle (0.15,0.17);
+  \fill[desC!45] (0.1,0.17) ellipse (0.05 and 0.018);
+\end{scope}}
+\newcommand{\icCool}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]
+  \foreach \dx in {-0.07,0.07}{
+    \fill[coolC] (\dx-0.065,0) .. controls (\dx-0.03,0.11) .. (\dx-0.045,0.21) -- (\dx+0.045,0.21) .. controls (\dx+0.03,0.11) .. (\dx+0.065,0) -- cycle;
+    \fill[coolC!30] (\dx,0.25) circle (0.025);}
+\end{scope}}
+\newcommand{\icPump}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]
+  \fill[gray!55] (-0.15,0.07) rectangle (-0.07,0.11);
+  \fill[pumpC] (0,0.09) circle (0.075); \fill[white] (0,0.09) circle (0.025);
+  \fill[pumpC!70!black] (0.07,0.045) rectangle (0.19,0.135);
+  \foreach \x in {0.1,0.13,0.16} \draw[white, line width=0.3pt] (\x,0.055) -- (\x,0.125);
+  \fill[gray!60] (-0.07,0) rectangle (0.19,0.018);
+\end{scope}}
+\newcommand{\icFactory}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]
+  \fill[facC] (-0.15,0) -- (-0.15,0.1) -- (-0.09,0.15) -- (-0.09,0.1) -- (-0.03,0.15) -- (-0.03,0.1) -- (0.03,0.15) -- (0.03,0) -- cycle;
+  \foreach \x in {-0.13,-0.07,-0.01} \fill[sunY!70] (\x,0.03) rectangle (\x+0.025,0.06);
+  \fill[chimC] (0.06,0) rectangle (0.1,0.26); \fill[white] (0.06,0.17) rectangle (0.1,0.2);
+  \fill[chimC] (0.12,0) rectangle (0.155,0.21); \fill[white] (0.12,0.13) rectangle (0.155,0.155);
+\end{scope}}
+\newcommand{\icMon}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]
+  \fill[navy, rounded corners=1pt] (-0.26,0.06) rectangle (0.26,0.42);
+  \fill[white] (-0.23,0.09) rectangle (0.23,0.39);
+  \foreach \x/\h in {-0.17/0.08,-0.09/0.13,-0.01/0.10,0.07/0.17,0.15/0.21} \fill[barC] (\x-0.03,0.11) rectangle (\x+0.03,0.11+\h);
+  \draw[downC, line width=0.5pt] (-0.19,0.22) -- (-0.1,0.28) -- (0,0.25) -- (0.09,0.32) -- (0.18,0.36);
+  \fill[navy] (-0.03,0.06) -- (0.03,0.06) -- (0.05,-0.02) -- (-0.05,-0.02) -- cycle;
+  \fill[navy] (-0.12,-0.045) rectangle (0.12,-0.015);
+\end{scope}}
+\newcommand{\icGear}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]
+  \foreach \a in {0,45,...,315} \fill[gearC, rotate=\a] (-0.035,0.08) rectangle (0.035,0.135);
+  \fill[gearC] (0,0) circle (0.1); \fill[white] (0,0) circle (0.042);
+\end{scope}}
+\newcommand{\icDoc}[3]{\begin{scope}[shift={(#1,#2)}, scale=#3]
+  \fill[white] (-0.11,-0.15) -- (-0.11,0.15) -- (0.05,0.15) -- (0.11,0.09) -- (0.11,-0.15) -- cycle;
+  \draw[ink!70, line width=0.45pt, line join=round] (-0.11,-0.15) -- (-0.11,0.15) -- (0.05,0.15) -- (0.11,0.09) -- (0.11,-0.15) -- cycle (0.05,0.15) -- (0.05,0.09) -- (0.11,0.09);
+  \foreach \y in {0.07,0.02,-0.03,-0.08} \draw[ink!45, line width=0.4pt] (-0.07,\y) -- (0.03,\y);
+  \fill[money] (0.1,-0.12) circle (0.065);
+  \draw[white, line width=0.6pt] (0.07,-0.12) -- (0.093,-0.145) -- (0.135,-0.095);
+\end{scope}}
+
+% the four kinds of flexible load
+\newcommand{\flexlist}{%
+  \foreach \y/\ic/\t in {4.1/\icDesal/Desalination, 3.83/\icCool/District cooling, 3.56/\icPump/Pumping, 3.29/\icFactory/Industry}{
+    \ic{4.25}{\y-0.12}{0.95}
+    \node[font=\fL, anchor=west, inner sep=0pt] at (4.42,\y) {\t};}}
+\newcommand{\flexicons}[1]{\icDesal{4.32}{#1}{0.95}\icCool{4.74}{#1}{0.95}\icPump{5.14}{#1}{0.95}\icFactory{5.56}{#1}{0.95}}
+
+% panel frame with header bar
+\newcommand{\frameP}[1]{%
+  \fill[white, rounded corners=4pt] (0,0) rectangle (\PW,\PH);
+  \begin{scope}\clip[rounded corners=4pt] (0,0) rectangle (\PW,\PH); \fill[navy] (0,\HB) rectangle (\PW,\PH); \end{scope}
+  \draw[rounded corners=4pt, ink!30, line width=0.5pt] (0,0) rectangle (\PW,\PH);
+  \node[font=\fH, text=white] at ({\PW/2},{(\HB+\PH)/2}) {#1};}
+
+% ================================================================== (a) power
+\newcommand{\panelA}{%
+  \frameP{(a) Power (physical flow)}
+  \bx{\Ax}{\Ta}{\Bx}{\Tb}{pvblue}{PV plant}{(DC-owned)}
+  \icPV{0.87}{3.62}{1}
+  \node[font=\fL, inner sep=0pt] at (0.87,3.2) {$\Sigma P_t=\Sigma L_t$};
+  \bx{\Cx}{\Ta}{\Dx}{\Tb}{gridgray}{Grid}{(single buyer)}
+  \icPylon{\cB}{3.35}{1}
+  \bx{\Ex}{\Ta}{\Fx}{\Tb}{flexgreen}{Flexible loads}{(contracted)}
+  \flexlist
+  \bx{\Ax}{\Ba}{\Bx}{\Bb}{pvblue}{Data center}{(AI, firm load)}
+  \icRack{0.87}{1.0}{1}
+  \node[font=\fL, inner sep=0pt] at (0.87,0.72) {$L_t$ = 100 MW};
+  \draw[energy] (\Bx,4.0) -- (\Cx,4.0) node[lb, midway, above] {$P_t$} node[lb, midway, below] {all};
+  \draw[energy] (\Dx,4.0) -- (\Ex,4.0) node[lb, midway, above, text=upC] {$+u_t$} node[lb, midway, below, text=downC] {$-d_t$};
+  \draw[energy] (\cB,\Ta) -- (\cB,2.62) -- (0.87,2.62) -- (0.87,\Bb);
+  \node[lb, anchor=south] at (1.82,2.64) {$L_t$: all from the grid};
+  % one day of the loads' net shift (PV peak 3 L, 06:00-18:00; area above = area below)
+  \draw[rounded corners=3pt, line width=0.4pt, ink!35, fill=white] (\Cx,\Ba) rectangle (\Fx,\Bb);
+  \node[font=\fL\bfseries, anchor=north west, inner sep=0pt] at (2.24,2.14) {Net shift in one day};
+  \begin{scope}\clip (2.5,1.2) rectangle (5.7,2.0);
+    \fill[upC!75] (2.5,1.2) -- plot[domain=0:24, samples=121] ({2.5+0.13*\x},{1.2+0.19*(max(0,3*sin(15*(\x-6)))-1)}) -- (5.62,1.2) -- cycle;
+  \end{scope}
+  \begin{scope}\clip (2.5,0.9) rectangle (5.7,1.2);
+    \fill[downC!85] (2.5,1.2) -- plot[domain=0:24, samples=121] ({2.5+0.13*\x},{1.2+0.19*(max(0,3*sin(15*(\x-6)))-1)}) -- (5.62,1.2) -- cycle;
+  \end{scope}
+  \draw[ink!70, line width=0.35pt] (2.5,1.2) -- (5.66,1.2);
+  \draw[ink!70, line width=0.35pt] (2.5,0.92) -- (5.62,0.92);
+  \foreach \h/\t in {0/0,6/6,12/12,18/18,24/24\,h} {\draw[ink!70, line width=0.35pt] ({2.5+0.13*\h},0.92) -- ++(0,0.05);
+    \node[font=\fL, inner sep=0pt, anchor=north] at ({2.5+0.13*\h},0.88) {\t};}
+  \node[lb, anchor=east, text=upC!80!black] at (5.76,1.8) {$+u_t$: absorb PV};
+  \node[lb, anchor=west, text=downC!85!black, align=left] at (2.22,1.62) {$-d_t$: step back\\by $L_t$ (night)};
+}
+
+% ================================================================== (b) control and data
+\newcommand{\panelB}{%
+  \frameP{(b) Control and data}
+  \bx{\Ax}{\Ta}{\Bx}{\Tb}{pvblue}{PV plant}{(DC-owned)}
+  \icPV{0.87}{3.48}{1}
+  \bx{\Cx}{\Ta}{\Dx}{\Tb}{gridgray}{Grid}{(operator)}
+  \icPylon{\cB}{3.4}{1}
+  \bx{\Ex}{\Ta}{\Fx}{\Tb}{flexgreen}{Flexible loads}{(contracted)}
+  \flexicons{3.72}
+  \node[font=\fL, inner sep=0pt] at ({(\Ex+\Fx)/2},3.32) {follow set-points};
+  \bx{\Ax}{\Ba}{\Bx}{\Bb}{pvblue}{Data center}{(AI, firm load)}
+  \icRack{0.87}{1.0}{1}
+  \node[font=\fL\bfseries, text=downC!80!black, inner sep=0pt] at (0.87,0.72) {never curtailed};
+  \bx{\Cx}{\Ba}{\Fx}{\Bb}{aggr}{EEF aggregator / EMS}{(acts on the flexible loads only)}
+  \icMon{2.55}{1.0}{0.95}
+  \foreach \n/\y/\t in {1/1.5/{Planning: PV, $P^F$ (years)}, 2/1.22/{Day-ahead schedule (24 h)}, 3/0.94/{Intraday MPC (minutes)}, 4/0.66/{Settlement, M\&V (monthly)}}{
+    \ifnum\n=1 \fill[rounded corners=2pt, aggr] (3.0,\y-0.115) rectangle (5.75,\y+0.115);
+               \draw[rounded corners=2pt, navy, line width=0.5pt] (3.0,\y-0.115) rectangle (5.75,\y+0.115);
+    \else      \fill[rounded corners=2pt, white] (3.0,\y-0.115) rectangle (5.75,\y+0.115); \fi
+    \fill[navy] (3.13,\y) circle (0.088);
+    \node[font=\fN, text=white, inner sep=0pt] at (3.13,\y) {\n};
+    \node[font=\fL, anchor=west, inner sep=0pt] at (3.27,\y) {\t};}
+  \draw[ctrl] (\Bx,3.35) -- (1.86,3.35) -- (1.86,2.0) -- (\Cx,2.0);
+  \node[lb, anchor=east] at (1.81,2.65) {$P_t$: forecast\\and meter};
+  \draw[ctrlboth] (\cB,\Ta) -- (\cB,\Bb);
+  \node[lb, anchor=west] at (2.82,2.65) {network\\check};
+  \draw[ctrl] (4.3,\Bb) -- (4.3,\Ta);
+  \node[lb, anchor=west] at (4.35,2.78) {set-points\\$u_t$, $d_t$};
+  \draw[ctrl] (5.62,\Ta) -- (5.62,\Bb);
+  \node[lb, anchor=east] at (5.57,2.4) {meter data};
+  \draw[ctrl] (\Bx,1.2) -- (\Cx,1.2) node[lb, midway, above] {$L_t$};
+  \ctag{3.75}{2.65}{C5}
+  \ctag{5.38}{2.88}{C4}
+}
+
+% ================================================================== (c) money and credits
+\newcommand{\panelC}{%
+  \frameP{(c) Money and credits}
+  \bx{\Ax}{\Ta}{\Bx}{\Tb}{pvblue}{PV plant}{(DC-owned)}
+  \icPV{0.87}{3.48}{1}
+  \bx{\Cx}{\Ta}{\Dx}{\Tb}{gridgray}{Grid}{(single buyer)}
+  \icPylon{\cB}{3.4}{1}
+  \bx{\Ex}{\Ta}{\Fx}{\Tb}{flexgreen}{Flexible loads}{(contracted)}
+  \flexicons{3.78}
+  \node[font=\fL, align=center, inner sep=0pt] at ({(\Ex+\Fx)/2},3.36) {energy bill\\nearly unchanged};
+  \bx{\Ax}{\Ba}{\Bx}{\Bb}{pvblue}{Data center}{(EEF buyer)}
+  \icRack{0.87}{1.0}{1}
+  \node[font=\fL, inner sep=0pt] at (0.87,0.72) {tariff + EEF fee};
+  \bx{\Cx}{\Ba}{\Dx}{\Bb}{aggr}{Aggregator}{(EEF service)}
+  \icGear{\cB}{1.2}{1.25}
+  \node[font=\fL, inner sep=0pt] at (\cB,0.72) {margin};
+  \bx{\Ex}{\Ba}{\Fx}{\Bb}{reg}{Registry}{(hourly credits)}
+  \icDoc{4.95}{1.12}{1.3}
+  \draw[cash] (\Cx,4.0) -- (\Bx,4.0) node[lb, midway, above, text=money] {PPA};
+  \draw[cash] (1.28,\Bb) -- (2.37,\Ta);
+  \node[lb, anchor=east, text=money] at (1.63,2.65) {tariff for all $L_t$,\\as today};
+  \draw[cash] (\Bx,1.25) -- (\Cx,1.25) node[lb, midway, above=1.2pt, text=money] {EEF\\fee} node[lb, midway, below=1pt, text=money] {$\pi$};
+  \draw[cash] (3.27,\Bb) -- (4.34,\Ta);
+  \node[lb, anchor=east, text=money] at (3.52,2.62) {payment per\\kWh shifted};
+  \draw[credit] (\Dx,1.4) -- (\Ex,1.4) node[lb, midway, above] {$d_t$};
+  \draw[credit] (5.4,\Bb) -- (5.4,\Ta);
+  \node[lb, anchor=east] at (5.35,2.65) {PV\\certificates};
+  \draw[credit] (4.95,\Ba) -- (4.95,0.2) -- (0.87,0.2) -- (0.87,\Ba);
+  \node[lb, fill=white, inner sep=1pt] at (\cB,0.2) {hourly credits $m_t$ to the data center};
+  \ctag{1.86}{4.48}{C2}
+  \ctag{0.42}{2.98}{C1}
+  \ctag{1.86}{1.85}{C3}
+  \ctag{2.65}{2.98}{C4}
+  \ctag{4.62}{0.2}{C6}
+}
+
+% ------------------------------------------------------------------ legend items, chained left to right
+% \legarrow{style}{text}{previous node}{this node}
+\newcommand{\legarrow}[4]{%
+  \draw[#1] ($(#3.east)+(0.28,0)$) -- ++(0.5,0) coordinate (#4a);
+  \node[font=\fL, anchor=west, inner sep=0pt] (#4) at ($(#4a)+(0.08,0)$) {#2};}
+\newcommand{\legsym}[3]{%
+  \node[font=\fL, anchor=west, fill=pvblue!45, rounded corners=1.5pt, inner sep=1.4pt] (#3) at ($(#2.east)+(0.2,0)$) {#1};}
 
 \begin{document}
-% ================================================================== page 1: paper, three panels
+% ================================================================== page 1: paper, three panels + legend
 \detailfalse
-\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round]
-  \foreach \dx/\t/\p in {0/{(a) Power}/1, 6.15/{(b) Control and data}/2, 12.3/{(c) Money and credits}/3}{
-    \begin{scope}[shift={(\dx,0)}]
-      \node[font=\bfseries\fP, anchor=west, inner sep=0pt] at (0,4.32) {\t};
-      \ifnum\p=1 \panelPower\fi
-      \ifnum\p=2 \panelControl\fi
-      \ifnum\p=3 \panelMoney\fi
-    \end{scope}}
-  \foreach \x in {6.0, 12.15}{\draw[line width=0.4pt, gray!45] (\x,-0.1) -- (\x,4.4);}
+\begin{tikzpicture}[line cap=round, line join=round]
+  \begin{scope}[shift={(0,0)}]\panelA\end{scope}
+  \begin{scope}[shift={(6.12,0)}]\panelB\end{scope}
+  \begin{scope}[shift={(12.24,0)}]\panelC\end{scope}
+  \fill[white, rounded corners=3pt] (0,-0.66) rectangle (18.19,-0.12);
+  \draw[rounded corners=3pt, ink!30, line width=0.5pt] (0,-0.66) rectangle (18.19,-0.12);
+  \node[inner sep=0pt, anchor=west] (L0) at (-0.05,-0.39) {};
+  \legarrow{energy}{Power}{L0}{L1}
+  \legarrow{ctrl}{Control, data}{L1}{L2}
+  \legarrow{cash}{Money}{L2}{L3}
+  \legarrow{credit}{Credits}{L3}{L4}
+  \node[anchor=west, inner sep=0pt] (L5) at ($(L4.east)+(0.25,0)$) {};
+  \legsym{$P_t$: PV output}{L5}{S1}
+  \legsym{$L_t$: data-center load}{S1}{S2}
+  \legsym{$u_t$, $d_t$: up/down shift}{S2}{S3}
+  \legsym{$P^F$: flexible power}{S3}{S4}
+  \legsym{$\pi$: EEF fee per kWh shifted}{S4}{S5}
 \end{tikzpicture}
 
 % ================================================================== pages 2-4: dissertation, one panel each
 \detailtrue
-\begin{tikzpicture}[x=2.45cm, y=1.75cm, line cap=round, line join=round]\panelPower\end{tikzpicture}
-\begin{tikzpicture}[x=2.45cm, y=1.75cm, line cap=round, line join=round]\panelControl\end{tikzpicture}
-\begin{tikzpicture}[x=2.45cm, y=1.75cm, line cap=round, line join=round]\panelMoney\end{tikzpicture}
+\begin{tikzpicture}[line cap=round, line join=round]
+  \panelA
+  \draw[rounded corners=3pt, ink!30, line width=0.5pt, fill=white] (0,-0.66) rectangle (\PW,-0.12);
+  \node[inner sep=0pt, anchor=west] (L0) at (-0.08,-0.39) {};
+  \legarrow{energy}{Power}{L0}{L1}
+  \legsym{$P_t$: PV output}{L1}{S1}
+  \legsym{$L_t$: data-center load}{S1}{S2}
+\end{tikzpicture}
+\begin{tikzpicture}[line cap=round, line join=round]
+  \panelB
+  \draw[rounded corners=3pt, ink!30, line width=0.5pt, fill=white] (0,-0.66) rectangle (\PW,-0.12);
+  \node[inner sep=0pt, anchor=west] (L0) at (-0.08,-0.39) {};
+  \legarrow{ctrlboth}{Control and data}{L0}{L1}
+  \legsym{$P^F$: contracted flexible power}{L1}{S1}
+\end{tikzpicture}
+\begin{tikzpicture}[line cap=round, line join=round]
+  \panelC
+  \draw[rounded corners=3pt, ink!30, line width=0.5pt, fill=white] (0,-0.66) rectangle (\PW,-0.12);
+  \node[inner sep=0pt, anchor=west] (L0) at (-0.08,-0.39) {};
+  \legarrow{cash}{Money}{L0}{L1}
+  \legarrow{credit}{Credits}{L1}{L2}
+  \node[fill=navy, text=white, font=\fB, rounded corners=1pt, inner sep=0.9pt, anchor=west] (T) at ($(L2.east)+(0.3,0)$) {C1--C6};
+  \node[font=\fL, anchor=west, inner sep=0pt] at ($(T.east)+(0.06,0)$) {contracts};
+\end{tikzpicture}
 \end{document}
