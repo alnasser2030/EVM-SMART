@@ -1,5 +1,11 @@
 \documentclass[conference]{IEEEtran}
 \IEEEoverridecommandlockouts
+\usepackage{iftex}
+\ifXeTeX                % IEEEtran gets Times under pdfLaTeX and LuaLaTeX but not under XeLaTeX, where it falls
+  \usepackage{fontspec} % back to Latin Modern, which is wider and pushes the paper past 6 pages. Use pdfLaTeX.
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+                              ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
 \usepackage{cite}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
