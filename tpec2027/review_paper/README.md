@@ -4,7 +4,7 @@
 - `eef_review_tpec2027.tex` — source. Authors as in the companion paper: Ali Awad Ali Nasser and Mehrdad Ehsani (Texas A&M ECE).
 - Diagrams are TikZ inside the `.tex`: Fig. 1 review protocol, Fig. 4 microgrid vs smart-grid supply, Fig. 5 positioning model.
 - `make_review_figures.py` — data figures: Fig. 2 references by year (from `docs/thesis/refs.bib`), Fig. 3 illustrative hourly mismatch.
-- References: `docs/thesis/refs.bib` (the 63 verified Chapter 2 references; all are cited).
+- References: `docs/thesis/refs.bib` (the Chapter 2 bibliography). The paper cites the 63 references of the first Chapter 2 search; Chapter 2 has since grown to 89, and BibTeX includes only the cited ones.
 
 Build:
 ```bash

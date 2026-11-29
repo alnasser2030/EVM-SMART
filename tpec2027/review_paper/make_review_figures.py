@@ -31,7 +31,11 @@ def save(fig, name):
 
 
 def fig_years():
-    years = [int(y) for y in re.findall(r"\byear\s*=\s*[{\"]?(\d{4})", open(BIB, encoding="utf-8").read())]
+    cited = {k.strip() for g in re.findall(r"\\cite\{([^}]*)\}", open(os.path.join(HERE, "eef_review_tpec2027.tex"),
+                                                                    encoding="utf-8").read()) for k in g.split(",")}
+    entries = re.split(r"\n\s*\n(?=@)", open(BIB, encoding="utf-8").read())    # the shared bib also holds Chapter 2's later refs
+    years = [int(re.search(r"\byear\s*=\s*[{\"]?(\d{4})", e).group(1)) for e in entries
+             if re.match(r"\s*@\w+\{([^,]+),", e) and re.match(r"\s*@\w+\{([^,]+),", e).group(1) in cited]
     c = collections.Counter(years)
     xs = list(range(min(c), max(c) + 1))
     recent = sum(c[y] for y in (2024, 2025, 2026))

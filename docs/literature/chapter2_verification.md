@@ -75,3 +75,32 @@ Method: the bibliographic metadata of every new reference (authors, title, venue
 | [63] IEEE Std 2030.7-2017 | Specifies the microgrid controller that manages these modes | ✅ Title and scope. The DOI was corrected to 10.1109/IEEESTD.2018.8340204 |
 
 Also corrected: Section 2.2 said "more than half" of the references date from 2024–2026. The figure script's count gives 25 of the 53 screened studies, so it now reads "nearly half (25 of 53)".
+
+## Added 2026-11-29: Draft v3, chapter restructured around the problem (refs [64]–[89])
+The chapter is now ordered problem → three pillars → means → gap. New sections: 2.4 *Grid Impact of Large Loads* and 2.8 *Cost*. Section 2.6 *Reliability* is expanded to cover the system and flexibility resources. The old Sections 2.8 and 2.9 are merged into 2.11 *External Flexibility*, which adds control under uncertainty and market design. Table 2.3, a coverage matrix of the three pillars, is new, and Section 2.14 maps the gap to RQ1–RQ4.
+
+How the new references were checked: every DOI was resolved in Crossref, and the title, authors, venue, volume and pages match the reference list. The build fetches the BibTeX of each DOI from Crossref and stops if one fails. Claims were checked against:
+- the abstract (OpenAlex) for [64], [65], [66], [67], [68], [75] and [77];
+- the title and abstract scope only, with claims kept general, for [76], [78]–[82];
+- secondary summaries, because the full text was not accessible, for [72], [73] and [74];
+- the institutional pages or their coverage for the reports [69]–[71].
+
+| Ref | Claim in the chapter | Checked against | Status |
+|---|---|---|---|
+| [64] Chen et al. 2026 | Challenges on three timescales: planning/interconnection, operation/markets, dynamics/stability | Abstract | ✅ |
+| [65] Ginzburg-Ganz et al. 2025 | High power density, rapid large transients, power quality; adequacy and transmission planning strained by mismatched timelines | Abstract | ✅ |
+| [66] Ela et al. 2026 | Large single loads, fast and clustered, outgrow existing market rules | Abstract | ✅ |
+| [67] Johnson et al. 2026 | 2030 power-sector CO2 up to +28%; demand-weighted prices +6–29% nationally, up to +57% regionally; sensitive to gas prices | Abstract | ✅ |
+| [68] Mohammadi et al. 2026 | Storage at chip, rack, facility (UPS) and grid levels for grid integration; AI load profiles differ from traditional ones | Abstract | ✅ |
+| [69] NERC 2025 | July 10, 2024: 230-kV fault, ~1,500 MW of data-center load at 60 points/25 substations moved to backup via customer protection; recommends modeling and monitoring | NERC announcement and press coverage (nerc.com not reachable from this environment) | ✅ (secondary); read the PDF before publication |
+| [70] Norris et al. 2025 | 76 GW (~10% of peak) at 0.25% average annual curtailment; 98 GW at 0.5%; 126 GW at 1%; 22 largest balancing areas | Duke report page and coverage | ✅ |
+| [71] Martin & Peskoe 2025 | Review of nearly 50 proceedings; special contracts can shift costs to other customers | Harvard ELI page | ✅ |
+| [72] Apostoleris et al. 2018 | PPA prices below 3 US¢/kWh; drivers: hardware, labour, cost of capital, low taxes, thin margins; hardware the largest | Abstract summaries | ✅ (secondary) |
+| [73] Ziegler et al. 2019 | ~US$20/kWh storage energy cost for competitive baseload; energy capacity cost matters more than power; relaxing from all hours sharply cuts storage | Press releases (MIT, pv magazine) | ✅ (secondary) |
+| [74] Sepulveda et al. 2018 | Firm low-carbon resources cut zero-CO2 system cost by 10–62%; wind, solar and batteries alone escalate cost near zero emissions | Abstract via Princeton portal and MIT News | ✅ |
+| [75] Schachter et al. 2016 | DSR releases network capacity; value versus asset-heavy investment under load-growth uncertainty | Abstract | ✅ |
+| [77] Silva et al. 2022 | PRISMA review of 218 articles; response depends on awareness of the market and targeted signals | Abstract | ✅ |
+| [83] Alshehri et al. 2025 (KAPSARC) | 2.8 TWh (0.85%) in 2024 → 10.2–42.2 TWh by 2030; cloud tariff 0.18 SAR/kWh | Same source as the TPEC paper (`kapsarcdc`) | ✅ |
+| [84]–[86] | ERCOT queue >233 GW → ~474 GW, ~90% data centers; 22 GW met study requirements by April 2026; SB 6 | As in `docs/implementation/eef_saudi_framework.md` (Texas lesson); figures differ across sources | ✅ with caveat in text |
+| [87], [88] | Record peak 77.1 GW (2025); installed capacity ~90 GW | MEES summary (paywalled), vision2030.ai (secondary) | ⚠️ confirm against SERA annual statistics before publication |
+| [89] | Abu Dhabi aggregator licensing framework, Nov 2026 | WAM news (as in TPEC paper 1 `adaggregator`) | ✅ |

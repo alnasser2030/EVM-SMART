@@ -121,6 +121,92 @@ MANUAL_BIB = r"""
   year         = {2018},
   note         = {doi: 10.1109/IEEESTD.2018.8340204}
 }
+
+@techreport{r69,
+  author      = {{North American Electric Reliability Corporation}},
+  title       = {Incident Review: Large Load Loss},
+  institution = {NERC},
+  address     = {Atlanta, GA, USA},
+  month       = jan,
+  year        = {2025},
+  note        = {[Online]. Available: https://www.nerc.com/pa/rrm/ea/Documents/Incident_Review_Large_Load_Loss.pdf}
+}
+
+@techreport{r70,
+  author      = {Norris, Tyler and Profeta, Tim and Pati{\~n}o-Echeverri, Dalia and Cowie-Haskell, Adam},
+  title       = {Rethinking Load Growth: Assessing the Potential for Integration of Large Flexible Loads in {US} Power Systems},
+  institution = {Nicholas Institute for Energy, Environment \& Sustainability, Duke University},
+  address     = {Durham, NC, USA},
+  number      = {NI R 25-01},
+  month       = feb,
+  year        = {2025}
+}
+
+@techreport{r71,
+  author      = {Martin, Eliza and Peskoe, Ari},
+  title       = {Extracting Profits from the Public: How Utility Ratepayers Are Paying for {Big Tech}'s Power},
+  institution = {Harvard Law School Electricity Law Initiative},
+  address     = {Cambridge, MA, USA},
+  month       = mar,
+  year        = {2025}
+}
+
+@techreport{r83,
+  author      = {Alshehri, Khaled and AlFattani, Marwa Mahmoud and Bashmal, Laila and Alshmmari, Ghalia},
+  title       = {{AI} and Energy: The Future of Data Centers in {Saudi Arabia}},
+  institution = {King Abdullah Petroleum Studies and Research Center (KAPSARC)},
+  address     = {Riyadh, Saudi Arabia},
+  type        = {Discussion Paper},
+  month       = dec,
+  year        = {2025},
+  note        = {doi: 10.30573/KS--2025-DP69}
+}
+
+@misc{r84,
+  author       = {{Electric Reliability Council of Texas}},
+  title        = {Assessing the Grid},
+  month        = jul,
+  year         = {2026},
+  howpublished = {Presentation to the Texas Senate, 29 July 2026. [Online]. Available: https://www.ercot.com/files/docs/2026/07/29/ERCOT-Senate-July-29-Panel-1-Assessing-The-Grid.pdf}
+}
+
+@misc{r85,
+  author       = {{Utility Dive}},
+  title        = {{ERCOT}'s Large-Load Queue Jumped Almost 300\% Last Year},
+  year         = {2026},
+  howpublished = {[Online]. Available: https://www.utilitydive.com/news/ercots-large-load-queue-jumped-almost-300-last-year/808820/}
+}
+
+@misc{r86,
+  author       = {{Sidley Austin LLP}},
+  title        = {How a New Law Transforms Large Load Power Projects in {Texas}},
+  month        = nov,
+  year         = {2025},
+  howpublished = {[Online]. Available: https://www.sidley.com/en/insights/publications/2025/11/how-new-law-transforms-large-load-power-projects-in-texas}
+}
+
+@misc{r87,
+  author       = {{Middle East Economic Survey}},
+  title        = {Saudi Arabia Advances Power System Upgrades},
+  month        = may,
+  year         = {2026},
+  howpublished = {MEES, 1 May 2026}
+}
+
+@misc{r88,
+  author       = {{Vision2030.ai}},
+  title        = {Saudi Arabia Electricity Consumption},
+  year         = {2026},
+  howpublished = {[Online]. Available: https://vision2030.ai/encyclopedia/saudi-arabia-electricity-consumption/}
+}
+
+@misc{r89,
+  author       = {{Abu Dhabi Department of Energy}},
+  title        = {Abu {Dhabi} {Department} of {Energy} Issues Energy Aggregator Licensing Framework to Strengthen Grid Flexibility},
+  howpublished = {Emirates News Agency (WAM), Nov. 2026. [Online]. Available: https://www.wam.ae/en/article/c363dxt-abu-dhabi-department-energy-issues-energy},
+  month        = nov,
+  year         = {2026}
+}
 """
 MANUAL_KEYS = set(re.findall(r"@\w+\{(r\d+),", MANUAL_BIB))
 
@@ -161,6 +247,7 @@ def clean_bib(text: str) -> str:
     text = re.sub(r"DOI=\{([^}]*)\}", lambda m: "note={doi: %s}" % m.group(1), text)
     text = text.replace("@book{r23,", "@techreport{r23, type={Discussion Paper}, number={KS--2026-DP17},")
     text = text.replace("CO2", r"{CO\textsubscript{2}}")
+    text = text.replace("Ødegaard", r"{\O}degaard")             # BibTeX abbreviates initials byte-wise
     proper = {"Saudi", "Arabia", "Khobar", "Paris", "U.S.", "Türkiye", "Europe", "Korea", "Vision"}
 
     def protect(title):
@@ -201,7 +288,9 @@ def tex_inline(cell: str) -> str:
 TABLE_COLS = {  # column specs per table number (must sum to \textwidth)
     "2.2": r">{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X"
            r">{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.6cm}",
-    "2.3": r">{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}"
+    "2.3": r">{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{1.0cm}"
+           r">{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X",
+    "2.4": r">{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}"
            r">{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.4cm}",
     "2.1": r">{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X",
 }
@@ -212,7 +301,7 @@ def table_block(m) -> str:
     lines = [l for l in rows.strip().splitlines() if l.strip()]
     cells = [[c for c in l.strip().strip("|").split("|")] for l in lines]
     head, body = cells[0], [r for r in cells[2:]]
-    size = r"\scriptsize" if num == "2.2" else r"\small"
+    size = r"\scriptsize" if num in ("2.2", "2.3") else r"\small"
     out = [r"\begin{table}[!htbp]", r"\centering", f"\\caption{{{tex_inline(cap)}}}", f"\\label{{tab:{num}}}",
            size, r"\renewcommand{\arraystretch}{1.2}", f"\\begin{{tabularx}}{{\\textwidth}}{{{TABLE_COLS[num]}}}",
            r"\toprule", " & ".join(r"\textbf{" + tex_inline(h) + "}" for h in head) + r" \\", r"\midrule"]

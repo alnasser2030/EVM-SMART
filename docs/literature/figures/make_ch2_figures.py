@@ -120,7 +120,8 @@ def fig_refs_by_year():
     for b, c in zip(bars, cnt):
         if c:
             ax.text(b.get_x() + b.get_width() / 2, c + 0.2, str(c), ha="center", fontsize=8, color=INK2)
-    ax.set_xticks(yrs); ax.tick_params(axis="x", labelsize=8)
+    ax.set_xticks(yrs); ax.tick_params(axis="x", labelsize=7.5)
+    plt.setp(ax.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")
     ax.set_ylabel("References"); ax.set_ylim(0, max(cnt) + 2)
     ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
     for s in ("top", "right"):
