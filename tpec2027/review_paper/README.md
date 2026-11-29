@@ -1,4 +1,4 @@
-# TPEC 2027 review paper — internal and external flexibility for inflexible AI data centers
+# Paper 1 (TPEC 2027) — review: internal and external flexibility for inflexible AI data centers
 
 - `eef_review_tpec2027.pdf` — compiled paper (IEEE conference format, 6 pages including references; limit 6).
 - `eef_review_tpec2027.tex` — source. Authors as in the companion paper: Ali Awad Ali Nasser and Mehrdad Ehsani (Texas A&M ECE).
