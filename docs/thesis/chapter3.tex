@@ -1,12 +1,12 @@
 % Chapter 3 of the dissertation: the EEF concept, the planning model, the scenarios and the national grid context.
-% Build with main_ch3.tex. Numbers come from tpec2027/results/*.csv (scripts listed in Section 3.12).
+% Build with main_ch3.tex. Numbers come from tpec2027/results/*.csv (scripts listed in the Code and Reproducibility section).
 \chapter{External Energy Flexibility: Concept, Planning Model and Scenarios}\label{ch:model}
 
 \section{Introduction}\label{sec:3-1}
 
 Chapter~2 found no framework in which an inflexible AI data center uses the flexibility of \emph{other} loads on the grid to obtain hourly clean supply. This chapter proposes that framework, External Energy Flexibility (EEF), and answers the first research question: how EEF can be formalized, and how it compares with direct grid supply (GRID), annual matching (AM) and photovoltaics with batteries (RE+BESS) on reliability, cost and sustainability.
 
-The chapter has four parts. Sections~\ref{sec:3-2}--\ref{sec:3-3} define the concept and the four supply configurations. Sections~\ref{sec:3-4}--\ref{sec:3-7} state the data, the linear programs, the cost model and the sweep that derives the displacement target and the range of data-center sizes instead of assuming them. Sections~\ref{sec:3-8}--\ref{sec:3-10} report the results at the recommended 90\% target and the scenarios along both curves: displacement from 42\% to 100\%, and size from 0.1~MW to 6~GW. Section~\ref{sec:3-11} sets those scenarios against the Saudi grid, whose capacity is about 90~GW and whose peak is growing by about 3~GW a year. Section~\ref{sec:3-12} lists the code, and Sections~\ref{sec:3-13}--\ref{sec:3-14} state the limitations and summarize.
+The chapter has four parts. Sections~\ref{sec:3-2}--\ref{sec:3-3} define the concept and the four supply configurations. Sections~\ref{sec:3-4}--\ref{sec:3-7} state the data, the linear programs, the cost model and the sweep that derives the displacement target and the range of data-center sizes instead of assuming them. Sections~\ref{sec:3-8}--\ref{sec:3-10} report the results at the recommended 90\% target and the scenarios along both curves: displacement from 42\% to 100\%, and size from 0.1~MW to 6~GW. Section~\ref{sec:3-11} sets those scenarios against the Saudi grid, whose capacity is about 90~GW and whose peak is growing by about 3~GW a year, and Section~\ref{sec:3-env} draws the operating envelope: the displacement, size and PV selling price for which EEF works, and where each is best. Section~\ref{sec:3-12} lists the code, and Sections~\ref{sec:3-13}--\ref{sec:3-14} state the limitations and summarize.
 
 \section{The EEF Concept}\label{sec:3-2}
 
@@ -301,7 +301,7 @@ Load 00:00--06:00 (MW) & 100 & 100 & 24 & 10 \\
 
 \emph{Sustainability.} EEF and the battery reach the same 90\% and the same emissions, 49.8~kt/yr: a sixth of those under annual matching and a tenth of those under direct grid supply. EEF does so without 1,320~MWh of new batteries.
 
-\emph{Cost.} The battery costs US\$38.7~million per year; EEF costs US\$21.7~million at US\$50/MWh shifted. The break-even price (\ref{eq:3-breakeven}) is US\$89.2/MWh shifted (US\$53--146 across battery cost cases), or US\$191 per kW-yr of contracted power. On the bill alone, without valuing reinforcement or carbon, EEF wins if the single buyer pays about US\$33/MWh for the EEF-linked PV, still below the US\$48/MWh tariff.
+\emph{Cost.} The battery costs US\$38.7~million per year; EEF costs US\$21.7~million at US\$50/MWh shifted. The break-even price (\ref{eq:3-breakeven}) is US\$89.2/MWh shifted (US\$53--146 across battery cost cases), or US\$191 per kW-yr of contracted power. On the bill alone, without valuing reinforcement or carbon, EEF becomes the data center's cheapest option if the single buyer pays about US\$20--25/MWh more than the PV's cost for the EEF-linked PV; Section~\ref{sec:3-env} derives a price that is fair to both sides.
 
 \subsection{Seasons, Sensitivities and the Second Site}
 
@@ -454,6 +454,75 @@ Texas shows what happens when large constant loads arrive faster than the grid c
 
 EEF offers Saudi Arabia a different path. A data center under EEF is fully grid-connected, so it keeps grid-level reliability, yet at 90\% it adds almost nothing to the summer-evening peak and leaves only 10~MW of every 100~MW on the grid between midnight and 06:00 (24~MW with a battery; Table~\ref{tab:3-pillars}). The system can therefore host large data centers within its existing generation and much of its shared network, and keep the margin for the growth it already expects. Two cautions apply. The data center's own connection must still be sized for its full load, so the relief is at system level, upstream of its substation, not at the substation itself. And because flexible loads may sit in other regions, the transfer capacity between regions must be checked (Chapter~6).
 
+\section{The Operating Envelope: Where EEF Applies}\label{sec:3-env}
+
+A model meant to be applied elsewhere must state where it works, where it works best, and why. Three curves define the operating envelope of EEF (Figure~\ref{fig:3-envelope}); Table~\ref{tab:3-envelope} summarizes them. Each curve has a working range, set by an explicit rule, and a recommended point.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_envelope.pdf}
+\caption{Operating envelope of EEF (Riyadh). (a) Displacement: EEF's saving against the cheapest alternative for a 100-MW data center, and the share of summer evenings freed; the band is where EEF is the cheapest and frees at least 90\% of the evening load. (b) Size at 90\%: EEF's saving against the cheapest alternative for three national pools of flexible load; the band runs from where EEF becomes the cheapest to where it stops being so with the low pool. (c) PV selling price: the developer's project IRR on the EEF-linked PV plant for three capital costs; the band runs from the price that earns 8\% at US\$400/kW to the price at which SPPC pays what it saves.}
+\label{fig:3-envelope}
+\end{figure}
+
+\subsection{Displacement}
+
+EEF works where it is the cheapest of the four configurations \emph{and} frees at least 90\% of the summer-evening load: from 85\% to 99.5\% (Figure~\ref{fig:3-envelope}a). Its saving per MWh is largest at 70\%, but at 70\% only 69\% of the summer evenings are freed, so a planner who looks only at the bill would choose a point that leaves most of the evening peak on the grid. The recommended point is 90\%, for the three reasons of Section~\ref{sec:3-7}: it is the highest target reachable with the base design, the first that frees the summer evenings almost fully (99.2\%), and it costs only US\$0.3/MWh more than 80\%.
+
+\subsection{Size}
+
+At 90\%, EEF becomes the cheapest option at 8.2~MW, where its saving covers the contract overhead (\ref{eq:3-threshold}), and its saving is within 10\% of the full saving (US\$3.47/MWh) from about 82~MW (Figure~\ref{fig:3-envelope}b). The upper end is set by the national pool of flexible load, not by the model. With the low estimate of 7.1~GW, the pool is fully contracted at 3.5~GW, and the hybrid with a battery stays the cheapest option up to 4.4~GW. With the high estimate of 29.9~GW, the pool lasts to 14.7~GW and EEF stays the cheapest to about 18~GW. The recommended range is therefore about 80~MW to 3.5~GW for one contract portfolio. Smaller sites can be grouped in one contract, and larger demands depend on the pool and on the network between regions (Chapter~6).
+
+\subsection{PV Selling Price}
+
+No official price exists for PV linked to a data center, so the model so far assumed that SPPC buys it at the NREP benchmark of US\$0.0136/kWh, the tariff of the most competitive national tenders, and that this equals the plant's cost. That benchmark reflects tracking, bifacial plants with very low capital cost and long, cheap debt. For the fixed-tilt plant of this model (capacity factor 20.96\%), with capital costs of US\$400--700/kW, fixed O\&M of US\$10/kW-yr, 0.5\%/yr degradation and a 25-year life, the levelized cost is US\$0.024--0.049/kWh across discount rates of 6--10\% (Table~\ref{tab:3-price}). A fair price must therefore satisfy three conditions:
+\begin{itemize}
+\item \textbf{floor:} it recovers the developer's PV cost with a return at least equal to the discount rate;
+\item \textbf{fair to SPPC:} it is no higher than the NREP benchmark plus the reinforcement EEF saves the grid. At 90\%, EEF frees 99.3~MW of summer-evening load per 100~MW, worth US\$12.4~million per year at US\$125/kW-yr, or US\$0.014 per kWh of PV. The fair price is therefore US\$0.028/kWh (US\$0.025--0.031 for $R=100$--150), and SPPC pays no more than it saves;
+\item \textbf{ceiling:} it stays below the data center's own tariff, US\$0.048/kWh, so that other consumers do not subsidize the data center.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{PV selling price: levelized cost of the EEF-linked PV plant and payback at the fair price (per 100~MW, 25-year PPA).}
+\label{tab:3-price}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\textbf{Capex} & \textbf{LCOE at 6 / 8 / 10\%} & \textbf{Recovers cost at} & \textbf{Simple payback at} & \textbf{IRR at} \\
+(US\$/kW) & (US\$/kWh) & \textbf{US\$0.028?} & \textbf{US\$0.028 / 0.030} & \textbf{US\$0.030} \\
+\midrule
+400 & 0.024 / 0.027 / 0.031 & at 6\% and 8\% & 11 / 10 yr & 9.7\% \\
+500 & 0.028 / 0.032 / 0.037 & no & 13 / 12 yr & 7.0\% \\
+550 & 0.030 / 0.035 / 0.040 & no & 14 / 13 yr & 5.9\% \\
+700 & 0.037 / 0.043 / 0.049 & no & 19 / 17 yr & 3.5\% \\
+\bottomrule
+\multicolumn{5}{@{}p{0.92\textwidth}@{}}{\footnotesize The fair price recovers the PV investment when capex is at most US\$495, 416 and 355/kW at 6, 8 and 10\%. Fixed tilt, capacity factor 20.96\%, O\&M US\$10/kW-yr, degradation 0.5\%/yr. Source: \texttt{results/pv\_price.csv}, \texttt{results/envelope.csv}.}
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:3-envelope}c shows the developer's return against the price. The suitable window runs from US\$0.027/kWh, where a plant built at US\$400/kW earns 8\%, to US\$0.031/kWh, the fair price with $R=150$. The recommended price is about \textbf{US\$0.030/kWh (11.3 halalas/kWh)}: the developer earns an IRR of 9.7\% and recovers the investment in 10 years of a 25-year PPA, SPPC pays no more than the reinforcement it avoids, and the price stays well below the tariff. A plant built at US\$500--600/kW earns only 5--7\% at that price; it needs a lower capital cost, for example a tracking plant procured through an NREP-style tender, a carbon value (US\$50/t adds about US\$0.014/kWh), or a premium paid by the data center's tenants for 24/7 clean supply.
+
+Two points qualify these numbers. First, the price does not change which configuration wins, because AM, RE+BESS and EEF share the same PV plant: it only moves money between the data center and SPPC. Second, the PV sale does not pay for the flexibility. At US\$0.030/kWh and US\$400/kW, the PV earns its own return, and the US\$22~million per year of flexibility payments and overhead remain the cost of 90\% hourly clean supply, about US\$25 per MWh of the data center's load, against US\$38.7~million per year for the battery route.
+
+\begin{table}[!htbp]
+\centering
+\caption{Operating envelope of EEF (Riyadh; value case of Section~\ref{sec:3-6}).}
+\label{tab:3-envelope}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Dimension} & \textbf{Works} & \textbf{Recommended} & \textbf{Why} & \textbf{What sets the limit} \\
+\midrule
+Displacement & 85--99.5\% & 90\% & Highest target with the base design; first that frees the summer evenings (99.2\%); +US\$0.3/MWh over 80\% & Below 85\%: evenings not freed. Above 99.5\%: PV $\times$2--3 or weekly shifting; 100\% unreachable \\
+Size (at 90\%) & 8.2~MW to 4.4~GW (low pool) or $\approx$18~GW (high pool) & 80~MW to 3.5~GW & Saving within 10\% of the full US\$3.47/MWh; one contract portfolio & Small: contract overhead. Large: flexible-load pool (3.5 / 14.7~GW) and the network \\
+PV price & US\$0.027--0.031/kWh & US\$0.030/kWh (11.3 halalas) & Developer IRR 9.7\%, payback 10~yr; SPPC pays no more than it saves & Floor: the developer's PV cost. Fair: NREP + reinforcement avoided. Ceiling: the DC tariff, US\$0.048 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Code and Reproducibility}\label{sec:3-12}
 
 All results in this chapter come from Python~3 scripts in \texttt{tpec2027/model/}, using NumPy, SciPy (HiGHS) and Matplotlib. Table~\ref{tab:3-code} lists them in the order they run. Every number in the chapter is written to a CSV file in \texttt{tpec2027/results/}, so each can be traced to the script that produced it.
@@ -478,6 +547,8 @@ All results in this chapter come from Python~3 scripts in \texttt{tpec2027/model
 \texttt{check\_scaling.py} & Linear-scaling check & \texttt{scaling\_check},\newline Table~\ref{tab:3-scaling} \\
 \texttt{run\_scenarios.py} & Scenarios along both curves & \texttt{scenarios\_*},\newline Fig.~\ref{fig:3-scen} \\
 \texttt{grid\_context.py} & National grid context & \texttt{grid\_context\_dc},\newline \texttt{saudi\_grid\_context},\newline Fig.~\ref{fig:3-grid} \\
+\texttt{pv\_price.py} & PV selling price: cost, fair price, payback & \texttt{pv\_price}, Table~\ref{tab:3-price} \\
+\texttt{plot\_envelope.py} & The three curves of the operating envelope & \texttt{envelope},\newline Fig.~\ref{fig:3-envelope} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -491,6 +562,7 @@ All results in this chapter come from Python~3 scripts in \texttt{tpec2027/model
 \item \textbf{Emissions at the average factor.} In Saudi Arabia the marginal generator often changes little with load timing \cite{r38}, so the benefit of shifting depends on midday PV that would otherwise be curtailed, which becomes more frequent as solar penetration rises \cite{r23,r44}.
 \item \textbf{Single node.} Network constraints and transfers between regions are not modeled; the flexible-load potential was estimated for peak shaving rather than daily shifting \cite{r23}; and baselines can be gamed \cite{r45}. These are tested in Chapter~6.
 \item \textbf{National figures.} The 2025 peak is taken from a trade publication \cite{mees2026} and the installed capacity from a secondary source \cite{v2030cap}; both should be checked against SERA's annual statistics.
+\item \textbf{PV cost.} The PV capital cost, O\&M and degradation are assumptions, not data from a Saudi project, and the plant is fixed-tilt; a tracking plant would lower the cost and change the hourly profile. The NREP benchmark used as the base selling price is below the cost of this plant (Section~\ref{sec:3-env}).
 \item \textbf{Design set.} The sweep uses a window from 06:00 with PV equal to the annual use, and from 09:00 with larger plants. A window from 09:00 with PV equal to the annual use reaches 93.4\% and may lower the flexible power needed at 90\%; it is a refinement for Chapter~5.
 \end{itemize}
 
@@ -502,6 +574,7 @@ This chapter defined External Energy Flexibility, formulated it as linear progra
 \item EEF works for displacement targets of 85--99.5\% and data centers from about 8~MW; 90\% is the recommended target.
 \item At 90\%, EEF matches the battery's emissions, a sixth of those under annual matching, with 203~MW of contracted flexibility instead of 1,320~MWh of batteries, and is cheaper whenever flexibility costs less than about US\$89 per MWh shifted.
 \item Per MW, the physics does not depend on size; size matters through the contract overhead at the small end and through the national pool of flexible load at the large end (3.5~GW with the low estimate, about 14.7~GW with the high one).
+\item The operating envelope is 85--99.5\% displacement (best 90\%), about 8~MW to 3.5~GW per contract portfolio (best from about 80~MW), and a PV selling price of US\$0.027--0.031/kWh (best about US\$0.030, an IRR of 9.7\% and a 10-year payback for a plant built at US\$400/kW).
 \item On a grid of about 90~GW whose peak grows by about 3~GW a year, a 6-GW data center on grid supply alone would take 46\% of the nominal margin on summer evenings; under EEF it takes 0.35\%.
 \end{itemize}
 EEF thus lets Saudi Arabia host large AI data centers with high reliability, at the lowest cost and with the lowest emissions, without forcing the grid into the rushed expansion seen in Texas. Chapter~4 turns to operating EEF under uncertainty.

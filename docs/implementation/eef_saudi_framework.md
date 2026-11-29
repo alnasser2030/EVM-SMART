@@ -52,6 +52,7 @@
 **سعر بيع الطاقة الشمسية:** لا يوجد سعر منشور لهذه الحالة. أسعار مناقصات NREP مرجع فقط، وسعر الفائض في إطار الاستهلاك الذاتي "تحدده الهيئة" ولم يُنشر. لذلك:
 - نعتمد في الأطروحة **فرضية 13.6 دولار/م.و.س** (5.1 هللة)، وهي أقل بكثير من سعر الشراء من الشبكة (48 دولار).
 - نوصي بإضافة **قاعدة سعر شراء من ثلاث درجات** إلى الإطار التنظيمي للهيئة (القسم 7ج).
+- **السعر المقترح لشمسي EEF: ≈ 0.030 دولار/ك.و.س (11.3 هللة)** = سعر NREP + تكلفة تعزيز الشبكة التي توفرها EEF، فلا يدفع المشتري الرئيسي أكثر مما يوفّر. المطوّر الذي يبني بحوالي 400 دولار/كيلوواط يحقق عائدًا داخليًا ≈ 9.7% ويسترد استثماره في ≈ 10 سنوات من عقد مدته 25 سنة. النافذة المناسبة 0.027–0.031، والسقف تعرفة المركز 0.048.
 
 ---
 
@@ -117,8 +118,9 @@ EEF dominates when **all** of the following hold. The thresholds come from the p
 | Displacement target | **85–99.5%, recommended ≈ 90%** (summer evenings ≥ 93% freed). Up to 98%: daily shifting with PV ×1.25 and the window from 09:00. 98–99.5%: PV ×2–3 or loads that shift across a week. 100%: out of reach (ceiling ≈ 99.9%) | model |
 | Flexibility price | **< ≈ US$89/MWh shifted** at 90% (US$53–146 across battery cost cases), or **< ≈ US$191/kW-yr** of contracted power | model |
 | Flexible load on the national grid | **≈ 2.0 MW per MW of DC** at 90% (1.4 at 80%), shiftable for **≥ 8 h**, anywhere on the one national grid through the operator; the national potential (7.1–29.9 GW) exceeds planned DC capacity | model, KAPSARC 2026 |
-| Data-center size | **≈ 8 MW to 1.5 GW** (largest single campus planned); smaller sites grouped in one contract | model |
-| Grid room and carbon valued | reinforcement US$125/kW-yr + carbon US$50/t, or SPPC buys the EEF-linked PV at ≈ US$33/MWh | model, Section 7c |
+| Data-center size | **≈ 8 MW to 3.5 GW per contract portfolio** (best from ≈ 80 MW; 3.5 GW is where the low 7.1-GW flexible-load pool is fully used); smaller sites grouped in one contract | model (`plot_envelope.py`) |
+| Grid room and carbon valued | reinforcement US$125/kW-yr + carbon US$50/t, or SPPC pays ≈ US$20–25/MWh above the PV's cost for the EEF-linked PV | model, Section 7c |
+| PV selling price | **US$0.027–0.031/kWh, recommended ≈ US$0.030/kWh (11.3 halalas)**: NREP benchmark + the reinforcement EEF saves; developer IRR 9.7%, payback 10 years at US$400/kW | Section 7c, `pv_price.py` |
 | Hourly claims recognized | a registry that issues time-stamped credits | Section 7 |
 
 EEF is **not** the best choice:
@@ -143,7 +145,7 @@ The planning LP is linear, so per-MW results do not depend on size. The verdict 
 
 **Displacement curve (100-MW DC, Riyadh; NEOM within ±0.5 US$/MWh):**
 
-| Displacement | Flexible load per MW | Summer evenings freed | GRID | AM | Battery | **EEF** | PV price for EEF to win on the bill alone |
+| Displacement | Flexible load per MW | Summer evenings freed | GRID | AM | Battery | **EEF** | PV price for EEF to win on the bill alone, if the PV costs the NREP benchmark |
 |---|---|---|---|---|---|---|---|
 | 70% | 1.0 | 69% | 42.7 | 31.2 | 37.3 | **27.5** | US$25/MWh |
 | 80% | 1.4 | 83% | 42.7 | 31.2 | 41.0 | **27.7** | US$29 |
@@ -249,13 +251,19 @@ This is the bill alone. Section 4a adds what GRID and AM leave to the system (gr
 | Tier | Price (US$/MWh; halalas/kWh in brackets) | Basis | Effect per 100 MW (EEF, 90%) |
 |---|---|---|---|
 | **1. Base (recommended)** | **NREP benchmark: the latest competitively bid tariff for the same technology and region.** Round 6: US$11.0–14.9 (4.1–5.6); base case **US$13.6 (5.1)** | Cost-reflective: SPPC pays what it pays any NREP plant, so other consumers are neutral | Sales ≈ PV cost → DC net **US$63.7 M/yr (US$72.8/MWh)** |
-| **2. Optional system-value adder** | Up to **≈ +US$20 → ≈ US$33 (12.4)** with PV ×1.25; ≈ US$38 (14.4) with PV = annual use | Only if the grid benefits are shown to be worth at least the adder. Benefits: ≈ 100% of the DC's summer-evening load freed and midday PV absorbed instead of curtailed. To be quantified in Chapter 5 | At that price the DC pays **≈ US$42 M/yr = the same as plain grid supply**, so 90% displacement costs it nothing extra |
+| **2. Fair price (recommended for EEF)** | **NREP benchmark + the reinforcement EEF saves the grid: 13.6 + 14.2 = US$27.8 (10.4)**; US$24.9–30.6 for reinforcement at US$100–150/kW-yr. Recommended **≈ US$30 (11.3)** | SPPC pays no more than it saves: EEF frees 99.3 MW of summer-evening load per 100 MW (US$12.4 M/yr at US$125/kW-yr = US$14.2 per MWh of PV) | The developer of a US$400/kW plant earns an IRR of 9.7% and recovers the investment in 10 years |
 | **3. Ceiling** | **Below the DC's own tariff:** US$48 (18) for cloud; US$61.3 (23) industrial from 2027 | Above it, the DC would profit from selling midday energy back above its purchase price, a cross-subsidy paid by other consumers | — |
 
 **Sensitivity:**
 - Every US$1/MWh of sale price is worth ≈ **US$0.88 M/yr** per 100 MW to the DC (1 halala/kWh ≈ US$2.3 M/yr).
 - Below the PV's own cost (e.g. US$10.9/MWh, 4.1 halalas), the DC loses ≈ US$2.3 M/yr.
 - The price **does not change which configuration wins**, because the same PV sits in AM, RE+BESS and EEF.
+
+**The developer's view (PV cost and payback; `tpec2027/model/pv_price.py`, `plot_envelope.py`).**
+- The NREP benchmark (US$13.6/MWh) is the cost of the most competitive tracking, bifacial plants with cheap long debt. A fixed-tilt plant like the model's (capacity factor 20.96%) costs US$0.024–0.049/kWh across capex US$400–700/kW and discount rates 6–10% (O&M US$10/kW-yr, degradation 0.5%/yr, 25 years). Selling it at the benchmark would lose money.
+- The fair price (tier 2) recovers the investment when capex ≤ US$495 / 416 / 355 per kW at 6 / 8 / 10%.
+- At ≈ US$0.030/kWh: IRR 9.7% at US$400/kW, 7.0% at US$500/kW, 5.0% at US$600/kW; simple payback 10, 12 and 14 years. Costlier plants need a lower capex (a tracking plant procured through an NREP-style tender), a carbon value (US$50/t adds ≈ US$0.014/kWh) or a premium from the data center's tenants for 24/7 clean supply.
+- The PV sale earns the PV's own return; it does not pay for the flexibility. The flexibility payments and overhead (≈ US$22 M/yr per 100 MW at 90%) remain the cost of 90% hourly clean supply, against ≈ US$38.7 M/yr for the battery route. The earlier statement that at ≈ US$33–38/MWh "90% displacement costs the DC nothing extra" holds only if the PV costs the NREP benchmark.
 
 **Why not net metering at the tariff?** Valuing midday PV at US$48/MWh would make the DC's net bill ≈ US$29 M/yr while SPPC pays ≈ 3.5× the market value of midday solar. That is the "clean on paper" problem again, paid by other consumers.
 
@@ -365,7 +373,7 @@ EEF does **not** shift 100% of the data center's consumption. For a chosen displ
    - 100% is out of reach.
 5. **Prices.**
    - Pay flexibility below ≈ US$89/MWh shifted at 90% (≈ US$191/kW-yr).
-   - SPPC buys the EEF-linked PV at US$13.6/MWh (NREP benchmark). Raise it toward ≈ US$33/MWh only to pay for the grid room EEF frees. It always stays below the US$48/MWh purchase tariff.
+   - SPPC buys the EEF-linked PV at ≈ US$0.030/kWh (US$30/MWh, 11.3 halalas): the NREP benchmark plus the reinforcement EEF saves the grid, so SPPC pays no more than it saves. The developer of a plant built at ≈ US$400/kW earns ≈ 9.7% and recovers its investment in ≈ 10 years of a 25-year PPA. It always stays below the US$48/MWh purchase tariff.
 6. **Grid.** Report the summer-evening load freed next to emissions and cost, because it is EEF's main system benefit. Still size the DC's own connection for its full load, and have the operator check inter-regional transfers.
 7. **Regulation (SERA).** Add four things to the framework:
    - an aggregator licence

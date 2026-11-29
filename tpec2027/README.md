@@ -76,3 +76,13 @@ Sources: [KAPSARC DP00535, 2026](https://www.kapsarc.org/media/4pclfn4u/dp00535-
 - ceiling: the data center's own tariff, 48.
 
 The fair price recovers the PV investment when capex ≤ 495 / 416 / 355 US$/kWp at 6 / 8 / 10%. At US$400/kWp, the project IRR is 8.5% and the simple payback is 11 years within a 25-year PPA. At the fair price, with PV at the benchmark cost, EEF costs the data center US$9.6 M/yr over grid-only supply (US$10.9/MWh of its load), against US$38.7 M/yr for the battery route. The price does not change which configuration wins, because AM, RE+BESS and EEF share the same PV plant. Capex, O&M (US$10/kW-yr) and degradation (0.5%/yr) are assumptions.
+
+## Operating envelope
+`model/plot_envelope.py` (run after `pv_price.py`) → `results/envelope.csv`, `figures/fig_envelope.{pdf,png}`: the three curves that state where EEF applies and where it is best.
+- **Displacement:** works at 85–99.5%, where EEF is the cheapest and frees ≥ 90% of summer evenings. Best at 90%. The saving peaks at 70%, but only 69% of evenings are freed there.
+- **Size at 90%:** EEF is the cheapest from 8.2 MW, and within 10% of its full saving (US$3.47/MWh) from 82 MW.
+  - Low pool (7.1 GW): fully used at 3.5 GW; the EEF + battery hybrid stays the cheapest to 4.4 GW.
+  - High pool (29.9 GW): fully used at 14.7 GW; EEF stays the cheapest to ≈ 18 GW.
+- **PV selling price:** suitable at US$0.027–0.031/kWh, best ≈ US$0.030/kWh (IRR 9.7%, payback 10 years at US$400/kW). The window runs from the developer's 8% return to the fair price, with the DC tariff as ceiling.
+
+Dissertation Chapter 3, Section 3.12 and Tables 3.9–3.10, explains each curve.
