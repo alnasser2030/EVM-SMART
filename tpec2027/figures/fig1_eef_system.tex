@@ -1,0 +1,166 @@
+% Fig. 1 of Paper 2 (and Chapter 3): the EEF system. Vector figure, built with
+%   pdflatex fig1_eef_system.tex   ->  fig1_eef_system.pdf
+% Designed at 18 cm width so that labels print at about 7-9 pt when placed at \textwidth.
+\documentclass[tikz,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,calc}
+
+\definecolor{pvblue}{RGB}{207,224,243}
+\definecolor{gridgray}{RGB}{233,233,231}
+\definecolor{flexgreen}{RGB}{198,232,211}
+\definecolor{ctrlgray}{RGB}{240,240,240}
+\definecolor{peach}{RGB}{250,224,204}
+\definecolor{ink}{RGB}{25,25,25}
+\definecolor{ink2}{RGB}{85,85,85}
+\definecolor{green2}{RGB}{20,130,70}
+\definecolor{panel}{RGB}{95,130,190}
+
+% \panel{x1}{y1}{x2}{y2}{header bottom}{color}{title}{subtitle}
+\newcommand{\panel}[8]{%
+  \begin{scope}
+    \clip[rounded corners=3pt] (#1,#2) rectangle (#3,#4);
+    \fill[#6] (#1,#5) rectangle (#3,#4);
+    \fill[white] (#1,#2) rectangle (#3,#5);
+  \end{scope}
+  \draw[rounded corners=3pt, line width=0.7pt, ink!80] (#1,#2) rectangle (#3,#4);
+  \node[font=\bfseries\fontsize{9.5}{10}\selectfont, anchor=north, inner sep=0pt] at ({(#1+#3)/2},{#4-0.12}) {#7};
+  \node[font=\fontsize{7.2}{8}\selectfont, anchor=north, align=center, inner sep=0pt, text=ink] at ({(#1+#3)/2},{#4-0.52}) {#8};
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm, y=1cm, line cap=round, line join=round,
+  energy/.style={-{Stealth[length=2.2mm,width=1.8mm]}, line width=1.1pt, ink},
+  ctrl/.style={-{Stealth[length=1.8mm,width=1.5mm]}, line width=0.7pt, ink, dash pattern=on 2.6pt off 1.8pt},
+  ctrlboth/.style={{Stealth[length=1.8mm,width=1.5mm]}-{Stealth[length=1.8mm,width=1.5mm]}, line width=0.7pt, ink, dash pattern=on 2.6pt off 1.8pt},
+  credit/.style={-{Stealth[length=1.8mm,width=1.5mm]}, line width=0.9pt, ink, dash pattern=on 0.4pt off 1.7pt},
+  lbl/.style={font=\fontsize{7.2}{8}\selectfont, text=ink, align=center, inner sep=1pt},
+  small/.style={font=\fontsize{6.6}{7.4}\selectfont, text=ink, align=center, inner sep=0.5pt},
+  ic/.style={line width=0.6pt, ink}]
+
+% ------------------------------------------------------------------ panels
+\panel{0.0}{4.0}{3.4}{7.1}{6.05}{pvblue}{PV plant}{sized to the DC's annual energy}
+\panel{4.6}{4.0}{7.9}{7.1}{6.05}{gridgray}{Power grid}{single buyer + operator}
+\panel{9.5}{4.0}{14.5}{7.1}{5.85}{flexgreen}{Flexible loads}{existing loads anywhere on the grid}
+\panel{0.3}{0.75}{3.9}{3.25}{2.25}{pvblue}{AI data center}{firm, inflexible load}
+\panel{5.1}{0.75}{8.5}{3.25}{2.25}{gridgray}{Aggregator}{contracts and dispatch}
+\panel{9.9}{0.75}{13.9}{3.25}{2.25}{gridgray}{Registry / M\&V}{hourly certificates, baselines}
+
+% ------------------------------------------------------------------ control column
+\begin{scope}
+  \clip[rounded corners=3pt] (15.2,2.65) rectangle (18.0,7.1);
+  \fill[ctrlgray] (15.2,2.65) rectangle (18.0,7.1);
+\end{scope}
+\draw[rounded corners=3pt, line width=0.7pt, ink!70, dash pattern=on 2.5pt off 1.6pt] (15.2,2.65) rectangle (18.0,7.1);
+\node[font=\bfseries\fontsize{9.5}{10}\selectfont, anchor=north, inner sep=0pt] at (16.6,6.98) {Control layers};
+\foreach \y/\t in {6.05/Planning, 5.05/{Day-ahead\\scheduling}, 4.05/{Intraday\\MPC}, 3.15/Settlement}{
+  \node[draw=ink!80, fill=white, rounded corners=2pt, line width=0.6pt, minimum width=2.3cm, minimum height=0.62cm,
+        font=\fontsize{7.6}{8.4}\selectfont, align=center, inner sep=1pt] at (16.6,\y) {\t};}
+\foreach \a/\b in {5.74/5.42, 4.74/4.42, 3.74/3.48}{\draw[-{Stealth[length=1.5mm]}, line width=0.6pt, ink] (16.6,\a) -- (16.6,\b);}
+\node[fill=peach, rounded corners=3pt, minimum width=2.8cm, minimum height=1.45cm, align=center,
+      font=\bfseries\fontsize{7.6}{8.6}\selectfont, inner sep=2pt] at (16.6,1.48) {Control acts only\\on external loads,\\never on the\\data center.};
+
+% ------------------------------------------------------------------ icons: PV plant
+\foreach \px/\py in {0.22/5.05, 1.12/5.05, 0.12/4.3, 1.02/4.3}{
+  \begin{scope}[shift={(\px,\py)}]
+    \fill[panel!55] (0.12,0.15) -- (0.85,0.15) -- (0.95,0.62) -- (0.22,0.62) -- cycle;
+    \draw[ic] (0.12,0.15) -- (0.85,0.15) -- (0.95,0.62) -- (0.22,0.62) -- cycle;
+    \foreach \u in {0.25,0.5,0.75}{\draw[line width=0.35pt, white] ({0.12+0.73*\u+0.10*0},{0.15}) -- ({0.22+0.73*\u},{0.62});}
+    \draw[line width=0.35pt, white] (0.17,0.385) -- (0.9,0.385);
+    \draw[ic] (0.5,0.15) -- (0.5,0.0);
+  \end{scope}}
+\draw[ic] (2.45,4.6) rectangle (3.15,5.3);
+\draw[ic] (2.45,4.6) -- (3.15,5.3);
+\node[font=\fontsize{6.5}{7}\selectfont] at (2.64,5.12) {=};
+\node[font=\fontsize{6.5}{7}\selectfont] at (2.97,4.77) {$\sim$};
+\draw[ic] (2.12,5.4) -- (2.3,5.4) -- (2.3,5.1) -- (2.45,5.1); \draw[ic] (2.02,4.65) -- (2.3,4.65) -- (2.3,4.8) -- (2.45,4.8);
+
+% ------------------------------------------------------------------ icons: power grid (tower + bus)
+\begin{scope}[shift={(6.25,4.45)}]
+  \draw[ic, line width=0.7pt] (-0.42,0) -- (-0.1,1.3) -- (0.1,1.3) -- (0.42,0);
+  \draw[ic, line width=0.4pt] (-0.42,0) -- (0.32,0.4) -- (-0.32,0.4) -- (0.24,0.75) -- (-0.24,0.75) -- (0.16,1.05) -- (-0.16,1.05);
+  \draw[ic, line width=0.4pt] (0.42,0) -- (-0.32,0.4); \draw[ic, line width=0.4pt] (0.32,0.4) -- (-0.24,0.75); \draw[ic, line width=0.4pt] (0.24,0.75) -- (-0.16,1.05);
+  \draw[ic] (-0.62,1.05) -- (0.62,1.05); \draw[ic] (-0.48,1.27) -- (0.48,1.27);
+  \foreach \x in {-0.6,0.6}{\draw[ic, line width=0.4pt] (\x,1.05) -- (\x,0.92); \fill (\x,0.9) circle (0.03);}
+  \foreach \x in {-0.46,0.46}{\draw[ic, line width=0.4pt] (\x,1.27) -- (\x,1.14); \fill (\x,1.12) circle (0.03);}
+\end{scope}
+\draw[line width=1.4pt, ink] (4.85,4.38) -- (7.65,4.38);
+\fill (5.25,4.38) circle (0.045);
+
+% ------------------------------------------------------------------ icons: flexible loads
+\foreach \x in {10.75,12.0,13.25}{\draw[line width=0.4pt, ink!40] (\x,4.15) -- (\x,5.75);}
+\foreach \x/\t in {10.12/Desalination, 11.37/{District\\cooling}, 12.62/Pumping, 13.87/Industry}{
+  \node[small, anchor=south] at (\x,4.1) {\t};}
+% desalination: three tanks with a header pipe
+\begin{scope}[shift={(9.72,4.75)}]
+  \foreach \x in {0,0.28,0.56}{\draw[ic, rounded corners=1.5pt] (\x,0) rectangle (\x+0.2,0.68);}
+  \draw[ic] (0.1,0.68) -- (0.1,0.86) -- (0.92,0.86) -- (0.92,0.0); \draw[ic] (-0.08,0) -- (1.0,0);
+\end{scope}
+% district cooling: chiller unit with snowflake
+\begin{scope}[shift={(10.95,4.85)}]
+  \draw[ic, rounded corners=2pt] (0,0) rectangle (0.84,0.55);
+  \foreach \a in {0,60,120}{\draw[line width=0.6pt, ink] ($(0.42,0.275)+(\a:0.17)$) -- ($(0.42,0.275)+(\a+180:0.17)$);}
+  \draw[ic] (0.12,0) -- (0.12,-0.1); \draw[ic] (0.72,0) -- (0.72,-0.1); \draw[ic] (0.28,0.55) -- (0.28,0.7) -- (0.56,0.7) -- (0.56,0.55);
+\end{scope}
+% pumping: pump volute + motor
+\begin{scope}[shift={(12.62,5.12)}]
+  \draw[ic] (-0.18,0) circle (0.24); \draw[ic] (-0.18,0) circle (0.07);
+  \draw[ic, rounded corners=1pt] (0.06,-0.15) rectangle (0.5,0.15);
+  \foreach \x in {0.16,0.26,0.36}{\draw[line width=0.35pt, ink] (\x,-0.15) -- (\x,0.15);}
+  \draw[ic] (-0.18,0.24) -- (-0.18,0.4) -- (-0.45,0.4); \draw[ic] (-0.5,-0.3) -- (0.55,-0.3);
+\end{scope}
+% industry: factory
+\begin{scope}[shift={(13.42,4.78)}]
+  \draw[ic] (0,0) -- (0,0.38) -- (0.22,0.55) -- (0.22,0.38) -- (0.44,0.55) -- (0.44,0.38) -- (0.62,0.38) -- (0.62,0.95) -- (0.74,0.95) -- (0.74,0) -- cycle;
+  \foreach \x in {0.08,0.26,0.44}{\draw[ic] (\x,0.12) rectangle (\x+0.1,0.22);}
+\end{scope}
+
+% ------------------------------------------------------------------ icons: AI data center (building + racks)
+\begin{scope}[shift={(1.05,0.95)}]
+  \draw[ic] (-0.08,0) -- (2.18,0);
+  \draw[ic] (0,0) -- (0,0.92) -- (1.05,1.22) -- (2.1,0.92) -- (2.1,0);
+  \foreach \x in {0.22,0.82,1.42}{
+    \draw[ic, fill=white] (\x,0.0) rectangle (\x+0.46,0.88);
+    \foreach \y in {0.12,0.32,0.52,0.72}{\draw[line width=0.4pt, ink] (\x+0.07,\y) rectangle (\x+0.39,\y+0.11);}}
+\end{scope}
+
+% ------------------------------------------------------------------ icons: aggregator (laptop + bars)
+\begin{scope}[shift={(6.25,1.0)}]
+  \draw[ic, rounded corners=1.5pt] (0,0.18) rectangle (1.1,0.95);
+  \draw[ic] (-0.18,0.0) -- (1.28,0.0) -- (1.15,0.18) -- (-0.05,0.18) -- cycle;
+  \foreach \x/\h in {0.3/0.18, 0.47/0.3, 0.64/0.42, 0.81/0.55}{\fill[ink] (\x,0.3) rectangle (\x+0.1,0.3+\h);}
+\end{scope}
+
+% ------------------------------------------------------------------ icons: registry (certificate + seal)
+\begin{scope}[shift={(11.4,0.92)}]
+  \draw[ic] (0,0) rectangle (0.8,1.18);
+  \foreach \y/\w in {1.0/0.55, 0.84/0.6, 0.68/0.45, 0.52/0.35}{\draw[line width=0.45pt, ink] (0.12,\y) -- (0.12+\w,\y);}
+  \draw[ic, fill=white] (0.72,0.22) circle (0.2);
+  \draw[line width=0.7pt, ink] (0.63,0.22) -- (0.7,0.15) -- (0.82,0.3);
+  \draw[ic] (0.62,0.04) -- (0.58,-0.1) -- (0.66,-0.06); \draw[ic] (0.82,0.04) -- (0.86,-0.1) -- (0.78,-0.06);
+\end{scope}
+
+% ------------------------------------------------------------------ energy flows (solid)
+\draw[energy] (3.4,5.55) -- (4.6,5.55) node[lbl, midway, above=1pt] {all PV\\injected};
+\draw[energy] (7.9,5.75) -- (9.5,5.75) node[lbl, midway, above=1pt] {absorb PV};
+\draw[energy, green2] (9.5,4.85) -- (7.9,4.85) node[lbl, midway, below=1pt, text=green2] {step back\\by DC load};
+\draw[energy] (5.25,4.38) -- (5.25,3.62) -- (2.1,3.62) -- (2.1,3.25);
+\node[lbl, anchor=south] at (3.35,3.64) {all DC energy};
+
+% ------------------------------------------------------------------ contracts, dispatch, verification (dashed)
+\draw[ctrlboth] (7.05,4.0) -- (7.05,3.25);
+\node[lbl, anchor=west] at (7.12,3.63) {dispatch\\coordination};
+\draw[ctrl] (8.5,2.95) -- (10.15,4.0);
+\node[lbl, anchor=west] at (9.85,3.6) {dispatch};
+\draw[ctrl] (12.6,4.0) -- (12.6,3.25) node[lbl, midway, right=1pt] {verified\\shifts};
+\draw[ctrlboth] (8.5,1.55) -- (9.9,1.55) node[lbl, midway, above=1pt] {M\&V data};
+\draw[ctrlboth] (3.9,1.55) -- (5.1,1.55) node[lbl, midway, above=1pt] {flexibility\\contract};
+\draw[ctrl] (15.2,5.05) -- (14.5,5.05);
+\draw[ctrl] (15.2,3.15) -- (14.55,3.15) -- (14.55,2.0) -- (13.9,2.0);
+
+% ------------------------------------------------------------------ hourly credits (dotted)
+\draw[credit] (11.9,0.75) -- (11.9,0.32) -- (2.1,0.32) -- (2.1,0.75);
+\node[lbl, fill=white, inner sep=1.5pt] at (7.0,0.32) {hourly displacement credits to the data center};
+\end{tikzpicture}
+\end{document}

@@ -40,6 +40,7 @@ Large consumers usually claim clean supply through \emph{annual matching}: procu
 
 This paper proposes \emph{External Energy Flexibility} (EEF) to close this gap. Its contributions are: (i) the EEF concept, with its actors, an hourly accounting rule and a hierarchical control architecture; (ii) linear-programming formulations that quantify the hourly matching achievable with external flexibility and the storage it replaces; (iii) a sweep of hourly-matching targets and data-center sizes that shows where EEF is the best option and why 90\% is the natural target; and (iv) a case study for Riyadh, Saudi Arabia, that compares four supply configurations on reliability, emissions and cost at that target, with the break-even price of flexibility against storage.
 
+
 \section{Related Work}
 \emph{Internal data center flexibility} has been studied extensively: workload shifting with local generation~\cite{r2}, server provisioning with power procurement~\cite{r5}, spatio-temporal workload migration for 24/7 matching~\cite{r9}, and AI workload scheduling with colocated renewables~\cite{r8}; reviews organize these methods~\cite{r3}. All draw flexibility from inside the data center. \emph{Hourly matching} studies optimize portfolios of clean generation and storage under uncertainty~\cite{r14,r16} or with power purchase agreements~\cite{r15}, and assess system impacts~\cite{r10,r11}. \emph{Demand-side flexibility} research quantifies the flexibility of loads such as desalination~\cite{r19,r20}, designs procurement by grid operators~\cite{r18}, and relies on customer baselines for verification~\cite{r17}. In Saudi Arabia, industrial demand-response potential is estimated at 7.1--29.9~GW by 2030, but its role in the single-buyer market is undefined~\cite{r23}. The closest work co-locates a \emph{flexible} data center with one desalination plant and uses waste heat to cut cost~\cite{r22}. No study uses the flexibility of existing external loads to provide hourly clean supply to an \emph{inflexible} data center. Table~\ref{tab:lit} contrasts the closest studies.
 
@@ -65,16 +66,16 @@ Khanal \cite{r27} & DC tiers & Own shifting and curtailment (planner view) & PJM
 \end{tabular}
 \end{table}
 
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig1_eef_system.pdf}
+\caption{The EEF system. Solid arrows: energy (green: the flexible loads step back by the data center's load); dashed: contracts, dispatch and verification; dotted: hourly credits. The data center takes all its energy from the grid and none of the PV output.}
+\label{fig:arch}
+\end{figure*}
+
 \section{The External Energy Flexibility Concept}
 \subsection{Actors and Flows}
 Fig.~\ref{fig:arch} shows the arrangement. The data center remains fully grid-supplied, so its reliability equals that of the grid, and it uses none of the PV output. A PV plant whose annual output equals the data center's annual consumption injects all its energy into the grid and sells it to the single buyer under a power purchase agreement. Through contracts with the grid and an aggregator, \emph{all} PV output is absorbed by a portfolio of existing flexible loads, which increase their consumption while PV is generating. In return, the same loads reduce their consumption below their baseline by the data center's consumption, and the grid supply they free is credited to the data center. Each load is energy-neutral within its shifting window: it moves, rather than adds, consumption. Because absorption and reduction coincide in daylight hours, the loads' physical deviation from baseline is their net: an increase equal to PV output minus the data center's consumption around midday, and a decrease equal to the data center's consumption at night. For example, at noon with 350~MW of PV output, the loads absorb 350~MW and reduce 100~MW for a 100-MW data center, a net increase of 250~MW; at 02:00 they reduce 100~MW.
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.92\textwidth]{fig1_architecture.pdf}
-\caption{EEF architecture. Solid arrows: energy; dashed: contracts, dispatch and verification; dotted: credits. The control layers act only on the external loads, never on the data center.}
-\label{fig:arch}
-\end{figure*}
 
 \subsection{Hourly Accounting Rule}
 In each hour $t$, the data center is credited with the grid supply freed for it by the flexible loads, up to its consumption, only if (i) the same loads absorbed an equal amount of the PV output within the same window and (ii) their net deviations are verified against their baselines with interval metering. The PV output itself is credited to the flexible loads that absorb it, never to the data center. Credits are recorded in a registry as hourly certificates~\cite{r51}, which prevents double counting with other flexibility services.
@@ -241,7 +242,6 @@ Fig.~\ref{fig:monthly} shows the monthly CFE at an annual target of 90\%. EEF an
 
 \subsection{Sensitivity to PV Size and Shifting Efficiency}
 Oversizing PV by 25--50\% raises the maximum EEF matching from 91.2\% to 93.1--93.7\% and cuts the flexibility needed for 90\% from 203 to 162--151~MW, while the battery falls only from 1{,}320 to 1{,}252--1{,}227~MWh. A shifting efficiency of 0.85 lowers the ceiling to 89.3\% but leaves the break-even price per kWh shifted unchanged.
-
 
 \subsection{Location, Size and the National Grid}
 Repeating the analysis for the NEOM--Oxagon area on the Red Sea coast (27.40$^\circ$N, 35.60$^\circ$E; PV capacity factor 21.37\%) gives nearly identical results. Annual matching yields 41.5\% hourly matching, and with PV equal to the annual consumption and daily shifting EEF reaches at most 89.5\%, so 90\% requires a PV plant 1.25 times larger; it then needs 157~MW of flexibility or a 1{,}223-MWh battery, with a mid-case break-even price of US\$0.086/kWh shifted. EEF works there for the same targets, 85--99.5\%, from about 8.5~MW, so the concept is not specific to one location.
