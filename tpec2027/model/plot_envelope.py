@@ -103,6 +103,7 @@ with open(pdp.RES / "envelope.csv", "w", newline="") as fh:
     w.writerows(rows)
 
 # ------------------------------------------------------------------ figure
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})   # TrueType fonts in PDFs
 plt.rcParams.update({"font.family": "serif", "font.serif": ["DejaVu Serif"], "font.size": 7.5,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": MUTED,
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})
@@ -115,11 +116,11 @@ for ax in (a1, a2):
     ax.axvspan(x_lo, x_hi, color=BAND, alpha=.12, lw=0)
     ax.axvline(90, color=INK, lw=.7, ls=(0, (3, 2)))
     ax.set_xlim(40, 100.5); ax.grid(axis="y", color=GRIDC, lw=.5); ax.set_axisbelow(True)
-a1.plot(xs, sav, color=GREEN, lw=1.6, marker="o", ms=2.2)
+a1.plot(xs, [v / 1000 for v in sav], color=GREEN, lw=1.6, marker="o", ms=2.2)
 a1.axhline(0, color=INK2, lw=.6)
-a1.set_ylabel("Saving (US$/MWh)"); a1.tick_params(labelbottom=False)
+a1.set_ylabel("Saving (US$/kWh)"); a1.yaxis.set_major_formatter(plt.FormatStrFormatter("%.3f")); a1.tick_params(labelbottom=False)
 a1.set_title("(a) Displacement: works 85–99.5%,\nbest 90%", loc="left", fontsize=7.5)
-a1.text(90.8, max(sav) * .95, "90%", fontsize=6.4, color=INK, va="top")
+a1.text(90.8, max(sav) * .95 / 1000, "90%", fontsize=6.4, color=INK, va="top")
 a2.plot(xs, eve, color=GREEN, lw=1.6, marker="o", ms=2.2)
 a2.axhline(90, color=INK2, lw=.6, ls=(0, (1.5, 1.5)))
 a2.set_ylim(0, 105); a2.set_yticks([0, 50, 100]); a2.set_ylabel("Evenings\nfreed (%)")
@@ -127,17 +128,17 @@ a2.set_xlabel("Displacement target (%)", labelpad=1)
 
 b.axvspan(s_min, s_end["7.1 GW"] or S[-1], color=BAND, alpha=.12, lw=0)
 for name, (pool, ls) in POOLS.items():
-    b.plot(S, size_sav[name], color=GREEN, lw=1.6 if name == "unlimited" else 1.3, ls=ls, label=f"pool {name}")
+    b.plot(S, size_sav[name] / 1000, color=GREEN, lw=1.6 if name == "unlimited" else 1.3, ls=ls, label=f"pool {name}")
 b.axhline(0, color=INK2, lw=.6)
 b.axvline(s_best, color=INK, lw=.7, ls=(0, (3, 2)))
-b.set_xscale("log"); b.set_xlim(.1, 20000); b.set_ylim(-6, 5.5)
+b.set_xscale("log"); b.set_xlim(.1, 20000); b.set_ylim(-.006, .0055); b.yaxis.set_major_formatter(plt.FormatStrFormatter("%.3f"))
 b.set_xticks([.1, 1, 10, 100, 1000, 10000]); b.set_xticklabels(["0.1", "1", "10", "100", "1k", "10k"])
-b.set_xlabel("Data-center size (MW)", labelpad=1); b.set_ylabel("Saving vs the cheapest alternative (US$/MWh)")
+b.set_xlabel("Data-center size (MW)", labelpad=1); b.set_ylabel("Saving vs the cheapest alternative (US$/kWh)")
 b.set_title(f"(b) Size at 90%: works from ≈{s_min:.0f} MW,\nbest from ≈{s_best:.0f} MW", loc="left", fontsize=7.5)
-b.text(s_best * 1.15, -2.2, f"within 10% of\nthe full saving\nfrom ≈{s_best:.0f} MW", fontsize=6, color=INK)
+b.text(s_best * 1.15, -.0022, f"within 10% of\nthe full saving\nfrom ≈{s_best:.0f} MW", fontsize=6, color=INK)
 b.axvline(s_pool["7.1 GW"], color=INK2, lw=.6, ls=(0, (1.5, 1.5)))
-b.text(s_pool["7.1 GW"] * .88, -4.1, f"7.1-GW\npool full\nat {s_pool['7.1 GW'] / 1000:.1f} GW", fontsize=5.6, color=INK2, ha="right", va="top")
-b.text(.13, 2.9, "overhead\ndominates\nbelow ≈8 MW", fontsize=6, color=INK2, va="top")
+b.text(s_pool["7.1 GW"] * .88, -.0041, f"7.1-GW\npool full\nat {s_pool['7.1 GW'] / 1000:.1f} GW", fontsize=5.6, color=INK2, ha="right", va="top")
+b.text(.13, .0029, "overhead\ndominates\nbelow ≈8 MW", fontsize=6, color=INK2, va="top")
 b.legend(fontsize=5.8, frameon=False, loc="upper left", handlelength=2.4)
 
 pk = P / 1000

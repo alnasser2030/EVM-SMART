@@ -70,7 +70,7 @@ EEF & Same PV plus contracted external flexible loads & This work \\
 The three pillars are measured as follows.
 \begin{itemize}
 \item \textbf{Reliability:} the share of the data center's load served. It is 100\% in all four configurations because the data center is always supplied by the grid. The impact on the grid is reported separately as the load the data center leaves on the grid on summer evenings (June--September, 18:00--02:00), the hours that drive reinforcement.
-\item \textbf{Sustainability:} displacement $X$ and hourly-accounted emissions at the average grid factor of 0.568~tCO$_2$/MWh \cite{kfupmghg}.
+\item \textbf{Sustainability:} displacement $X$ and hourly-accounted emissions at the average grid factor of 0.568~kgCO$_2$/kWh \cite{kfupmghg}.
 \item \textbf{Cost:} the annual cost of hourly matching, the break-even flexibility price against storage, and a unit cost that adds grid reinforcement and carbon (Section~\ref{sec:3-6}).
 \end{itemize}
 
@@ -90,18 +90,18 @@ The base case is a constant 100-MW AI data center in Riyadh (24.71$^\circ$N, 46.
 \midrule
 Data-center load & 100~MW, constant (base); 0.1~MW--6~GW in the scenarios \\
 PV plant (annual matching) & 477~MWp; capacity factor 20.96\% \cite{pvgis} \\
-PV selling price & US\$13.6/MWh, equal to its cost (NREP benchmark; assumption) \\
-Grid tariff (cloud computing) & 0.18~SAR/kWh = US\$48/MWh \cite{kapsarcdc} \\
+PV selling price & US\$0.0136/kWh, equal to its cost (NREP benchmark; assumption) \\
+Grid tariff (cloud computing) & 0.18~SAR/kWh = US\$0.048/kWh \cite{kapsarcdc} \\
 Battery capital cost, 2030, 4-h & US\$124/207/338 per kWh, low/mid/high \cite{nrelbess2025} \\
 Battery round-trip efficiency & 90\% \\
 Discount rate; battery life; fixed O\&M; horizon & 8\%; 15~yr; 2.5\%/yr; 25~yr \\
 Flexibility shifting efficiency $\eta$ & 0.95 (0.85--1.0) \\
 Shifting duration $D$ & 8~h (4 and 12~h tested) \\
-Flexibility price $\pi$ & US\$50 (25--75) per MWh shifted (assumption) \\
+Flexibility price $\pi$ & US\$0.05 (0.025--0.075) per kWh shifted (assumption) \\
 Grid reinforcement $R$ & US\$125/kW-yr (100--150; assumption) \\
 Carbon price $\kappa$ & US\$50/t (assumption) \\
 EEF contract overhead $F$ & US\$0.25~M/yr per contract (0.1--0.5; assumption) \\
-Grid emission factor (average) & 0.568~tCO$_2$/MWh \cite{kfupmghg} \\
+Grid emission factor (average) & 0.568~kgCO$_2$/kWh \cite{kfupmghg} \\
 National flexible-load pool & unlimited; 29.9~GW; 7.1~GW \cite{r23} \\
 \bottomrule
 \end{tabularx}
@@ -131,7 +131,7 @@ Here $\delta_t=1$ in the first hour of each window and $\mathcal{E}$ is the set 
 \text{min-capacity:}\quad &\min\ P^F\quad\text{s.t. (\ref{eq:3-state})--(\ref{eq:3-energy})},\ \ \textstyle\sum_t d_t\ \ge\ X\sum_t L_t-\sum_t\min(L_t,P_t), \label{eq:3-min}\\
 \text{max-displacement:}\quad &\max\ \textstyle\sum_t d_t\quad\text{s.t. (\ref{eq:3-state})--(\ref{eq:3-energy}) for a given } P^F. \label{eq:3-max}
 \end{align}
-A tie-break cost of $10^{-6}$ per MWh on $u_t$ in (\ref{eq:3-min}) avoids unnecessary shifting.
+A tie-break cost of $10^{-6}$ per MWh of $u_t$ in (\ref{eq:3-min}) avoids unnecessary shifting.
 
 \subsection{Battery Linear Program}
 
@@ -143,7 +143,7 @@ where $\eta_c=\eta_d=\sqrt{0.9}$. The program minimizes $E$ subject to $\sum_t b
 
 \subsection{Break-Even Flexibility Price}
 
-Because EEF and RE+BESS share the same PV plant and grid supply, EEF is cheaper than storage at target $X$ when the payment per MWh shifted is below
+Because EEF and RE+BESS share the same PV plant and grid supply, EEF is cheaper than storage at target $X$ when the payment per kWh shifted is below
 \begin{equation}
 \pi^\ast(X)=C^B(X)\,\big/\,\textstyle\sum_t d_t(X).
 \label{eq:3-breakeven}
@@ -155,21 +155,21 @@ All programs are linear: the state, bounds and energy-neutrality constraints are
 
 \section{Cost Model and Decision Rule}\label{sec:3-6}
 
-All configurations pay the same tariff for all of the data center's consumption, and PV is sold at its cost, so the tariff and the PV plant cancel. Configuration $j$ is therefore compared by its cost per MWh of data-center consumption \emph{above} the tariff,
+All configurations pay the same tariff for all of the data center's consumption, and PV is sold at its cost, so the tariff and the PV plant cancel. Configuration $j$ is therefore compared by its cost per kWh of data-center consumption \emph{above} the tariff,
 \begin{equation}
-c_j(X,S)=\frac{C^M_j(X)}{E}+\frac{R\,(1-\rho_j)}{8.76}+\kappa\,e\,(1-X_j)+\frac{F_j}{8760\,S},
+c_j(X,S)=\frac{C^M_j(X)}{E}+\frac{R\,(1-\rho_j)}{8760}+\kappa\,e\,(1-X_j)+\frac{F_j}{8760\,S},
 \label{eq:3-unitcost}
 \end{equation}
 where:
 \begin{itemize}
 \item $C^M_j$ is the annual matching cost: zero for GRID and AM, $C^B$ for RE+BESS and $\pi\sum_t d_t$ for EEF;
-\item $E$ is the annual consumption in MWh;
+\item $E$ is the annual consumption in kWh;
 \item $R$ is the grid-reinforcement cost (US\$/kW-yr), charged on the share $1-\rho_j$ of the data center's summer-evening load that is not freed;
-\item $\kappa$ is the carbon price, $e$ the emission factor and $X_j$ the displacement;
-\item $F_j$ is a fixed annual EEF contract overhead (metering, measurement and verification, registry, aggregator administration), spread over the data-center size $S$ in MW.
+\item $\kappa$ is the carbon price (US\$/t), $e$ the emission factor (t/kWh) and $X_j$ the displacement;
+\item $F_j$ is a fixed annual EEF contract overhead (metering, measurement and verification, registry, aggregator administration), spread over the data-center size $S$ in kW.
 \end{itemize}
 
-With the base values, GRID costs US\$42.7/MWh (US\$14.3 of reinforcement and US\$28.4 of carbon) and AM US\$31.2/MWh. EEF \emph{works} at $(X,S)$ when two conditions hold: it has the lowest $c_j$ of the four configurations, and it frees at least 90\% of the data center's summer-evening load. The second condition ensures that EEF relieves the grid where reinforcement is decided, not only on an annual average.
+With the base values, GRID costs US\$0.0427/kWh, of which US\$0.0143 is reinforcement and US\$0.0284 carbon, and AM costs US\$0.0312/kWh. EEF \emph{works} at $(X,S)$ when two conditions hold: it has the lowest $c_j$ of the four configurations, and it frees at least 90\% of the data center's summer-evening load. The second condition ensures that EEF relieves the grid where reinforcement is decided, not only on an annual average.
 
 \section{Deriving the Target and the Size Range}\label{sec:3-7}
 
@@ -214,7 +214,7 @@ With the per-MW costs fixed, (\ref{eq:3-unitcost}) gives EEF a cost that falls a
 S^\ast_j=\frac{F}{8760\,\Delta_j},
 \label{eq:3-threshold}
 \end{equation}
-where $\Delta_j$ is EEF's saving per MWh against $j$ before the overhead. At 90\%, $\Delta=\$3.48$/MWh against AM, the cheapest alternative, and \$17.7/MWh against the battery, so $S^\ast=8.2$~MW and 1.6~MW. Table~\ref{tab:3-overhead} shows how these thresholds move with the overhead. The lower end of the size range is therefore a matter of contract cost, and smaller sites can share one contract.
+where $\Delta_j$ is EEF's saving per kWh against $j$ before the overhead and $S^\ast_j$ is in kW. At 90\%, $\Delta=\$0.00348$/kWh against AM, the cheapest alternative, and \$0.0177/kWh against the battery, so $S^\ast=8.2$~MW and 1.6~MW. Table~\ref{tab:3-overhead} shows how these thresholds move with the overhead. The lower end of the size range is therefore a matter of contract cost, and smaller sites can share one contract.
 
 \begin{table}[!htbp]
 \centering
@@ -238,14 +238,14 @@ Figure~\ref{fig:3-verdict} shows the two curves for Riyadh and NEOM. Along the d
 \begin{enumerate}
 \item it is the highest target reachable with PV equal to the annual consumption and the base daily window (ceiling 91.2\%);
 \item it is the first target at which the summer evenings are almost fully freed (99.2\%);
-\item it costs only US\$0.3/MWh more than 80\% while halving the emissions.
+\item it costs only US\$0.0003/kWh (1\%) more than 80\% while halving the emissions.
 \end{enumerate}
-Along the size curve, EEF is cheaper than the battery from 1.6~MW and the cheapest of all four from about 8~MW; its saving then levels off at US\$3.2--3.5/MWh against AM and US\$17.4--17.7/MWh against the battery. The upper end, 1.5~GW, is the largest single campus planned in Saudi Arabia \cite{r53}, not a limit of the method: Section~\ref{sec:3-10} extends the curve to 6~GW, where the limit becomes the national pool of flexible load. NEOM gives the same range, 85--99.5\% from about 8.5~MW.
+Along the size curve, EEF is cheaper than the battery from 1.6~MW and the cheapest of all four from about 8~MW; its saving then levels off at US\$0.0032--0.0035/kWh against AM and US\$0.0174--0.0177/kWh against the battery. The upper end, 1.5~GW, is the largest single campus planned in Saudi Arabia \cite{r53}, not a limit of the method: Section~\ref{sec:3-10} extends the curve to 6~GW, where the limit becomes the national pool of flexible load. NEOM gives the same range, 85--99.5\% from about 8.5~MW.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_verdict_curves.png}
-\caption{The two curves for Riyadh and NEOM. (a) EEF's saving per MWh against the cheapest alternative and against the battery across displacement targets (100-MW data center); (b) share of summer evenings freed; (c) EEF's saving across data-center sizes at 90\%. Value case: reinforcement US\$125/kW-yr, carbon US\$50/t, flexibility US\$50/MWh shifted, battery mid case, overhead US\$0.25~M/yr.}
+\caption{The two curves for Riyadh and NEOM. (a) EEF's saving per kWh against the cheapest alternative and against the battery across displacement targets (100-MW data center); (b) share of summer evenings freed; (c) EEF's saving across data-center sizes at 90\%. Value case: reinforcement US\$125/kW-yr, carbon US\$50/t, flexibility US\$0.05/kWh shifted, battery mid case, overhead US\$0.25~M/yr.}
 \label{fig:3-verdict}
 \end{figure}
 
@@ -293,7 +293,7 @@ Matching cost (US\$~M/yr) & 0 & $\approx 0$ & 38.7 (23.2--63.3) & 21.7 (10.9--32
 Load 19:00--23:00 (MW) & 100 & 100 & 6 & 5 \\
 Load 00:00--06:00 (MW) & 100 & 100 & 24 & 10 \\
 \bottomrule
-\multicolumn{5}{@{}p{0.97\textwidth}@{}}{\footnotesize $^\ast$At US\$50 (25--75) per MWh shifted. PV is sold at a price that recovers its cost, so AM adds no net cost. Emissions use the hourly unmatched energy and 0.568~tCO$_2$/MWh. Load: annual average added to the grid by the data center and its resources.}
+\multicolumn{5}{@{}p{0.97\textwidth}@{}}{\footnotesize $^\ast$At US\$0.05 (0.025--0.075) per kWh shifted. PV is sold at a price that recovers its cost, so AM adds no net cost. Emissions use the hourly unmatched energy and 0.568~kgCO$_2$/kWh. Load: annual average added to the grid by the data center and its resources.}
 \end{tabularx}
 \end{table}
 
@@ -301,7 +301,7 @@ Load 00:00--06:00 (MW) & 100 & 100 & 24 & 10 \\
 
 \emph{Sustainability.} EEF and the battery reach the same 90\% and the same emissions, 49.8~kt/yr: a sixth of those under annual matching and a tenth of those under direct grid supply. EEF does so without 1,320~MWh of new batteries.
 
-\emph{Cost.} The battery costs US\$38.7~million per year; EEF costs US\$21.7~million at US\$50/MWh shifted. The break-even price (\ref{eq:3-breakeven}) is US\$89.2/MWh shifted (US\$53--146 across battery cost cases), or US\$191 per kW-yr of contracted power. On the bill alone, without valuing reinforcement or carbon, EEF becomes the data center's cheapest option if the single buyer pays about US\$20--25/MWh more than the PV's cost for the EEF-linked PV; Section~\ref{sec:3-env} derives a price that is fair to both sides.
+\emph{Cost.} The battery costs US\$38.7~million per year; EEF costs US\$21.7~million at US\$0.05/kWh shifted. The break-even price (\ref{eq:3-breakeven}) is US\$0.089/kWh shifted (US\$0.053--0.146 across battery cost cases), or US\$191 per kW-yr of contracted power. On the bill alone, without valuing reinforcement or carbon, EEF becomes the data center's cheapest option if the single buyer pays about US\$0.020--0.025/kWh more than the PV's cost for the EEF-linked PV; Section~\ref{sec:3-env} derives a price that is fair to both sides.
 
 \subsection{Seasons, Sensitivities and the Second Site}
 
@@ -314,7 +314,7 @@ Figure~\ref{fig:3-monthly} shows the monthly displacement at an annual target of
 \label{fig:3-monthly}
 \end{figure}
 
-Oversizing PV by 25--50\% raises the base design's ceiling from 91.2\% to 93.1--93.7\% and cuts the flexibility needed for 90\% from 203 to 162--151~MW, while the battery falls only from 1,320 to 1,252--1,227~MWh. A shifting efficiency of 0.85 instead of 0.95 lowers the ceiling to 89.3\% but leaves the break-even price per MWh shifted unchanged. In NEOM, annual matching gives 41.5\% and the base design reaches at most 89.5\%, so 90\% needs PV $\times1.25$ with a window from 09:00. It then needs 157~MW of flexibility or 1,223~MWh of batteries, with a break-even price of US\$86.1/MWh. The concept is not specific to one location.
+Oversizing PV by 25--50\% raises the base design's ceiling from 91.2\% to 93.1--93.7\% and cuts the flexibility needed for 90\% from 203 to 162--151~MW, while the battery falls only from 1,320 to 1,252--1,227~MWh. A shifting efficiency of 0.85 instead of 0.95 lowers the ceiling to 89.3\% but leaves the break-even price per kWh shifted unchanged. In NEOM, annual matching gives 41.5\% and the base design reaches at most 89.5\%, so 90\% needs PV $\times1.25$ with a window from 09:00. It then needs 157~MW of flexibility or 1,223~MWh of batteries, with a break-even price of US\$0.086/kWh. The concept is not specific to one location.
 
 \section{Scenarios Along the Displacement Curve}\label{sec:3-9}
 
@@ -322,28 +322,28 @@ Table~\ref{tab:3-disp} and Figure~\ref{fig:3-scen}a--c follow a 100-MW data cent
 
 \begin{table}[!htbp]
 \centering
-\caption{Scenarios along the displacement curve (Riyadh, per 100~MW). Costs above the tariff in US\$/MWh of data-center load (value case); evening load on summer evenings in MW.}
+\caption{Scenarios along the displacement curve (Riyadh, per 100~MW). Costs above the tariff in US\$/kWh of data-center load (value case); evening load on summer evenings in MW.}
 \label{tab:3-disp}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}rlccccccccc@{}}
 \toprule
-& & \textbf{Flex} & \textbf{Battery} & \multicolumn{4}{c}{\textbf{Cost (US\$/MWh)}} & \textbf{Emissions} & \multicolumn{2}{c}{\textbf{Evening load}} \\
+& & \textbf{Flex} & \textbf{Battery} & \multicolumn{4}{c}{\textbf{Cost (US\$/kWh)}} & \textbf{Emissions} & \multicolumn{2}{c}{\textbf{Evening load}} \\
 \cmidrule(lr){5-8}\cmidrule(lr){10-11}
 \textbf{$X$ (\%)} & \textbf{EEF design} & (MW) & (MWh) & GRID & AM & BESS & EEF & (kt/yr) & BESS & EEF \\
 \midrule
-42 & PV$\times$1.25, 09:00 & 2 & 14 & 42.7 & 31.2 & 31.0 & 31.0 & 289 & 98 & 98 \\
-50 & PV$\times$1.25, 09:00 & 28 & 217 & 42.7 & 31.2 & 32.4 & 30.2 & 249 & 77 & 80 \\
-60 & PV$\times$1.25, 09:00 & 62 & 472 & 42.7 & 31.2 & 34.7 & 28.9 & 199 & 52 & 56 \\
-70 & PV$\times$1.25, 09:00 & 99 & 730 & 42.7 & 31.2 & 37.3 & 27.5 & 149 & 30 & 31 \\
-80 & PV$\times$1.25, 09:00 & 137 & 990 & 42.7 & 31.2 & 41.0 & 27.7 & 99.5 & 15 & 17 \\
-\textbf{85} & PV$\times$1, 06:00 & 165 & 1,120 & 42.7 & 31.2 & 43.1 & 27.8 & 74.6 & 9.1 & 7.1 \\
-\textbf{90} & PV$\times$1, 06:00 & 203 & 1,252 & 42.7 & 31.2 & 45.5 & 28.0 & 49.8 & 4.6 & 0.7 \\
-\textbf{95} & PV$\times$1.25, 09:00 & 205 & 1,388 & 42.7 & 31.2 & 48.1 & 28.6 & 24.9 & 1.0 & 0.5 \\
-\textbf{98} & PV$\times$1.5, 09:00 & 227 & 1,490 & 42.7 & 31.2 & 50.5 & 28.8 & 10.0 & 0.1 & 0.0 \\
-\textbf{99} & PV$\times$3, 09:00 & 206 & 1,459 & 42.7 & 31.2 & 49.2 & 28.0 & 5.0 & 0.0 & 0.0 \\
-\textbf{99.5} & PV$\times$2, weekly & 263 & 2,016 & 42.7 & 31.2 & 67.7 & 28.6 & 2.5 & 0.0 & 0.0 \\
+42 & PV$\times$1.25, 09:00 & 2 & 14 & 0.0427 & 0.0312 & 0.0310 & 0.0310 & 289 & 98 & 98 \\
+50 & PV$\times$1.25, 09:00 & 28 & 217 & 0.0427 & 0.0312 & 0.0324 & 0.0302 & 249 & 77 & 80 \\
+60 & PV$\times$1.25, 09:00 & 62 & 472 & 0.0427 & 0.0312 & 0.0347 & 0.0289 & 199 & 52 & 56 \\
+70 & PV$\times$1.25, 09:00 & 99 & 730 & 0.0427 & 0.0312 & 0.0373 & 0.0275 & 149 & 30 & 31 \\
+80 & PV$\times$1.25, 09:00 & 137 & 990 & 0.0427 & 0.0312 & 0.0410 & 0.0277 & 99.5 & 15 & 17 \\
+\textbf{85} & PV$\times$1, 06:00 & 165 & 1,120 & 0.0427 & 0.0312 & 0.0431 & 0.0278 & 74.6 & 9.1 & 7.1 \\
+\textbf{90} & PV$\times$1, 06:00 & 203 & 1,252 & 0.0427 & 0.0312 & 0.0455 & 0.0280 & 49.8 & 4.6 & 0.7 \\
+\textbf{95} & PV$\times$1.25, 09:00 & 205 & 1,388 & 0.0427 & 0.0312 & 0.0481 & 0.0286 & 24.9 & 1.0 & 0.5 \\
+\textbf{98} & PV$\times$1.5, 09:00 & 227 & 1,490 & 0.0427 & 0.0312 & 0.0505 & 0.0288 & 10.0 & 0.1 & 0.0 \\
+\textbf{99} & PV$\times$3, 09:00 & 206 & 1,459 & 0.0427 & 0.0312 & 0.0492 & 0.0280 & 5.0 & 0.0 & 0.0 \\
+\textbf{99.5} & PV$\times$2, weekly & 263 & 2,016 & 0.0427 & 0.0312 & 0.0677 & 0.0286 & 2.5 & 0.0 & 0.0 \\
 100 & \multicolumn{10}{l}{not reachable (ceiling about 99.9\%)} \\
 \bottomrule
 \multicolumn{11}{@{}p{0.97\textwidth}@{}}{\footnotesize Bold: EEF works (cheapest and $\ge$90\% of summer evenings freed). Battery: its own cheapest allowed design, so it can differ from Table~\ref{tab:3-pillars}. GRID and AM leave 100~MW on summer evenings and emit 498 and 296~kt/yr in every row. Full table: \texttt{results/scenarios\_displacement.csv}.}
@@ -353,7 +353,7 @@ Table~\ref{tab:3-disp} and Figure~\ref{fig:3-scen}a--c follow a 100-MW data cent
 Three regions appear.
 \begin{itemize}
 \item \textbf{Below 85\%:} EEF is already the cheapest option from 45\% upward, but it leaves 17--98~MW of a 100-MW data center on the grid on summer evenings. It saves money and emissions but does not yet free the grid where reinforcement is decided.
-\item \textbf{From 85\% to 99.5\%:} EEF is the cheapest and frees at least 90\% of the evening load. Its cost stays between US\$27.8 and US\$28.8/MWh, while the battery's rises from US\$43 to US\$68/MWh because each further point needs more storage. Emissions fall from 75 to 2.5~kt/yr.
+\item \textbf{From 85\% to 99.5\%:} EEF is the cheapest and frees at least 90\% of the evening load. Its cost stays between US\$0.0278 and US\$0.0288/kWh, while the battery's rises from US\$0.043 to US\$0.068/kWh because each further point needs more storage. Emissions fall from 75 to 2.5~kt/yr.
 \item \textbf{At 100\%:} no design reaches it (Section~\ref{sec:3-7}).
 \end{itemize}
 
@@ -363,7 +363,7 @@ Table~\ref{tab:3-size} and Figure~\ref{fig:3-scen}d--f follow the data-center si
 
 \begin{table}[!htbp]
 \centering
-\caption{Scenarios along the size curve at 90\% (Riyadh). Costs above the tariff in US\$/MWh; evening load on summer evenings.}
+\caption{Scenarios along the size curve at 90\% (Riyadh). Costs above the tariff in US\$/kWh; evening load on summer evenings.}
 \label{tab:3-size}
 \footnotesize
 \setlength{\tabcolsep}{3.2pt}
@@ -374,17 +374,17 @@ Table~\ref{tab:3-size} and Figure~\ref{fig:3-scen}d--f follow the data-center si
 \cmidrule(lr){2-3}\cmidrule(lr){6-8}\cmidrule(lr){9-10}
 (MW) & unlim. & 7.1~GW & (7.1~GW pool) & (GW) & GRID & BESS & EEF & GRID & EEF & (US\$~M/yr) \\
 \midrule
-1 & 56.3 & 56.3 & AM & 0.002 & 1 & 0.05 & 0.01 & 0.005 & 0.0005 & 0.1 \\
-8 & 31.3 & 31.3 & AM & 0.016 & 8 & 0.4 & 0.1 & 0.04 & 0.004 & 1.0 \\
-10 & 30.6 & 30.6 & EEF & 0.020 & 10 & 0.5 & 0.1 & 0.05 & 0.005 & 1.2 \\
-100 & 28.0 & 28.0 & EEF & 0.20 & 100 & 4.6 & 0.7 & 0.50 & 0.05 & 12.4 \\
-1,000 & 27.8 & 27.8 & EEF & 2.0 & 1,000 & 46 & 7.5 & 5.0 & 0.50 & 124 \\
-1,500 & 27.8 & 27.8 & EEF & 3.0 & 1,500 & 70 & 11 & 7.5 & 0.75 & 186 \\
-3,000 & 27.7 & 27.7 & EEF & 6.1 & 3,000 & 139 & 22.5 & 14.9 & 1.5 & 372 \\
-4,500 & 27.7 & 31.7 & AM & 9.1 & 4,500 & 209 & 34 (73) & 22.4 & 2.2 & 558 \\
-6,000 & 27.7 & 35.1 & AM & 12.2 & 6,000 & 278 & 45 (142) & 29.9 & 3.0 & 744 \\
+1 & 0.0563 & 0.0563 & AM & 0.002 & 1 & 0.05 & 0.01 & 0.005 & 0.0005 & 0.1 \\
+8 & 0.0313 & 0.0313 & AM & 0.016 & 8 & 0.4 & 0.1 & 0.04 & 0.004 & 1.0 \\
+10 & 0.0306 & 0.0306 & EEF & 0.020 & 10 & 0.5 & 0.1 & 0.05 & 0.005 & 1.2 \\
+100 & 0.0280 & 0.0280 & EEF & 0.20 & 100 & 4.6 & 0.7 & 0.50 & 0.05 & 12.4 \\
+1,000 & 0.0278 & 0.0278 & EEF & 2.0 & 1,000 & 46 & 7.5 & 5.0 & 0.50 & 124 \\
+1,500 & 0.0278 & 0.0278 & EEF & 3.0 & 1,500 & 70 & 11 & 7.5 & 0.75 & 186 \\
+3,000 & 0.0277 & 0.0277 & EEF & 6.1 & 3,000 & 139 & 22.5 & 14.9 & 1.5 & 372 \\
+4,500 & 0.0277 & 0.0317 & AM & 9.1 & 4,500 & 209 & 34 (73) & 22.4 & 2.2 & 558 \\
+6,000 & 0.0277 & 0.0351 & AM & 12.2 & 6,000 & 278 & 45 (142) & 29.9 & 3.0 & 744 \\
 \bottomrule
-\multicolumn{11}{@{}p{0.97\textwidth}@{}}{\footnotesize GRID US\$42.7, AM US\$31.2 and BESS US\$45.5/MWh at every size. Flex: contracted flexible power with an unlimited pool. Evening load in brackets: with the 7.1-GW pool. AM emits 17.8~Mt/yr at 6~GW. Reinforcement avoided against GRID at US\$125/kW-yr. With the 29.9-GW pool every row equals the unlimited case. Full table: \texttt{results/scenarios\_size.csv}.}
+\multicolumn{11}{@{}p{0.97\textwidth}@{}}{\footnotesize GRID US\$0.0427, AM US\$0.0312 and BESS US\$0.0455/kWh at every size. Flex: contracted flexible power with an unlimited pool. Evening load in brackets: with the 7.1-GW pool. AM emits 17.8~Mt/yr at 6~GW. Reinforcement avoided against GRID at US\$125/kW-yr. With the 29.9-GW pool every row equals the unlimited case. Full table: \texttt{results/scenarios\_size.csv}.}
 \end{tabular}
 \end{table}
 
@@ -397,9 +397,9 @@ Table~\ref{tab:3-size} and Figure~\ref{fig:3-scen}d--f follow the data-center si
 
 The size scenarios show four things.
 \begin{enumerate}
-\item \textbf{Small sites} (below about 8~MW) pay too much contract overhead per MWh; AM is cheaper, and grouping sites in one contract is the remedy.
+\item \textbf{Small sites} (below about 8~MW) pay too much contract overhead per kWh; AM is cheaper, and grouping sites in one contract is the remedy.
 \item \textbf{From about 8~MW to 3.5~GW}, EEF is the cheapest with every pool. At 3.5~GW it needs 7.1~GW of flexible load (2.03~MW per MW), the whole low-estimate pool.
-\item \textbf{Above 3.5~GW with the low pool}, a battery must cover the rest of the target. The hybrid costs more than AM (US\$31.7 and US\$35.1 against US\$31.2/MWh at 4.5 and 6~GW), but it still leaves only 73--142~MW of a 4.5--6~GW center on the grid on summer evenings. With the high pool, EEF stays the cheapest up to 6~GW and beyond, to about 14.7~GW.
+\item \textbf{Above 3.5~GW with the low pool}, a battery must cover the rest of the target. The hybrid costs more than AM (US\$0.0317 and US\$0.0351 against US\$0.0312/kWh at 4.5 and 6~GW), but it still leaves only 73--142~MW of a 4.5--6~GW center on the grid on summer evenings. With the high pool, EEF stays the cheapest up to 6~GW and beyond: the pool lasts to about 14.7~GW, and EEF stays the cheapest to about 18~GW.
 \item \textbf{The grid effect grows with size.} At 6~GW, GRID and AM leave 6,000~MW on the grid on summer evenings, the battery 278~MW and EEF 45~MW. EEF avoids about US\$744~million per year of reinforcement against GRID and cuts emissions from 29.9 to 3.0~Mt/yr.
 \end{enumerate}
 
@@ -467,11 +467,11 @@ A model meant to be applied elsewhere must state where it works, where it works 
 
 \subsection{Displacement}
 
-EEF works where it is the cheapest of the four configurations \emph{and} frees at least 90\% of the summer-evening load: from 85\% to 99.5\% (Figure~\ref{fig:3-envelope}a). Its saving per MWh is largest at 70\%, but at 70\% only 69\% of the summer evenings are freed, so a planner who looks only at the bill would choose a point that leaves most of the evening peak on the grid. The recommended point is 90\%, for the three reasons of Section~\ref{sec:3-7}: it is the highest target reachable with the base design, the first that frees the summer evenings almost fully (99.2\%), and it costs only US\$0.3/MWh more than 80\%.
+EEF works where it is the cheapest of the four configurations \emph{and} frees at least 90\% of the summer-evening load: from 85\% to 99.5\% (Figure~\ref{fig:3-envelope}a). Its saving per kWh is largest at 70\%, but at 70\% only 69\% of the summer evenings are freed, so a planner who looks only at the bill would choose a point that leaves most of the evening peak on the grid. The recommended point is 90\%, for the three reasons of Section~\ref{sec:3-7}: it is the highest target reachable with the base design, the first that frees the summer evenings almost fully (99.2\%), and it costs only US\$0.0003/kWh more than 80\%.
 
 \subsection{Size}
 
-At 90\%, EEF becomes the cheapest option at 8.2~MW, where its saving covers the contract overhead (\ref{eq:3-threshold}), and its saving is within 10\% of the full saving (US\$3.47/MWh) from about 82~MW (Figure~\ref{fig:3-envelope}b). The upper end is set by the national pool of flexible load, not by the model. With the low estimate of 7.1~GW, the pool is fully contracted at 3.5~GW, and the hybrid with a battery stays the cheapest option up to 4.4~GW. With the high estimate of 29.9~GW, the pool lasts to 14.7~GW and EEF stays the cheapest to about 18~GW. The recommended range is therefore about 80~MW to 3.5~GW for one contract portfolio. Smaller sites can be grouped in one contract, and larger demands depend on the pool and on the network between regions (Chapter~6).
+At 90\%, EEF becomes the cheapest option at 8.2~MW, where its saving covers the contract overhead (\ref{eq:3-threshold}), and its saving is within 10\% of the full saving (US\$0.0035/kWh) from about 82~MW (Figure~\ref{fig:3-envelope}b). The upper end is set by the national pool of flexible load, not by the model. With the low estimate of 7.1~GW, the pool is fully contracted at 3.5~GW, and the hybrid with a battery stays the cheapest option up to 4.4~GW. With the high estimate of 29.9~GW, the pool lasts to 14.7~GW and EEF stays the cheapest to about 18~GW. The recommended range is therefore about 80~MW to 3.5~GW for one contract portfolio. Smaller sites can be grouped in one contract, and larger demands depend on the pool and on the network between regions (Chapter~6).
 
 \subsection{PV Selling Price}
 
@@ -504,7 +504,7 @@ No official price exists for PV linked to a data center, so the model so far ass
 
 Figure~\ref{fig:3-envelope}c shows the developer's return against the price. The suitable window runs from US\$0.027/kWh, where a plant built at US\$400/kW earns 8\%, to US\$0.031/kWh, the fair price with $R=150$. The recommended price is about \textbf{US\$0.030/kWh (11.3 halalas/kWh)}: the developer earns an IRR of 9.7\% and recovers the investment in 10 years of a 25-year PPA, SPPC pays no more than the reinforcement it avoids, and the price stays well below the tariff. A plant built at US\$500--600/kW earns only 5--7\% at that price; it needs a lower capital cost, for example a tracking plant procured through an NREP-style tender, a carbon value (US\$50/t adds about US\$0.014/kWh), or a premium paid by the data center's tenants for 24/7 clean supply.
 
-Two points qualify these numbers. First, the price does not change which configuration wins, because AM, RE+BESS and EEF share the same PV plant: it only moves money between the data center and SPPC. Second, the PV sale does not pay for the flexibility. At US\$0.030/kWh and US\$400/kW, the PV earns its own return, and the US\$22~million per year of flexibility payments and overhead remain the cost of 90\% hourly clean supply, about US\$25 per MWh of the data center's load, against US\$38.7~million per year for the battery route.
+Two points qualify these numbers. First, the price does not change which configuration wins, because AM, RE+BESS and EEF share the same PV plant: it only moves money between the data center and SPPC. Second, the PV sale does not pay for the flexibility. At US\$0.030/kWh and US\$400/kW, the PV earns its own return, and the US\$22~million per year of flexibility payments and overhead remain the cost of 90\% hourly clean supply, about US\$0.025 per kWh of the data center's load, against US\$38.7~million per year for the battery route.
 
 \begin{table}[!htbp]
 \centering
@@ -516,8 +516,8 @@ Two points qualify these numbers. First, the price does not change which configu
 \toprule
 \textbf{Dimension} & \textbf{Works} & \textbf{Recommended} & \textbf{Why} & \textbf{What sets the limit} \\
 \midrule
-Displacement & 85--99.5\% & 90\% & Highest target with the base design; first that frees the summer evenings (99.2\%); +US\$0.3/MWh over 80\% & Below 85\%: evenings not freed. Above 99.5\%: PV $\times$2--3 or weekly shifting; 100\% unreachable \\
-Size (at 90\%) & 8.2~MW to 4.4~GW (low pool) or $\approx$18~GW (high pool) & 80~MW to 3.5~GW & Saving within 10\% of the full US\$3.47/MWh; one contract portfolio & Small: contract overhead. Large: flexible-load pool (3.5 / 14.7~GW) and the network \\
+Displacement & 85--99.5\% & 90\% & Highest target with the base design; first that frees the summer evenings (99.2\%); +US\$0.0003/kWh over 80\% & Below 85\%: evenings not freed. Above 99.5\%: PV $\times$2--3 or weekly shifting; 100\% unreachable \\
+Size (at 90\%) & 8.2~MW to 4.4~GW (low pool) or $\approx$18~GW (high pool) & 80~MW to 3.5~GW & Saving within 10\% of the full US\$0.0035/kWh; one contract portfolio & Small: contract overhead. Large: flexible-load pool (3.5 / 14.7~GW) and the network \\
 PV price & US\$0.027--0.031/kWh & US\$0.030/kWh (11.3 halalas) & Developer IRR 9.7\%, payback 10~yr; SPPC pays no more than it saves & Floor: the developer's PV cost. Fair: NREP + reinforcement avoided. Ceiling: the DC tariff, US\$0.048 \\
 \bottomrule
 \end{tabularx}
@@ -572,7 +572,7 @@ This chapter defined External Energy Flexibility, formulated it as linear progra
 \begin{itemize}
 \item EEF keeps the data center's reliability equal to the grid's, because the data center never leaves the grid.
 \item EEF works for displacement targets of 85--99.5\% and data centers from about 8~MW; 90\% is the recommended target.
-\item At 90\%, EEF matches the battery's emissions, a sixth of those under annual matching, with 203~MW of contracted flexibility instead of 1,320~MWh of batteries, and is cheaper whenever flexibility costs less than about US\$89 per MWh shifted.
+\item At 90\%, EEF matches the battery's emissions, a sixth of those under annual matching, with 203~MW of contracted flexibility instead of 1,320~MWh of batteries, and is cheaper whenever flexibility costs less than about US\$0.089 per kWh shifted.
 \item Per MW, the physics does not depend on size; size matters through the contract overhead at the small end and through the national pool of flexible load at the large end (3.5~GW with the low estimate, about 14.7~GW with the high one).
 \item The operating envelope is 85--99.5\% displacement (best 90\%), about 8~MW to 3.5~GW per contract portfolio (best from about 80~MW), and a PV selling price of US\$0.027--0.031/kWh (best about US\$0.030, an IRR of 9.7\% and a 10-year payback for a plant built at US\$400/kW).
 \item On a grid of about 90~GW whose peak grows by about 3~GW a year, a 6-GW data center on grid supply alone would take 46\% of the nominal margin on summer evenings; under EEF it takes 0.35\%.

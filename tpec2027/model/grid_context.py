@@ -84,6 +84,7 @@ with open(RES / "grid_context_dc.csv", "w", newline="") as fh:
     w.writerows(out)
 
 # ------------------------------------------------------------------ figure
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})   # TrueType fonts in PDFs
 plt.rcParams.update({"font.family": "serif", "font.serif": ["DejaVu Serif"], "font.size": 7.5,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#8a8984",
                      "axes.labelcolor": INK2, "xtick.color": INK2, "ytick.color": INK2})

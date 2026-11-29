@@ -2,7 +2,7 @@
 
 For every scenario the four configurations (GRID, AM, RE+BESS, EEF) are compared on:
   reliability   share of the data center's load served (the data center is always grid-supplied)
-  cost          US$ per MWh of data-center consumption above the tariff (value case: grid reinforcement
+  cost          US$ per kWh of data-center consumption above the tariff (CSV in US$/MWh) (value case: grid reinforcement
                 US$125/kW-yr on the summer-evening load not freed + carbon US$50/t; flexibility US$50/MWh shifted;
                 battery mid; PV sold at cost; EEF contract overhead US$0.25 M/yr)
   emissions     hourly-accounted CO2 (average factor 0.568 t/MWh)
@@ -85,6 +85,7 @@ with open(pdp.RES / "scenarios_size.csv", "w", newline="") as fh:
     w.writerows(size_rows)
 
 # ---------------------------------------------------------------- figure: 2 x 3
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})   # TrueType fonts in PDFs
 plt.rcParams.update({"font.family": "serif", "font.serif": ["DejaVu Serif"], "font.size": 7.5,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.edgecolor": "#8a8984"})
 fig, ax = plt.subplots(2, 3, figsize=(7.16, 4.6), gridspec_kw=dict(hspace=.62, wspace=.38))
@@ -92,25 +93,26 @@ Xs = [r[0] for r in disp_rows]
 ci, ki, ei = 4, 8, 12          # first column of cost, emissions, evening load in disp_rows
 lo, hi = 85, 99.5
 for j, c in enumerate(COL):
-    ax[0, 0].plot(Xs, [r[ci + j] for r in disp_rows], color=COL[c], lw=1.6 if c == "EEF" else 1.1, label=c)
+    ax[0, 0].plot(Xs, [r[ci + j] / 1000 for r in disp_rows], color=COL[c], lw=1.6 if c == "EEF" else 1.1, label=c)
     ax[0, 1].plot(Xs, [r[ki + j] for r in disp_rows], color=COL[c], lw=1.6 if c == "EEF" else 1.1,
                   ls=(0, (3, 2)) if c == "RE+BESS" else "-")
     ax[0, 2].plot(Xs, [r[ei + j] for r in disp_rows], color=COL[c], lw=1.6 if c == "EEF" else 1.1,
                   ls=(0, (3, 2)) if c in ("AM", "RE+BESS") else "-")
-for a, t, yl in ((ax[0, 0], "(a) Cost", "US\\$/MWh of DC load"), (ax[0, 1], "(b) Emissions", "kt CO$_2$/yr per 100 MW"),
+for a, t, yl in ((ax[0, 0], "(a) Cost", "US\\$/kWh of DC load"), (ax[0, 1], "(b) Emissions", "kt CO$_2$/yr per 100 MW"),
                  (ax[0, 2], "(c) Grid load on summer evenings", "MW per 100 MW of DC")):
     a.axvspan(lo, hi, color=COL["EEF"], alpha=.12, lw=0); a.axvline(90, color="#0b0b0b", lw=.6, ls=(0, (3, 2)))
     a.set_xlim(40, 100.5); a.set_xlabel("Displacement target (%)", labelpad=1); a.set_ylabel(yl)
     a.set_title(t, loc="left", fontsize=7.5); a.grid(axis="y", color="#e4e3df", lw=.5)
 ax[0, 0].legend(fontsize=6, frameon=False, ncol=2, loc="upper left")
-ax[0, 0].set_ylim(0, 75); ax[0, 1].set_ylim(0, 540); ax[0, 2].set_ylim(-3, 108)
+ax[0, 0].set_ylim(0, .075); ax[0, 0].yaxis.set_major_formatter(plt.FormatStrFormatter("%.2f")); ax[0, 1].set_ylim(0, 540); ax[0, 2].set_ylim(-3, 108)
 S = np.array(SIZES, dtype=float)
 lss = {"unlimited": "-", "high (29.9 GW)": (0, (4, 2)), "low (7.1 GW)": (0, (1.5, 1.5))}
 for c in ("GRID", "AM", "RE+BESS"):
-    ax[1, 0].plot(S, [s["cost"][c] for s in curves["unlimited"]], color=COL[c], lw=1.1)
+    ax[1, 0].plot(S, [s["cost"][c] / 1000 for s in curves["unlimited"]], color=COL[c], lw=1.1)
 for p in POOLS:
-    ax[1, 0].plot(S, [s["cost"]["EEF"] for s in curves[p]], color=COL["EEF"], lw=1.6, ls=lss[p], label=f"EEF, pool {p}")
-ax[1, 0].set_ylim(0, 75); ax[1, 0].set_ylabel("US\\$/MWh of DC load"); ax[1, 0].set_title("(d) Cost at 90%", loc="left", fontsize=7.5)
+    ax[1, 0].plot(S, [s["cost"]["EEF"] / 1000 for s in curves[p]], color=COL["EEF"], lw=1.6, ls=lss[p], label=f"EEF, pool {p}")
+ax[1, 0].set_ylim(0, .075); ax[1, 0].set_ylabel("US\\$/kWh of DC load")
+ax[1, 0].yaxis.set_major_formatter(plt.FormatStrFormatter("%.2f")); ax[1, 0].set_title("(d) Cost at 90%", loc="left", fontsize=7.5)
 ax[1, 0].legend(fontsize=5.6, frameon=False, loc="upper right")
 for c in COL:
     ax[1, 1].plot(S / 1000, [s["kt"][c] / 1000 for s in curves["unlimited"]], color=COL[c], lw=1.6 if c == "EEF" else 1.1,
