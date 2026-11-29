@@ -25,6 +25,8 @@
 \definecolor{cellbg}{RGB}{243,241,239}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\dbltopfraction}{0.9}   % let Fig. 4 and Table II share the top of one page
+\setcounter{dbltopnumber}{2}
 \newcommand{\lbl}{\fontsize{6}{7}\selectfont}   % smallest label size in figures (6 pt)
 
 \begin{document}
@@ -182,9 +184,6 @@ Fig.~\ref{fig:position} classifies the literature by where flexibility comes fro
 \label{fig:position}
 \end{figure*}
 
-\subsection{Supply Options Against the Requirements}
-Table~\ref{tab:options} compares the supply options. Grid supply and annual matching keep grid reliability but are not clean every hour~\cite{r12,r13}. Renewables with storage and hourly procurement portfolios do, but their storage needs escalate as matching approaches 100\%~\cite{r11,r15}. Internal flexibility is cheap but too small for constant AI loads~\cite{r26}.
-
 \begin{table}[!t]
 \caption{Supply Options for an Inflexible AI Data Center (DC)}
 \label{tab:options}
@@ -204,9 +203,6 @@ Internal DC flexibility~\cite{r2,r9} & unchanged & partial & low & some~\cite{r2
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\subsection{The Closest Studies}
-Table~\ref{tab:closest} contrasts the closest studies and scores each on the three pillars and grid impact. None covers all four. Those that achieve hourly matching rely on supply-side assets whose storage needs escalate~\cite{r11,r14,r15,r16} or on the data center's own flexibility~\cite{r8,r9}, which constant AI loads lack~\cite{r26}; studies of data-center flexibility take the system planner's view~\cite{r27}; and none is set in a single-buyer market. The closest work co-locates a \emph{flexible} data center with one reverse-osmosis plant, PV and storage, uses waste heat to preheat seawater, and cuts annualized cost by 86.5\%~\cite{r22}; the option proposed here instead serves an \emph{inflexible} data center from a \emph{portfolio of existing} loads, through \emph{contracts} rather than physical coupling, and targets all three pillars.
 
 \begin{table*}[!t]
 \caption{The Studies Closest to External Energy Flexibility, Scored on the Three Pillars and Grid Impact}
@@ -234,6 +230,13 @@ Khanal et al.~\cite{r27} & Firm, flexible, interruptible & DC's own shifting, cu
 \end{tabularx}\\[2pt]
 \parbox{\textwidth}{\raggedright Rel.: reliability of the consumer's own supply; Hourly: hourly clean supply (carbon-free energy, CFE); Grid: impact on the grid. \checkmark\ covered; $\circ$ partly or at system level; -- not covered.}
 \end{table*}
+
+\subsection{Supply Options Against the Requirements}
+Table~\ref{tab:options} compares the supply options. Grid supply and annual matching keep grid reliability but are not clean every hour~\cite{r12,r13}. Renewables with storage and hourly procurement portfolios do, but their storage needs escalate as matching approaches 100\%~\cite{r11,r15}. Internal flexibility is cheap but too small for constant AI loads~\cite{r26}.
+
+
+\subsection{The Closest Studies}
+Table~\ref{tab:closest} contrasts the closest studies and scores each on the three pillars and grid impact. None covers all four. Those that achieve hourly matching rely on supply-side assets whose storage needs escalate~\cite{r11,r14,r15,r16} or on the data center's own flexibility~\cite{r8,r9}, which constant AI loads lack~\cite{r26}; studies of data-center flexibility take the system planner's view~\cite{r27}; and none is set in a single-buyer market. The closest work co-locates a \emph{flexible} data center with one reverse-osmosis plant, PV and storage, uses waste heat to preheat seawater, and cuts annualized cost by 86.5\%~\cite{r22}; the option proposed here instead serves an \emph{inflexible} data center from a \emph{portfolio of existing} loads, through \emph{contracts} rather than physical coupling, and targets all three pillars.
 
 \subsection{Research Gap and the EEF Concept}
 No study was found that (i) treats a constant-load AI data center as inflexible; (ii) pairs it with grid-injected PV sized to its annual consumption; and (iii) achieves hourly clean supply by contracting the flexibility of external loads already on the grid, evaluated jointly on reliability, cost and sustainability against the established options. We call this option \emph{External Energy Flexibility} (EEF). The data center stays fully grid-supplied, so its reliability is the grid's; its PV output is sold to the grid; and contracted flexible loads elsewhere use that output at midday and step back at night by as much as the data center uses, freeing grid room for it hour by hour (Fig.~\ref{fig:model}b). EEF is a smart-grid service rather than a microgrid, relying on aggregation, metering and scheduling across the customer, service-provider, operations and market domains~\cite{r54}.
