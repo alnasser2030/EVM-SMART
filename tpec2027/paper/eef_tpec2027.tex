@@ -17,16 +17,26 @@
 
 \begin{document}
 
-\title{External Energy Flexibility: Reliable, Low-Cost and Carbon-Free Power for AI Data Centers in Saudi Arabia}
+\title{External Energy Flexibility: Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers in Saudi Arabia}
 
-\author{\IEEEauthorblockN{Ali Awad Ali Nasser and Mehrdad Ehsani}
-\IEEEauthorblockA{Department of Electrical and Computer Engineering, Texas A\&M University, College Station, TX, USA\\
-Email: alnasser@tamu.edu, m-ehsani@tamu.edu}}
+\author{
+\IEEEauthorblockN{Ali Awad Nasser}
+\IEEEauthorblockA{\textit{Dept. of Electrical and Computer Engineering} \\
+\textit{Texas A\&M University} \\
+College Station, USA \\
+alnasser@tamu.edu}
+\and
+\IEEEauthorblockN{Mehrdad Ehsani}
+\IEEEauthorblockA{\textit{Dept. of Electrical and Computer Engineering} \\
+\textit{Texas A\&M University} \\
+College Station, USA \\
+ehsani@ece.tamu.edu}
+}
 
 \maketitle
 
 \begin{abstract}
-Artificial-intelligence (AI) data centers are large, nearly constant loads with little internal flexibility. Annual matching with renewable energy leaves their night-time consumption on fossil generation, and hourly matching with batteries is costly. This paper proposes External Energy Flexibility (EEF): the data center sells photovoltaic (PV) output equal to its annual consumption to the grid, and contracted flexible loads elsewhere absorb that output and, in return, reduce their own consumption by the data center's load, so its supply is displaced rather than stored. We define the actors, an hourly accounting rule and a control architecture, formulate linear programs, and compare EEF with grid supply, annual matching and PV with batteries. Sweeping the hourly-matching target from 42\% to 99.9\% and the data-center size from 0.1~MW to 1.5~GW for Riyadh, EEF is the cheapest option that also frees the summer-evening load for targets of 85--99.5\% and sizes from about 8~MW; 90\% is the highest target reachable with PV equal to the annual consumption and the base daily window, and the first that frees summer evenings. At 90\%, EEF keeps the grid's reliability, matches the battery's emissions, a sixth of those under annual matching, and needs 203~MW of flexible power instead of 1{,}320~MWh of batteries; it is cheaper whenever flexibility costs less than about US\$0.089 per kWh shifted. A 6-GW data center on grid supply alone would add 7.8\% of the Saudi summer peak; under EEF it adds 45~MW.
+Artificial-intelligence (AI) data centers are large, nearly constant loads with little internal flexibility. Annual matching with renewable energy leaves their night-time consumption on fossil generation, and hourly matching with batteries is costly. This paper proposes External Energy Flexibility (EEF): the data center sells photovoltaic (PV) output equal to its annual consumption to the grid, and contracted flexible loads elsewhere absorb that output and, in return, reduce their own consumption by the data center's load, so its supply is displaced rather than stored. We define the actors, an hourly accounting rule and a control architecture, formulate linear programs, and compare EEF with grid supply, annual matching and PV with batteries in Riyadh. Across hourly-matching targets of 42\% to 99.9\% and sizes of 0.1~MW to 1.5~GW, EEF is the cheapest option that also frees the summer-evening load for targets of 85--99.5\% and sizes from about 8~MW. At the derived 90\% target, EEF keeps the grid's reliability, matches the battery's emissions, a sixth of those under annual matching, and needs 203~MW of flexible power instead of 1{,}320~MWh of batteries; it is cheaper whenever flexibility costs less than about US\$0.089 per kWh shifted. A 6-GW data center would add 7.8\% of the Saudi summer peak on grid supply alone, but only 45~MW under EEF.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -160,11 +170,8 @@ Grid emission factor (average) & 0.568 kgCO$_2$/kWh \cite{kfupmghg} \\
 \end{table}
 
 \section{Results}
-\subsection{Annual Matching Baseline}
-Although annual PV energy equals annual consumption, only 40.4\% of the data center's consumption is matched hour by hour. The remaining 521.9~GWh/yr of shortfall equals the net excess of PV output over the data center's consumption around midday.
-
 \subsection{Hourly Matching Versus Contracted Flexibility}
-Fig.~\ref{fig:cfe} shows the maximum CFE as a function of contracted flexible power. CFE rises almost linearly to about 80\% at $P^F/L=1.4$ and saturates at 91.2\% above $P^F/L\approx 2.4$; the remaining gap arises on days when PV output is too low to cover the night, since each window must be energy-neutral. With $D\ge 8$~h, the binding constraint is flexible power rather than duration: 8~h and 12~h give identical results, whereas 4~h requires about 1.7 times the power for the same CFE. EEF therefore needs flexible power comparable to the data center load but only moderate shifting duration.
+Although annual PV energy equals annual consumption, annual matching covers only 40.4\% of consumption hour by hour, a shortfall of 521.9~GWh/yr. Fig.~\ref{fig:cfe} shows the maximum CFE as a function of contracted flexible power. CFE rises almost linearly to about 80\% at $P^F/L=1.4$ and saturates at 91.2\% above $P^F/L\approx 2.4$; the remaining gap arises on days when PV output is too low to cover the night, since each window must be energy-neutral. With $D\ge 8$~h, the binding constraint is flexible power rather than duration: 8~h and 12~h give identical results, whereas 4~h requires about 1.7 times the power for the same CFE. EEF therefore needs flexible power comparable to the data center load but only moderate shifting duration.
 
 \begin{figure}[!t]
 \centering
@@ -249,12 +256,10 @@ Repeating the analysis for the NEOM--Oxagon area on the Red Sea coast (27.40$^\c
 Because the programs are linear, results per MW do not depend on size (re-solving at 10, 100 and 1{,}000~MW gives identical values); size enters only through the contract overhead and the national pool of flexible load. At 90\%, EEF needs 2.03~MW of flexible load per MW, so the national target of 1.5~GW~\cite{r52} needs 3.0~GW, and the low pool estimate of 7.1~GW~\cite{r23} is reached at 3.5~GW, beyond which a battery covers the rest. On summer evenings, a 6-GW data center supplied by the grid alone would add 6~GW, 7.8\% of the 2025 peak and nearly half of the 13-GW margin; under EEF it adds 45~MW.
 
 \section{Discussion and Limitations}
-Annual matching overstates mitigation~\cite{r12}; EEF closes most of that gap without storage. Its main shortfall is seasonal, since within-day shifting cannot carry summer PV into winter nights; moderate PV oversizing complements it above 90\%.
-
-The analysis has limitations. Flexibility is represented by one generic class with perfect foresight and one weather year; flexibility costs are unknown and are therefore reported as break-even values, and the reinforcement and carbon values and the contract overhead are assumptions; battery costs exclude power-related costs, which favors storage. Emission reductions are reported at the average factor: in Saudi Arabia the marginal generator often changes little with load timing~\cite{r38}, so the benefit of shifting depends on midday PV that would otherwise be curtailed, which becomes more frequent as solar penetration rises~\cite{r23,r44}. Network constraints, baseline accuracy~\cite{r45} and the saturation of flexibility as many data centers compete for it are left to future work. In Saudi Arabia's single-buyer market EEF needs no wheeling, but an aggregator licence, a baseline standard and hourly certificates are still missing.
+EEF's main shortfall is seasonal: within-day shifting cannot carry summer PV into winter nights, and moderate PV oversizing complements it above 90\%. The analysis has further limitations. Flexibility is represented by one generic class with perfect foresight and one weather year; flexibility costs are unknown and are therefore reported as break-even values, and the reinforcement and carbon values and the contract overhead are assumptions; battery costs exclude power-related costs, which favors storage. Emission reductions are reported at the average factor: in Saudi Arabia the marginal generator often changes little with load timing~\cite{r38}, so the benefit of shifting depends on midday PV that would otherwise be curtailed, which becomes more frequent as solar penetration rises~\cite{r23,r44}. Network constraints, baseline accuracy~\cite{r45} and the saturation of flexibility as many data centers compete for it are left to future work. In Saudi Arabia's single-buyer market EEF needs no wheeling, but an aggregator licence, a baseline standard and hourly certificates are still missing.
 
 \section{Conclusion}
-External Energy Flexibility lets an inflexible AI data center achieve verifiable hourly clean supply by contracting existing grid loads to absorb all of its PV output and to reduce their consumption by its load, rather than building storage. A sweep of targets and sizes for Riyadh shows that EEF is the best option for 85--99.5\% hourly matching and data centers from about 8~MW to 1.5~GW, and that 90\% is the natural target: the highest reachable with PV equal to the annual consumption and the base daily window, and the first that frees the summer evenings. At 90\%, EEF combines the reliability of direct grid supply, the emissions of a battery-backed supply and a lower cost than storage whenever flexibility costs less than about US\$0.089 per kWh shifted, and it leaves the grid's margin to other growth. Future work will model heterogeneous flexible loads, control under uncertainty, contracts for single-buyer markets and network limits at national scale.
+External Energy Flexibility lets an inflexible AI data center achieve verifiable hourly clean supply by contracting existing grid loads to absorb all of its PV output and to reduce their consumption by its load, rather than building storage. A sweep of targets and sizes for Riyadh shows that EEF is the best option for 85--99.5\% hourly matching and data centers from about 8~MW to 1.5~GW, with 90\% as the natural target. At 90\%, EEF combines the reliability of direct grid supply, the emissions of a battery-backed supply and a lower cost than storage whenever flexibility costs less than about US\$0.089 per kWh shifted, and it leaves the grid's margin to other growth. Future work will model heterogeneous flexible loads, control under uncertainty, contracts for single-buyer markets and network limits at national scale.
 
 \bibliographystyle{IEEEtran}
 \bibliography{../../docs/thesis/refs,refs_extra}
