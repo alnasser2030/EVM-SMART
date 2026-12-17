@@ -223,7 +223,7 @@ PARTS = [("Statement of the Problem", ["AI data centers and the Saudi grid", "Pr
          ("Our New Concept: External Energy Flexibility", ["The idea, and how EEF works over one day",
                                                           "Three layers and hourly accounting",
                                                           "Methodology, planning model and case study"]),
-         ("What We Have Done So Far", ["Our earlier work", "Results for Riyadh and NEOM (Paper 2)", "Ten weather years"]),
+         ("What We Have Done So Far", ["Results for Riyadh", "NEOM as a second site (Paper 2)", "Ten weather years"]),
          ("What Remains to Be Done", ["Limitations of the preliminary results", "Chapters 4, 5 and 6",
                                       "Implementation in Saudi Arabia, and the timeline"]),
          ("Conclusion", ["Conclusions", "Expected contributions"])]
@@ -431,7 +431,7 @@ rows = [["Supply option", "Reliability", "Low cost", "Clean every hour"],
         ["Annual matching (certificates)", "✓  grid", "✓  low", "✗  40% of hours"],
         ["PV + battery", "✓  grid", "✗  1,320 MWh battery at 90%", "✓"],
         ["Data-center flexibility", "✓", "✓", "✗  only ≈ 6% is flexible"],
-        ["On-site microgrid", "◐  sized for it", "✗  storage, hydrogen", "✓  but capped at 50 MW per site"]]
+        ["On-site microgrid", "◐  sized for it", "✗  large on-site storage", "✓  but capped at 50 MW per site"]]
 table(s, 0.6, 1.6, [3.6, 2.2, 3.1, 3.2], rows, size=18, row_h=0.66, bold_col0=True, color_fn=mark_color)
 text(s, 0.6, 5.8, 12.1, 0.5, ["So, the three pillars must hold at the same time, and none of today's options delivers all three."],
      size=20, color=DARK)
@@ -629,17 +629,18 @@ for k, (a, b) in enumerate(stages):
 text(s, 0.6, 5.55, 12.1, 0.6, ["Checked over ten weather years, at a second site (NEOM), and for PV size, efficiency and "
                                "shifting duration."], size=18, color=DARK)
 
-s = new_slide("Tools and Methods", 2)
-rows3 = [("Tools", "Python (NumPy, SciPy), the HiGHS linear-programming solver, the PVGIS API, Matplotlib"),
-         ("Earlier work", "Genetic-algorithm sizing with MPC dispatch (INTELEC 2025); NSGA-II (TPEC 2026)"),
-         ("Next", "Day-ahead scheduling with intraday MPC (Chapter 4); zonal network model of the Saudi grid (Chapter 6)")]
+s = new_slide("Tools", 2)
+rows3 = [("Modeling", "Python with NumPy and SciPy: the planning model and all scenario runs"),
+         ("Solver", "HiGHS linear-programming solver, through SciPy"),
+         ("Data", "PVGIS API: hourly PV from PVGIS-SARAH3 for Riyadh and NEOM, 2014–2023"),
+         ("Figures", "Matplotlib")]
 for k, (a, b) in enumerate(rows3):
-    y = 1.8 + k * 1.35
+    y = 1.75 + k * 1.15
     text(s, 0.9, y, 2.4, 0.6, [a], size=21, color=MAROON)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
     text(s, 3.3, y, 9.4, 1.1, [b], size=21, color=DARK)
     if k < len(rows3) - 1:
-        hline(s, 0.9, 12.7, y + 1.15)
+        hline(s, 0.9, 12.7, y + 0.95)
 
 # ------------------------------------------------------------------ planning model
 s = new_slide("The Planning Model: a Linear Program", 2)
@@ -681,30 +682,6 @@ source(s, "Sources: SERA and KAPSARC (tariff), Saudi DNA (emission factor), NREL
 
 # =========================================================================================== 3 What We Have Done So Far
 divider(3)
-s = new_slide("Our Earlier Work: From Microgrid to Smart Grid", 3)
-steps = [("2025  ·  INTELEC", "Off-grid DC microgrid with hydrogen, 1 MW, NEOM",
-          "100% clean, but storage-heavy; it does not scale"),
-         ("2026  ·  TPEC", "Review of grid-tied renewables, control and demand response for Saudi data centers",
-          "Grid-tied PV with control exceeds 60% renewable without batteries"),
-         ("2026  ·  TPEC", "Grid-tied PV with net billing, 1-GW Tier IV data center, NEOM",
-          "50% renewable and no battery, but matched only over the year"),
-         ("2027  ·  TPEC, under review", "Review of flexibility options, and External Energy Flexibility",
-          "Hourly clean supply from flexibility outside the data center")]
-bw, gap, x0 = 2.75, 0.33, 0.6
-for k, (yr, what, lesson) in enumerate(steps):
-    x = x0 + k * (bw + gap)
-    last = k == len(steps) - 1
-    box(s, x, 1.6, bw, 0.5, [[(yr, {"bold": True, "size": 15, "color": MAROON if last else DARK})]],
-        fill=None, line=None, pad=0.02)
-    box(s, x, 2.15, bw, 1.55, [what], fill=PALE if not last else TINT, line=None, size=15.5, pad=0.14)
-    box(s, x, 3.85, bw, 1.3, [[(lesson, {"color": MAROON if last else MID, "bold": last})]], fill=None,
-        line=MAROON if last else RULE, width=1.5 if last else 0.75, size=15, pad=0.14)
-    if not last:
-        arrow(s, x + bw + 0.04, 2.92, x + bw + gap - 0.04, 2.92)
-text(s, 0.6, 5.55, 12.1, 0.9, ["So, self-supply does not scale, and annual accounting is not hourly. The missing piece is "
-                               "flexibility outside the data center, coordinated by the smart grid rather than a microgrid."],
-     size=18, color=DARK)
-source(s, "A. A. Nasser and M. Ehsani: IEEE INTELEC 2025; IEEE TPEC 2026 (two papers); IEEE TPEC 2027 (two papers, under review).")
 
 # ------------------------------------------------------------------ results, one figure or table per slide
 s = new_slide("Results: Annual Matching", 3)
@@ -922,8 +899,7 @@ for k, (lab, m) in enumerate((("Preliminary examination", 2.5), ("Final defense"
     _plain(d, DARK)
 hline(s, 0.6, gx + 10 * gw, 6.08, color=RULE)
 text(s, 0.6, 6.2, 12.1, 0.45,
-     [[("Published  ", {"bold": True, "color": MAROON}), ("INTELEC 2025; TPEC 2026 (two)        ", {}),
-       ("Under review  ", {"bold": True, "color": MAROON}), ("TPEC 2027 (two)        ", {}),
+     [[("Under review  ", {"bold": True, "color": MAROON}), ("TPEC 2027 (two)        ", {}),
        ("Planned  ", {"bold": True, "color": MAROON}), ("three journal papers", {})]], size=15.5, color=DARK)
 
 # =========================================================================================== 5 Conclusion
