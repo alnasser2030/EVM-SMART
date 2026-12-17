@@ -224,7 +224,7 @@ PARTS = [("Statement of the Problem", ["AI data centers and the Saudi grid", "Pr
                                                           "Three layers and hourly accounting",
                                                           "Methodology, planning model and case study"]),
          ("What We Have Done So Far", ["Results for Riyadh", "NEOM as a second site (Paper 2)", "Ten weather years"]),
-         ("What Remains to Be Done", ["Limitations of the preliminary results", "Chapters 4, 5 and 6",
+         ("What Remains to Be Done", ["Limitations of the preliminary results", "Proposed work: RQ2, RQ3 and RQ4",
                                       "Implementation in Saudi Arabia, and the timeline"]),
          ("Conclusion", ["Conclusions", "Expected contributions", "Publications"])]
 
@@ -453,7 +453,7 @@ prior_slide("A", "Data-Center Flexibility",
             ["Data centers can shift or curtail part of their own load",
              "An AI facility can cut only about 6% of its power at once"],
             "too small to give a constant load clean supply in every hour.",
-            "Li (2026); Khanal et al. (2026). Literature review (Chapter 2): 53 studies from 1,365 records, 2010–2026, "
+            "Li (2026); Khanal et al. (2026). Literature review (Paper 1): 53 studies from 1,365 records, 2010–2026, "
             "in three streams (A, B, C).")
 prior_slide("B", "Hourly Clean-Energy Matching",
             ["Annual certificates overstate clean supply",
@@ -516,18 +516,20 @@ for k, (a, b) in enumerate((("Reliability", "as the grid's"), ("Cost", "at a min
 text(s, 1.0, 5.85, 11.3, 0.4, ["The three pillars must hold at the same time"], size=16, color=GRAY, align=PP_ALIGN.CENTER)
 
 s = new_slide("Research Sub-Questions", 1)
-rows = [["", "Sub-question", "Chapter", "Status"],
+rows = [["", "Sub-question", "Output", "Status"],
         ["RQ1", "How can EEF be defined (actors, contracts, hourly accounting), and how does it compare with grid supply, "
-                "annual matching and storage on reliability, cost and emissions?", "3", "Preliminary results"],
+                "annual matching and storage on reliability, cost and emissions?", "Papers 1 and 2 (TPEC 2027)",
+         "Preliminary results"],
         ["RQ2", "How should EEF be controlled in operation, and how much matching survives forecast errors and partial "
-                "delivery by the loads?", "4", "Proposed"],
+                "delivery by the loads?", "Journal paper", "Proposed"],
         ["RQ3", "Under what conditions does EEF cost less than storage, and which contracts and accounting rule make it work?",
-         "5", "Proposed"],
-        ["RQ4", "At what scale does external flexibility run out, and what supply mix is best beyond it?", "6", "Proposed"]]
-table(s, 0.6, 1.55, [0.9, 8.2, 1.1, 1.9], rows, size=17.5, row_h=1.0, bold_col0=True, head_h=0.48,
+         "Journal paper", "Proposed"],
+        ["RQ4", "At what scale does external flexibility run out, and what supply mix is best beyond it?", "Journal paper",
+         "Proposed"]]
+table(s, 0.6, 1.55, [0.9, 7.2, 2.1, 1.9], rows, size=17.5, row_h=1.0, bold_col0=True, head_h=0.48,
       align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER],
       color_fn=lambda i, j, v: MAROON if (j == 0 and i > 0) else None)
-source(s, "Chapter 2 (literature review) is complete; Chapter 3 holds the preliminary results.")
+source(s, "The literature review is complete (Paper 1); RQ1 has preliminary results (Paper 2).")
 
 paper_slide(1, "A Review of Flexibility Options",
             "Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers: A Review of Flexibility Options with a "
@@ -664,7 +666,7 @@ text(s, 0.9, 1.85, 11.5, 3.2,
       "Each constraint is a physical or contractual limit"],
      size=24, color=DARK, bullets=True, space=22)
 box(s, 0.9, 4.75, 11.5, 1.05, [[("Limitation:  ", {"bold": True, "color": MAROON}),
-                               ("perfect foresight. Chapter 4 adds forecast errors and real-time control.", {})]],
+                               ("perfect foresight. RQ2 adds forecast errors and real-time control.", {})]],
     fill=TINT, size=20, anchor=MSO_ANCHOR.MIDDLE, pad=0.3)
 
 # ------------------------------------------------------------------ case study
@@ -678,7 +680,7 @@ rows = [["", "Assumption"],
         ["Cost rule", "Grid reinforcement US$125/kW-yr; carbon US$50/t; contract overhead US$0.25 M/yr"],
         ["Robustness", "Ten weather years (2014–2023); PV oversizing; efficiency 0.85; 4-h shifting"]]
 table(s, 0.6, 1.5, [2.4, 9.7], rows, size=17, row_h=0.6, bold_col0=True, align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT])
-source(s, "Sources: SERA and KAPSARC (tariff), Saudi DNA (emission factor), NREL ATB 2025 (battery). Full list: Chapter 3, Table 3.2.")
+source(s, "Sources: SERA and KAPSARC (tariff), Saudi DNA (emission factor), NREL ATB 2025 (battery). Full list: Paper 2 and the proposal document.")
 
 # =========================================================================================== 3 What We Have Done So Far
 divider(3)
@@ -784,7 +786,7 @@ s = new_slide("Results: Ten Weather Years", 3)
 picture(s, "f24_weather_years.png", 0.55, 1.45, w=7.4)
 callout(s, 8.4, 1.65, 4.35, 1.4, ["90% in 9 of 10 years,", "with the PV sized on the", "ten-year mean + 5%"], size=17)
 text(s, 8.4, 3.35, 4.35, 3.2,
-     ["Paper 2 used one weather year (2020); this check, new for the dissertation, uses 2014–2023",
+     ["Paper 2 used one weather year (2020); this check, new in the proposal, uses 2014–2023",
       "2020 was Riyadh's sunniest year of the decade",
       "Contract needed: 183–241 MW, depending on the year",
       "The break-even stays near US$0.09 per kWh"],
@@ -795,23 +797,24 @@ source(s, "PVGIS-SARAH3, 2014–2023 (the latest ten years available). NEOM: the
 divider(4)
 s = new_slide("Limitations of the Preliminary Results", 4)
 rows = [["Limitation of the planning results", "Addressed in"],
-        ["Perfect foresight; one generic flexible load", "Chapter 4: control under uncertainty, real load types"],
-        ["Average emission factor", "Chapter 5: marginal emissions"],
-        ["Cost of flexibility unknown (break-even only)", "Chapter 5: cost for each load type"],
-        ["Hourly credits not yet in accounting standards", "Chapter 5: accounting rule and contracts"],
-        ["One data center; no network limits", "Chapter 6: national scale and transmission limits"]]
+        ["Perfect foresight; one generic flexible load", "RQ2: control under uncertainty, real load types"],
+        ["Average emission factor", "RQ3: marginal emissions"],
+        ["Cost of flexibility unknown (break-even only)", "RQ3: cost for each load type"],
+        ["Hourly credits not yet in accounting standards", "RQ3: accounting rule and contracts"],
+        ["One data center; no network limits", "RQ4: national scale and transmission limits"]]
 table(s, 0.6, 1.6, [6.0, 6.1], rows, size=19, row_h=0.72, align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT])
 
 
-def chapter_slides(n, name, rq, method, hyp, expected, output):
-    """Two slides per chapter: the question and the methodology, then the hypothesis and the expected outcome."""
-    s = new_slide(f"Chapter {n}: {name}", 4)
-    box(s, 0.6, 1.5, 12.1, 0.95, [[(rq[0] + "   ", {"bold": True, "color": MAROON}), (rq[1], {"italic": True})]],
+def proposed_slides(rq, name, question, method, hyp, expected, output):
+    """Two slides per research question still to answer: the question and the methodology, then the hypothesis and
+    the expected outcome. Named by research question, as in the proposal document (the dissertation chapters come later)."""
+    s = new_slide(f"{rq}: {name}", 4)
+    box(s, 0.6, 1.5, 12.1, 0.95, [[("Question   ", {"bold": True, "color": MAROON}), (question, {"italic": True})]],
         fill=PALE, size=20, anchor=MSO_ANCHOR.MIDDLE, pad=0.25)
     text(s, 0.9, 2.8, 11.5, 0.5, ["Methodology"], size=20, color=MAROON)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
     text(s, 0.9, 3.35, 11.5, 3.2, method, size=20, color=DARK, bullets=True, space=10)
-    s = new_slide(f"Chapter {n}: Hypothesis and Expected Outcome", 4)
+    s = new_slide(f"{rq}: Hypothesis and Expected Outcome", 4)
     box(s, 0.6, 1.6, 12.1, 1.3, [[("Hypothesis:  ", {"bold": True, "color": MAROON}), (hyp, {})]],
         fill=TINT, size=21, anchor=MSO_ANCHOR.MIDDLE, pad=0.3)
     for k, (a, b) in enumerate((("Expected outcome", expected), ("Publication", output))):
@@ -821,9 +824,9 @@ def chapter_slides(n, name, rq, method, hyp, expected, output):
         text(s, 3.9, y, 8.8, 1.2, [b], size=20, color=DARK)
 
 
-chapter_slides(4, "Control Under Uncertainty",
-               ("RQ2", "How should EEF be controlled in operation, and how much matching survives forecast errors and "
-                       "partial delivery by the loads?"),
+proposed_slides("RQ2", "Control Under Uncertainty",
+               "How should EEF be controlled in operation, and how much matching survives forecast errors and partial "
+               "delivery by the loads?",
                ["Day-ahead schedule of the flexible loads, corrected by intraday model-predictive control",
                 "Forecast errors in PV output and partial delivery by the loads",
                 "Real load types: desalination, district cooling with thermal storage, pumping",
@@ -831,9 +834,8 @@ chapter_slides(4, "Control Under Uncertainty",
                "with day-ahead scheduling and MPC, EEF keeps most of its planned matching, and the data center's supply is never at risk.",
                "Matching between the planning bound (91.2%) and annual matching (40.4%), close to the bound",
                "Journal paper, IEEE Transactions on Smart Grid")
-chapter_slides(5, "Conditions, Contracts and Accounting",
-               ("RQ3", "Under what conditions does EEF cost less than storage, and which contracts and accounting rule "
-                       "make it work?"),
+proposed_slides("RQ3", "Conditions, Contracts and Accounting",
+               "Under what conditions does EEF cost less than storage, and which contracts and accounting rule make it work?",
                ["Decision maps over flexibility price, battery cost, PV price and target",
                 "Cost of flexibility for each load type; marginal versus average emissions",
                 "Hourly accounting rule: baselines, additionality, no double counting",
@@ -841,8 +843,8 @@ chapter_slides(5, "Conditions, Contracts and Accounting",
                "EEF beats storage wherever flexibility costs less than the battery's annual cost per kWh shifted.",
                "A decision map and a contract set that a Saudi regulator can adopt",
                "Journal paper, Applied Energy")
-chapter_slides(6, "Limits at National Scale",
-               ("RQ4", "At what scale does external flexibility run out, and what supply mix is best beyond it?"),
+proposed_slides("RQ4", "Limits at National Scale",
+               "At what scale does external flexibility run out, and what supply mix is best beyond it?",
                ["Several data centers competing for one flexibility pool",
                 "Zonal model of the Saudi grid with transmission limits",
                 "Best mix beyond saturation: EEF with storage and PV oversizing"],
@@ -866,7 +868,7 @@ box(s, 9.0, 1.55, 3.75, 4.3,
      [("3   Hourly certificates for credited flexibility", {})], [("", {"size": 6})],
      [("No wheeling is needed: the single buyer already buys all the PV.", {"color": MID, "size": 15})]],
     fill=PALE, size=16.5, pad=0.22, space=8)
-source(s, "Actors, contracts C1–C6 and regulatory gaps: dissertation Chapter 3 and the Saudi implementation framework.")
+source(s, "Actors, contracts C1–C6 and regulatory gaps: Paper 2, the proposal document and the Saudi implementation framework.")
 
 # ------------------------------------------------------------------ timeline
 s = new_slide("Timeline to the Final Defense", 4)
@@ -875,10 +877,10 @@ gx, gw, lw = 4.2, 0.85, 3.5
 for k, m in enumerate(months):
     text(s, gx + k * gw, 1.5, gw, 0.35, [m], size=14, color=GRAY, align=PP_ALIGN.CENTER)
 hline(s, 0.6, gx + 10 * gw, 1.88, color=DARK, width=1.0)
-tasks = [("Ch. 4   Control under uncertainty", 0, 5, MAROON),
-         ("Ch. 5   Contracts and accounting", 3, 7, MAROON),
-         ("Ch. 6   Limits at scale", 5, 8, MAROON),
-         ("Journal papers (Ch. 4, 5, 6)", None, None, None),
+tasks = [("RQ2   Control under uncertainty", 0, 5, MAROON),
+         ("RQ3   Contracts and accounting", 3, 7, MAROON),
+         ("RQ4   Limits at scale", 5, 8, MAROON),
+         ("Journal papers (RQ2, RQ3, RQ4)", None, None, None),
          ("Dissertation writing", 6, 9, GRAY)]
 RH = 0.56
 for k, (lab, a, b, col) in enumerate(tasks):
@@ -911,7 +913,7 @@ text(s, 0.9, 1.7, 11.6, 4.9,
       "In Riyadh: from 40% to 90% hourly matching with 203 MW of flexibility, instead of a 1,320-MWh battery",
       "Cheaper than storage below about US$0.09 per kWh shifted, and it frees the summer evening peak",
       "The results hold at NEOM, and over ten weather years with the PV sized on the ten-year mean",
-      "Remaining: control, contracts and accounting, and limits at scale (Chapters 4–6); final defense in October 2027"],
+      "Remaining: control, contracts and accounting, and limits at scale (RQ2–RQ4); final defense in October 2027"],
      size=22, color=DARK, bullets=True, space=16)
 
 s = new_slide("Expected Contributions", 5)
@@ -929,7 +931,7 @@ for k, c in enumerate(contrib):
 # ------------------------------------------------------------------ publications: a list only, the talk covers EEF
 s = new_slide("Publications", 5)
 AU = "A. A. Nasser and M. Ehsani, "
-groups = [("Under review: this dissertation", [
+groups = [("Under review: this research", [
               ("“Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers: A Review of Flexibility Options with "
                "a Saudi Perspective,”", "IEEE TPEC 2027, under review."),
               ("“External Energy Flexibility: Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers in "
@@ -953,7 +955,7 @@ for head, items in groups:
         y += 0.64
     y += 0.14
 text(s, 0.75, y, 11.9, 0.7, [[("Planned:  ", {"bold": True, "color": MAROON, "size": 17}),
-                              ("three journal papers from Chapters 4–6 (IEEE Transactions on Smart Grid, Applied Energy, "
+                              ("three journal papers from RQ2–RQ4 (IEEE Transactions on Smart Grid, Applied Energy, "
                                "IEEE Transactions on Sustainable Energy)", {})]], size=15, color=DARK)
 
 # ================================================================== Thank you
