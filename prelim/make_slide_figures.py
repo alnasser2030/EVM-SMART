@@ -160,8 +160,9 @@ save(fig, "f21_breakeven.png")
 rt = [r for r in read("scenarios_displacement.csv") if r["cost_GRID_USD_per_MWh"]]
 rs = [r for r in read("scenarios_size.csv") if r["flex_pool"] == "unlimited"]
 cols = {"GRID": (DARK, "Grid only"), "AM": (GRAY, "Annual matching"), "RE+BESS": (BATT, "PV + battery"), "EEF": (MAROON, "EEF")}
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.3, 4.7), constrained_layout=True)
+# one panel per slide: by matching target, then by data-center size
 xt = np.array([float(r["displacement_pct"]) for r in rt])
+fig, a1 = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
 a1.axvspan(85, 99.5, color="#F2E6E6", lw=0)
 a1.text(92.2, 66.0, "EEF best\n85–99.5%", ha="center", fontsize=14, color=MAROON, fontweight="bold")
 for k, (c, lab) in cols.items():
@@ -171,7 +172,10 @@ a1.set_xlim(42, 99.5); a1.set_ylim(20, 72)
 a1.set_xlabel("Hourly-matching target (%)"); a1.set_ylabel("Cost above the tariff (US$/MWh)")
 a1.set_title("100-MW data center")
 a1.legend(loc="upper left", ncol=2, fontsize=13)
+save(fig, "f22a_by_target.png")
+
 xs = np.array([float(r["dc_MW"]) for r in rs])
+fig, a2 = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
 for k, (c, lab) in cols.items():
     y = np.array([float(r[f"cost_{k}_USD_per_MWh"]) for r in rs])
     a2.plot(xs, y, color=c, lw=3 if k == "EEF" else 2.2, label=lab)
@@ -179,8 +183,10 @@ a2.axvline(8, color="#9A9A9A", lw=1.2, ls=":")
 a2.text(9.5, 64, "EEF cheapest from about 8 MW", fontsize=14, color=MAROON, fontweight="bold")
 a2.set_xscale("log"); a2.set_xlim(0.1, 6000); a2.set_ylim(20, 72)
 a2.set_xticks([0.1, 1, 10, 100, 1000, 6000]); a2.set_xticklabels(["0.1", "1", "10", "100", "1,000", "6,000"])
-a2.set_xlabel("Data-center size (MW)"); a2.set_title("90% target")
-save(fig, "f22_where_wins.png")
+a2.set_xlabel("Data-center size (MW)"); a2.set_ylabel("Cost above the tariff (US$/MWh)")
+a2.set_title("90% hourly-matching target")
+a2.legend(loc="center right", fontsize=13)
+save(fig, "f22b_by_size.png")
 
 # ---------------------------------------------------------------- summer-evening load added to the grid
 g = {float(r["dc_MW"]): r for r in read("grid_context_dc.csv")}
@@ -222,6 +228,12 @@ save(fig, "f24_weather_years.png")
 subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "400", "-png", "-singlefile",
                 str(REPO / "tpec2027/figures/fig_eef_layers.pdf"), str(OUT / "f13_layers")], check=True)
 print("wrote f13_layers.png")
+# one panel per slide: (a) power, (b) control and data, (c) money and credits; the legend row is left out
+from PIL import Image
+_lay = Image.open(OUT / "f13_layers.png")
+for nm, box_ in (("f13a_power", (0, 0, 947, 862)), ("f13b_control", (966, 0, 1911, 862)), ("f13c_money", (1930, 0, 2873, 862))):
+    _lay.crop(box_).save(OUT / f"{nm}.png")
+print("wrote f13a/b/c panels")
 
 EQ = {
     "eq_cfe": r"""$\displaystyle \mathrm{CFE}=\frac{\sum_t \min(L_t,P_t)\;+\;\sum_t m_t}{\sum_t L_t}$""",
