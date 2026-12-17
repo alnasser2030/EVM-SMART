@@ -14,10 +14,12 @@ Size scenarios run at 90% and add the national flexible-load pool as a scenario:
 battery (EEF + storage). Per-MW results are size-independent because the LPs are linear (checked by re-solving at
 10, 100 and 1,000 MW); size enters through the contract overhead and the pool.
 
-Writes results/scenarios_displacement.csv, results/scenarios_size.csv and figures/fig_scenarios.{pdf,png}.
+Writes results/scenarios_displacement.csv, results/scenarios_size.csv and figures/fig_scenarios.{pdf,png} for Riyadh;
+`python3 run_scenarios.py neom` writes the same files with the suffix _neom (NEOM reaches 90% with PV x1.25).
 """
 import csv
 import math
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -26,7 +28,8 @@ import numpy as np
 
 import plot_displacement as pdp
 
-SITE = "riyadh"
+SITE = sys.argv[1] if len(sys.argv) > 1 else "riyadh"
+SUF = "" if SITE == "riyadh" else f"_{SITE}"
 R, C, EF = pdp.R_KW, 50.0, pdp.EF
 PH, AM_X = pdp.load_phys(SITE), pdp.AM_SITE[SITE]
 KT100 = 876.0 * EF                       # kt CO2/yr of a 100-MW data center fully on the grid mix (497.6)
@@ -58,7 +61,7 @@ for X in sorted(PH):
     disp_rows.append([round(100 * X, 1), s["design"], round(s["flex_per_MW"], 2), round(s["bess_MWh"] / 100, 2),
                       *[round(s["cost"][c], 2) for c in COL], *[round(s["kt"][c], 1) for c in COL],
                       *[round(s["eve"][c], 1) for c in COL], s["cheapest"], "yes" if s["works"] else "no"])
-with open(pdp.RES / "scenarios_displacement.csv", "w", newline="") as fh:
+with open(pdp.RES / f"scenarios_displacement{SUF}.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["displacement_pct", "eef_design", "flex_MW_per_MW", "battery_MWh_per_MW",
                 *[f"cost_{c}_USD_per_MWh" for c in COL], *[f"emissions_{c}_kt_per_100MW" for c in COL],
@@ -76,7 +79,7 @@ for pname, pool in POOLS.items():
                           round(100 * s["f"], 1), round(s["flex_GW"], 3), round(s["bess_hybrid_MWh"]),
                           *[round(s["eve"][c], 1) for c in COL], *[round(s["kt"][c] / 1000, 3) for c in COL],
                           round(R * (s["eve"]["GRID"] - s["eve"]["EEF"]) / 1000, 2)])
-with open(pdp.RES / "scenarios_size.csv", "w", newline="") as fh:
+with open(pdp.RES / f"scenarios_size{SUF}.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["flex_pool", "dc_MW", *[f"cost_{c}_USD_per_MWh" for c in COL], "cheapest", "EEF_works",
                 "share_met_by_flex_pct", "flex_contracted_GW", "battery_for_shortfall_MWh",
@@ -130,10 +133,10 @@ for a in (ax[1, 1], ax[1, 2]):
     a.set_xlim(0, 6.1); a.set_xlabel("Data-center size (GW)", labelpad=1)
 for a in ax[1]:
     a.grid(axis="y", color="#e4e3df", lw=.5)
-fig.suptitle("Scenarios along both curves (Riyadh). Data-center load served: 100% in every scenario and configuration.",
+fig.suptitle(f"Scenarios along both curves ({SITE.upper() if SITE == 'neom' else SITE.title()}). Data-center load served: 100% in every scenario and configuration.",
              fontsize=7.8, x=.01, ha="left", y=.995)
 for ext in ("pdf", "png"):
-    fig.savefig(pdp.ROOT / "figures" / f"fig_scenarios.{ext}", dpi=300, bbox_inches="tight")
+    fig.savefig(pdp.ROOT / "figures" / f"fig_scenarios{SUF}.{ext}", dpi=300, bbox_inches="tight")
 
 # ---------------------------------------------------------------- printed summary
 print("displacement: X | design | flex/MW | cost GRID AM BESS EEF | kt EEF | evening EEF/BESS | cheapest works")

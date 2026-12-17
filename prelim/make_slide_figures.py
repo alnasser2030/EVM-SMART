@@ -156,37 +156,67 @@ ax.set_ylabel("Break-even price (US$ per kWh shifted)")
 ax.legend(loc="upper left")
 save(fig, "f21_breakeven.png")
 
-# ---------------------------------------------------------------- where EEF wins: cost vs target, cost vs size
-rt = [r for r in read("scenarios_displacement.csv") if r["cost_GRID_USD_per_MWh"]]
-rs = [r for r in read("scenarios_size.csv") if r["flex_pool"] == "unlimited"]
+# ---------------------------------------------------------------- where EEF wins: cost vs target, cost vs size (each site)
 cols = {"GRID": (DARK, "Grid only"), "AM": (GRAY, "Annual matching"), "RE+BESS": (BATT, "PV + battery"), "EEF": (MAROON, "EEF")}
-# one panel per slide: by matching target, then by data-center size
-xt = np.array([float(r["displacement_pct"]) for r in rt])
-fig, a1 = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
-a1.axvspan(85, 99.5, color="#F2E6E6", lw=0)
-a1.text(92.2, 66.0, "EEF best\n85–99.5%", ha="center", fontsize=14, color=MAROON, fontweight="bold")
-for k, (c, lab) in cols.items():
-    y = np.array([float(r[f"cost_{k}_USD_per_MWh"]) for r in rt])
-    a1.plot(xt, y, color=c, lw=3 if k == "EEF" else 2.2, label=lab)
-a1.set_xlim(42, 99.5); a1.set_ylim(20, 72)
-a1.set_xlabel("Hourly-matching target (%)"); a1.set_ylabel("Cost above the tariff (US$/MWh)")
-a1.set_title("100-MW data center")
-a1.legend(loc="upper left", ncol=2, fontsize=13)
-save(fig, "f22a_by_target.png")
+OVERHEAD = 0.25e6 / 8760          # EEF contract overhead, US$/yr spread over the energy of a 1-MW data center (US$/MWh x MW)
 
-xs = np.array([float(r["dc_MW"]) for r in rs])
-fig, a2 = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
-for k, (c, lab) in cols.items():
-    y = np.array([float(r[f"cost_{k}_USD_per_MWh"]) for r in rs])
-    a2.plot(xs, y, color=c, lw=3 if k == "EEF" else 2.2, label=lab)
-a2.axvline(8, color="#9A9A9A", lw=1.2, ls=":")
-a2.text(9.5, 64, "EEF cheapest from about 8 MW", fontsize=14, color=MAROON, fontweight="bold")
-a2.set_xscale("log"); a2.set_xlim(0.1, 6000); a2.set_ylim(20, 72)
-a2.set_xticks([0.1, 1, 10, 100, 1000, 6000]); a2.set_xticklabels(["0.1", "1", "10", "100", "1,000", "6,000"])
-a2.set_xlabel("Data-center size (MW)"); a2.set_ylabel("Cost above the tariff (US$/MWh)")
-a2.set_title("90% hourly-matching target")
-a2.legend(loc="center right", fontsize=13)
-save(fig, "f22b_by_size.png")
+
+def by_target(csv_name, out, title):
+    rt = [r for r in read(csv_name) if r["cost_GRID_USD_per_MWh"]]
+    xt = np.array([float(r["displacement_pct"]) for r in rt])
+    ok = [float(r["displacement_pct"]) for r in rt if r["EEF_works"] == "yes"]
+    lo_, hi_ = min(ok), max(ok)
+    fig, a1 = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
+    a1.axvspan(lo_, hi_, color="#F2E6E6", lw=0)
+    a1.text((lo_ + hi_) / 2, 66.0, f"EEF best\n{lo_:g}–{hi_:g}%", ha="center", fontsize=14, color=MAROON, fontweight="bold")
+    for k, (c, lab) in cols.items():
+        y = np.array([float(r[f"cost_{k}_USD_per_MWh"]) for r in rt])
+        a1.plot(xt, y, color=c, lw=3 if k == "EEF" else 2.2, label=lab)
+    a1.set_xlim(42, 99.5); a1.set_ylim(20, 72)
+    a1.set_xlabel("Hourly-matching target (%)"); a1.set_ylabel("Cost above the tariff (US$/MWh)")
+    a1.set_title(title)
+    a1.legend(loc="upper left", ncol=2, fontsize=13)
+    save(fig, out)
+    return lo_, hi_
+
+
+def by_size(csv_name, out, title):
+    """Cost at 90% vs data-center size. Lower limit: the fixed contract overhead; upper limit: the national pool of
+    flexible loads (KAPSARC low estimate 7.1 GW), beyond which the rest is met by a battery (EEF + storage)."""
+    rows = read(csv_name)
+    unl = [r for r in rows if r["flex_pool"] == "unlimited"]
+    low = [r for r in rows if r["flex_pool"].startswith("low")]
+    xs = np.array([float(r["dc_MW"]) for r in unl])
+    am = float(unl[-1]["cost_AM_USD_per_MWh"])
+    eef_inf = float(unl[-1]["cost_EEF_USD_per_MWh"]) - OVERHEAD / xs[-1]
+    s_lo = OVERHEAD / (am - eef_inf)                                   # EEF and annual matching cost the same
+    flex_per_mw = 1000 * float(unl[-1]["flex_contracted_GW"]) / xs[-1]
+    s_hi = 7100.0 / flex_per_mw                                        # the low national pool is used up
+    fig, ax = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
+    ax.axvspan(s_lo, s_hi, color="#F2E6E6", lw=0)
+    for k in ("GRID", "AM", "RE+BESS"):
+        c, lab = cols[k]
+        ax.plot(xs, [float(r[f"cost_{k}_USD_per_MWh"]) for r in unl], color=c, lw=2.2, label=lab)
+    ax.plot(xs, [float(r["cost_EEF_USD_per_MWh"]) for r in unl], color=MAROON, lw=3, label="EEF, enough flexible loads")
+    ax.plot(xs, [float(r["cost_EEF_USD_per_MWh"]) for r in low], color=MAROON, lw=2.4, ls=(0, (1.2, 1.6)),
+            label="EEF, national pool 7.1 GW")
+    ax.text(np.sqrt(s_lo * s_hi), 66.5, "EEF is the cheapest", ha="center", fontsize=14, color=MAROON, fontweight="bold")
+    ax.text(s_lo * 1.08, 23.0, f"≈ {round(s_lo * 2) / 2:g} MW", fontsize=13.5, color=MAROON)
+    ax.text(s_hi * 0.93, 23.0, f"≈ {s_hi / 1000:.1f} GW", fontsize=13.5, color=MAROON, ha="right")
+    ax.set_xscale("log"); ax.set_xlim(0.1, 6000); ax.set_ylim(20, 72)
+    ax.set_xticks([0.1, 1, 10, 100, 1000, 6000]); ax.set_xticklabels(["0.1", "1", "10", "100", "1,000", "6,000"])
+    ax.set_xlabel("Data-center size (MW)"); ax.set_ylabel("Cost above the tariff (US$/MWh)")
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=12.5, handlelength=1.6, columnspacing=1.0)
+    save(fig, out)
+    return s_lo, s_hi, flex_per_mw
+
+
+band_r = by_target("scenarios_displacement.csv", "f22a_by_target.png", "Riyadh, 100-MW data center")
+size_r = by_size("scenarios_size.csv", "f22b_by_size.png", "Riyadh, 90% hourly-matching target")
+band_n = by_target("scenarios_displacement_neom.csv", "n22a_by_target.png", "NEOM, 100-MW data center")
+size_n = by_size("scenarios_size_neom.csv", "n22b_by_size.png", "NEOM, 90% hourly-matching target")
+print("EEF best (target):", band_r, band_n)
+print("EEF cheapest from / low pool used up at (MW), flexibility per MW:", [round(v, 2) for v in size_r], [round(v, 2) for v in size_n])
 
 # ---------------------------------------------------------------- summer-evening load added to the grid
 g = {float(r["dc_MW"]): r for r in read("grid_context_dc.csv")}
@@ -223,6 +253,69 @@ ax.set_xlabel("Weather year (20xx), PVGIS-SARAH3"); ax.set_ylabel("Hourly matchi
 ax.text(2014, 92.0, "same 203-MW contract in every year", fontsize=13, color=GRAY)
 ax.legend(loc="center left", bbox_to_anchor=(0, 0.47))
 save(fig, "f24_weather_years.png")
+
+# ---------------------------------------------------------------- NEOM, the second case study (same model and assumptions)
+pvn = np.loadtxt(REPO / "tpec2027/data/pv_neom_2020_local_per_kWp.csv")
+capn = 100.0 * 8760 / pvn.sum()
+segn = np.append(capn * pvn[d0:d0 + 72], capn * pvn[d0 + 71])
+fig, ax = plt.subplots(figsize=(8.0, 4.7), constrained_layout=True)
+ax.fill_between(t, segn, color=PV_FILL, lw=0, label="PV output")
+ax.fill_between(t, np.minimum(segn, 100), color="#8FA9C9", lw=0, label="Matched in the same hour")
+ax.plot([0, 72], [100, 100], color=MAROON, lw=3, label="Data-center load")
+ax.set_xlim(0, 72); ax.set_ylim(0, 470)
+ax.set_xticks([0, 12, 24, 36, 48, 60, 72])
+ax.set_xticklabels(["Day 1", "12:00", "Day 2", "12:00", "Day 3", "12:00", ""])
+ax.set_ylabel("MW")
+ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.4, columnspacing=1.2)
+save(fig, "n18_annual_matching.png")
+
+cn = read("cfe_vs_flex_neom.csv")
+fig, ax = plt.subplots(figsize=(8.0, 4.8), constrained_layout=True)
+for dsg, col, lab, ls in (("pv1.25_w09", MAROON, "PV × 1.25, window from 09:00", "-"),
+                          ("pv1.0_w06", GRAY, "PV = annual use, window from 06:00", (0, (5, 3)))):
+    r = [q for q in cn if q["design"] == dsg]
+    ax.plot([float(q["P_F_over_L"]) for q in r], [float(q["cfe_pct"]) for q in r], color=col, lw=3, ls=ls, label=lab)
+tn = {r["target_cfe"]: r for r in read("targets_neom.csv")}
+pf90 = float(tn["0.9"]["eef8_P_MW"]) / 100
+ax.axhline(90, color="#9A9A9A", lw=1.2, ls=":")
+ax.plot([pf90], [90], "o", color=MAROON, ms=9, zorder=5)
+ax.annotate(f"90% needs {100 * pf90:.0f} MW of flexibility\nwith PV × 1.25", xy=(pf90, 90), xytext=(1.9, 66),
+            fontsize=14, color=DARK, arrowprops=dict(arrowstyle="-", color="#7F7F7F", lw=1.2))
+ax.text(0.12, 37.6, "Annual matching alone: 41.5%", fontsize=13.5, color=GRAY)
+ax.text(3.95, 86.0, "ceiling 89.5% with PV = annual use", fontsize=13.5, color=GRAY, ha="right")
+ax.set_xlim(0, 4); ax.set_ylim(35, 100)
+ax.set_xlabel("Contracted flexible power / data-center load  ($P^F/L$)")
+ax.set_ylabel("Hourly matching (%)")
+ax.legend(loc="lower right")
+save(fig, "n19_cfe_vs_flex.png")
+
+rows_n = read("targets_neom.csv")
+Xn = np.array([100 * float(r["target_cfe"]) for r in rows_n])
+lo_n, mid_n, hi_n = (np.array([float(r[f"breakeven_{c}_USD_per_MWh"]) for r in rows_n]) / 1000 for c in ("low", "mid", "high"))
+fig, ax = plt.subplots(figsize=(6.6, 4.8), constrained_layout=True)
+ax.fill_between(Xn, lo_n, hi_n, color="#E9D3D3", lw=0, label="Battery cost US\\$124–338/kWh")
+ax.plot(Xn, mid_n, color=MAROON, lw=3, label="Battery cost US\\$207/kWh (mid)")
+ax.text(70, 0.040, "EEF is cheaper\nbelow the line", fontsize=14.5, color=DARK, ha="center")
+ax.annotate(f"US${mid_n[-1]:.3f}", xy=(90, mid_n[-1]), xytext=(80.5, 0.112), fontsize=14, color=MAROON, fontweight="bold",
+            arrowprops=dict(arrowstyle="-", color=MAROON, lw=1.2))
+ax.set_xlim(50, 90); ax.set_ylim(0, 0.20)
+ax.set_xlabel("Hourly-matching target (%)")
+ax.set_ylabel("Break-even price (US$ per kWh shifted)")
+ax.legend(loc="upper left")
+save(fig, "n21_breakeven.png")
+
+wn = [r for r in read("weather_years.csv") if r["site"] == "neom"]
+yrs_n = [int(r["year"]) for r in wn]
+fig, ax = plt.subplots(figsize=(7.2, 4.8), constrained_layout=True)
+ax.axhline(90, color="#9A9A9A", lw=1.2, ls=":")
+ax.plot(yrs_n, [float(r["eef_with_contract_pct"]) for r in wn], "o-", color=MAROON, ms=8, lw=2.4,
+        label="EEF, 157-MW contract, PV × 1.25")
+ax.plot(yrs_n, [float(r["am_pct"]) for r in wn], "s-", color=GRAY, ms=7, lw=1.6, label="Annual matching")
+ax.set_ylim(30, 100); ax.set_xticks(yrs_n); ax.set_xticklabels([str(y)[2:] for y in yrs_n])
+ax.set_xlabel("Weather year (20xx), PVGIS-SARAH3"); ax.set_ylabel("Hourly matching (%)")
+ax.text(2014, 92.0, "same 157-MW contract in every year", fontsize=13, color=GRAY)
+ax.legend(loc="center left", bbox_to_anchor=(0, 0.47))
+save(fig, "n24_weather_years.png")
 
 # ---------------------------------------------------------------- three-layer figure (TikZ, page 1) and equations
 subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "400", "-png", "-singlefile",
