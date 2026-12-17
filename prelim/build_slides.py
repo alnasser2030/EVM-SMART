@@ -226,7 +226,7 @@ PARTS = [("Statement of the Problem", ["AI data centers and the Saudi grid", "Pr
          ("What We Have Done So Far", ["Results for Riyadh", "NEOM as a second site (Paper 2)", "Ten weather years"]),
          ("What Remains to Be Done", ["Limitations of the preliminary results", "Chapters 4, 5 and 6",
                                       "Implementation in Saudi Arabia, and the timeline"]),
-         ("Conclusion", ["Conclusions", "Expected contributions"])]
+         ("Conclusion", ["Conclusions", "Expected contributions", "Publications"])]
 
 
 def callout(slide, x, y, w, h, paras, size=18):
@@ -925,6 +925,36 @@ for k, c in enumerate(contrib):
     text(s, 0.75, y, 0.6, 0.6, [str(k + 1)], size=26, color=MAROON)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
     text(s, 1.45, y + 0.06, 11.2, 0.85, [c], size=19, color=DARK)
+
+# ------------------------------------------------------------------ publications: a list only, the talk covers EEF
+s = new_slide("Publications", 5)
+AU = "A. A. Nasser and M. Ehsani, "
+groups = [("Under review: this dissertation", [
+              ("“Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers: A Review of Flexibility Options with "
+               "a Saudi Perspective,”", "IEEE TPEC 2027, under review."),
+              ("“External Energy Flexibility: Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers in "
+               "Saudi Arabia,”", "IEEE TPEC 2027, under review.")]),
+          ("Published: earlier work", [
+              ("“Techno-Economic Optimization of a Grid-Tied PV System with Virtual Storage for a 1 GW Tier IV Data "
+               "Center in NEOM, KSA,”", "IEEE TPEC 2026."),
+              ("“A Review of Grid-Tied Renewable Energy Integration for Large-Scale Data Centers in Saudi Arabia: Virtual "
+               "Storage, Advanced Control, and Demand Response,”", "IEEE TPEC 2026."),
+              ("“Two-Stage Optimization of a DC Microgrid with Green Hydrogen for 1 MW Data Center Operation in NEOM, "
+               "Saudi Arabia,”", "IEEE INTELEC 2025.")])]
+y, n = 1.5, 0
+for head, items in groups:
+    text(s, 0.75, y, 11.9, 0.4, [head], size=17, color=MAROON)
+    s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
+    y += 0.45
+    for title, venue in items:
+        n += 1
+        text(s, 0.75, y, 0.55, 0.4, [f"[{n}]"], size=15, color=GRAY)
+        text(s, 1.3, y, 11.4, 0.7, [[(AU, {}), (title + " ", {}), (venue, {"color": GRAY})]], size=15, color=DARK, space=0)
+        y += 0.64
+    y += 0.14
+text(s, 0.75, y, 11.9, 0.7, [[("Planned:  ", {"bold": True, "color": MAROON, "size": 17}),
+                              ("three journal papers from Chapters 4–6 (IEEE Transactions on Smart Grid, Applied Energy, "
+                               "IEEE Transactions on Sustainable Energy)", {})]], size=15, color=DARK)
 
 # ================================================================== Thank you
 closing_slide("Thank you", "Questions and discussion")
