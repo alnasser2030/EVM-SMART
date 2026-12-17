@@ -1,11 +1,11 @@
-"""PhD preliminary examination slides (32 slides, 16:9). Run from the repository root:
+"""PhD preliminary examination slides (37 slides, 16:9). Run from the repository root:
 
     python3 prelim/make_slide_figures.py
     python3 prelim/build_slides.py
     soffice --headless --convert-to pdf --outdir prelim prelim/EEF_prelim_Nasser.pptx
 
 Design: one idea per slide, a title that states the point, at most four short lines of text, white background,
-Texas A&M maroon for titles and emphasis only, real figures from the model, native (editable) tables and diagrams.
+Texas A&M maroon for the title, section dividers, titles and emphasis, real figures from the model, native (editable) tables and diagrams.
 """
 from pathlib import Path
 
@@ -30,8 +30,10 @@ RULE = RGBColor(0xD0, 0xD0, 0xD0)
 TINT = RGBColor(0xF4, 0xEA, 0xEA)          # light maroon tint for the one highlighted cell or column
 PALE = RGBColor(0xF5, 0xF5, 0xF5)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+ON_MAROON = RGBColor(0xE8, 0xD3, 0xD3)    # light text on maroon
+FADED = RGBColor(0x85, 0x40, 0x40)        # inactive progress marks on maroon
 NAME = "Ali Awad Nasser"
-TOTAL = 32
+TOTAL = 37
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -171,6 +173,39 @@ def source(slide, t):
     text(slide, 0.6, 6.68, 12.1, 0.3, [t], size=10.5, color=GRAY, space=0)
 
 
+def maroon_slide():
+    global count
+    count += 1
+    s = prs.slides.add_slide(BLANK)
+    s.background.fill.solid()
+    s.background.fill.fore_color.rgb = MAROON
+    return s
+
+
+PARTS = [("Why this problem", "AI load growth, grid room and clean supply"),
+         ("What is known", "My earlier work, the literature and the gap"),
+         ("The proposal and method", "External Energy Flexibility and the planning model"),
+         ("Preliminary results", "Riyadh and NEOM, ten weather years"),
+         ("Plan to completion", "Chapters 4 to 6 and the timeline")]
+
+
+def divider(k):
+    """Section divider: maroon background, part number, title, and a five-step progress mark."""
+    s = maroon_slide()
+    title, sub = PARTS[k - 1]
+    text(s, 0.9, 2.2, 11.0, 0.4, [f"PART {k} OF {len(PARTS)}"], size=14, color=ON_MAROON, space=0)
+    s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
+    text(s, 0.9, 2.65, 11.5, 1.0, [title], size=44, color=WHITE, space=0)
+    s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
+    text(s, 0.9, 3.7, 11.5, 0.5, [sub], size=22, color=ON_MAROON, space=0)
+    for j in range(len(PARTS)):
+        bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.9 + j * 1.15), Inches(5.0), Inches(1.0), Inches(0.07))
+        _plain(bar, WHITE if j == k - 1 else FADED)
+    text(s, 0.6, 7.03, 8.0, 0.3, [f"{NAME}  ·  PhD Preliminary Examination  ·  Texas A&M University"], size=10, color=ON_MAROON, space=0)
+    text(s, 11.73, 7.03, 1.0, 0.3, [f"{count} / {TOTAL}"], size=10, color=ON_MAROON, align=PP_ALIGN.RIGHT, space=0)
+    return s
+
+
 def _cell_xml(cell, fill, top=None, bottom=None):
     tcPr = cell._tc.get_or_add_tcPr()
     for child in list(tcPr):
@@ -243,28 +278,22 @@ def mark_color(i, j, v):
 
 
 # ================================================================== 1 Title
-count += 1
-s = prs.slides.add_slide(BLANK)
-text(s, 0.9, 1.25, 11.5, 0.4, ["PhD Preliminary Examination"], size=18, color=GRAY)
-text(s, 0.9, 1.85, 11.5, 0.9, ["External Energy Flexibility"], size=46, color=MAROON)
+s = maroon_slide()
+text(s, 0.9, 1.25, 11.5, 0.4, ["PhD Preliminary Examination"], size=18, color=ON_MAROON)
+text(s, 0.9, 1.85, 11.5, 0.9, ["External Energy Flexibility"], size=46, color=WHITE)
 s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
 text(s, 0.9, 2.85, 11.5, 1.1, ["A Smart-Grid Supply Framework for Inflexible AI Data Centers",
-                               "Balancing Reliability, Cost and Sustainability"], size=24, color=DARK, space=2)
-hline(s, 0.9, 4.4, 4.25, color=MAROON, width=2.0)
-text(s, 0.9, 4.55, 11.5, 0.5, [NAME], size=24, color=DARK)
+                               "Balancing Reliability, Cost and Sustainability"], size=24, color=WHITE, space=2)
+hline(s, 0.9, 4.4, 4.25, color=WHITE, width=2.0)
+text(s, 0.9, 4.55, 11.5, 0.5, [NAME], size=24, color=WHITE)
 s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
-text(s, 0.9, 5.1, 11.5, 0.4, ["Advisor: Prof. Mehrdad Ehsani"], size=18, color=DARK)
+text(s, 0.9, 5.1, 11.5, 0.4, ["Advisor: Prof. Mehrdad Ehsani"], size=18, color=ON_MAROON)
 text(s, 0.9, 5.95, 11.5, 0.7, ["Department of Electrical and Computer Engineering", "Texas A&M University  ·  Spring 2027"],
-     size=16, color=GRAY, space=2)
+     size=16, color=ON_MAROON, space=2)
 
 # ================================================================== 2 Outline
 s = new_slide("Outline")
-items = [("Why this problem", "AI load growth, grid room and clean supply"),
-         ("What is known", "My earlier work, the literature and the gap"),
-         ("The proposal and method", "External Energy Flexibility and the planning model"),
-         ("Preliminary results", "Riyadh and NEOM, ten weather years"),
-         ("Plan to completion", "Chapters 4 to 6 and the timeline")]
-for k, (a, b) in enumerate(items):
+for k, (a, b) in enumerate(PARTS):
     y = 1.65 + k * 0.98
     text(s, 1.2, y, 0.7, 0.6, [str(k + 1)], size=32, color=MAROON)
     text(s, 2.0, y + 0.02, 9.5, 0.45, [a], size=24, color=DARK)
@@ -273,6 +302,7 @@ for k, (a, b) in enumerate(items):
 
 # ================================================================== 3
 SEC = "Why this problem"
+divider(1)
 s = new_slide("AI data centers are large loads that never rest", SEC)
 picture(s, "f03_flat_load.png", 0.55, 1.45, w=7.4)
 facts = [("415 → 945 TWh", "data centers worldwide, 2024 → 2030"),
@@ -323,6 +353,7 @@ text(s, 1.2, 2.0, 10.9, 3.5,
 
 # ================================================================== 7 Research path
 SEC = "What is known"
+divider(2)
 s = new_slide("My research path: from microgrid to smart-grid service", SEC)
 steps = [("2025  ·  INTELEC", "Off-grid DC microgrid with hydrogen, 1 MW, NEOM",
           "100% clean, but storage-heavy; it does not scale"),
@@ -426,6 +457,7 @@ text(s, 0.6, 5.85, 12.1, 0.4, ["Chapter 2, the literature review, is complete."]
 
 # ================================================================== 12 EEF in one day
 SEC = "The proposal and method"
+divider(3)
 s = new_slide("EEF over one day: the PV is absorbed elsewhere, and the night is freed", SEC)
 picture(s, "f12_eef_day.png", 0.5, 1.4, w=12.3)
 text(s, 0.6, 6.2, 12.1, 0.45, ["The data center is never curtailed: its supply, and so its reliability, is the grid's."],
@@ -508,6 +540,7 @@ source(s, "Sources: SERA and KAPSARC (tariff), Saudi DNA (emission factor), NREL
 
 # ================================================================== 18 Annual matching
 SEC = "Preliminary results"
+divider(4)
 s = new_slide("Annual matching covers only 40% of the hours", SEC)
 picture(s, "f18_annual_matching.png", 0.55, 1.45, w=8.0)
 text(s, 9.0, 1.75, 3.8, 0.9, ["40.4%"], size=54, color=MAROON)
@@ -594,6 +627,7 @@ table(s, 0.6, 1.6, [6.0, 6.1], rows, size=18, row_h=0.66, align_cols=[PP_ALIGN.L
 
 # ================================================================== 26-28 Chapters
 SEC = "Plan to completion"
+divider(5)
 
 
 def chapter_slide(title, rq, method, expected, hyp, output):
@@ -702,13 +736,12 @@ for k, c in enumerate(contrib):
     text(s, 1.45, y + 0.06, 11.2, 0.85, [c], size=19, color=DARK)
 
 # ================================================================== 32 Thank you
-count += 1
-s = prs.slides.add_slide(BLANK)
-text(s, 0.9, 2.5, 11.5, 1.0, ["Thank you"], size=46, color=MAROON)
+s = maroon_slide()
+text(s, 0.9, 2.5, 11.5, 1.0, ["Thank you"], size=46, color=WHITE)
 s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
-hline(s, 0.9, 4.4, 3.55, color=MAROON, width=2.0)
-text(s, 0.9, 3.75, 11.5, 0.5, ["Questions and discussion"], size=24, color=DARK)
-text(s, 0.9, 5.6, 11.5, 0.8, [NAME, "Advisor: Prof. Mehrdad Ehsani  ·  Texas A&M University"], size=16, color=GRAY, space=2)
+hline(s, 0.9, 4.4, 3.55, color=WHITE, width=2.0)
+text(s, 0.9, 3.75, 11.5, 0.5, ["Questions and discussion"], size=24, color=WHITE)
+text(s, 0.9, 5.6, 11.5, 0.8, [NAME, "Advisor: Prof. Mehrdad Ehsani  ·  Texas A&M University"], size=16, color=ON_MAROON, space=2)
 
 assert count == TOTAL, count
 prs.save(OUT)
