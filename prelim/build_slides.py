@@ -1,11 +1,13 @@
-"""PhD preliminary examination slides (37 slides, 16:9). Run from the repository root:
+"""PhD preliminary examination slides (38 slides, 16:9). Run from the repository root:
 
     python3 prelim/make_slide_figures.py
     python3 prelim/build_slides.py
     soffice --headless --convert-to pdf --outdir prelim prelim/EEF_prelim_Nasser.pptx
 
 Design: one idea per slide, a title that states the point, at most four short lines of text, white background,
-Texas A&M maroon for the title, section dividers, titles and emphasis, real figures from the model, native (editable) tables and diagrams.
+Texas A&M maroon for the title, section dividers, titles and emphasis,
+section order as in Texas A&M ECE prelim talks (introduction, background and previous work, problem statement and research
+questions, approach and method, preliminary results, proposed work and timeline, summary), real figures from the model, native (editable) tables and diagrams.
 """
 from pathlib import Path
 
@@ -33,7 +35,7 @@ WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 ON_MAROON = RGBColor(0xE8, 0xD3, 0xD3)    # light text on maroon
 FADED = RGBColor(0x85, 0x40, 0x40)        # inactive progress marks on maroon
 NAME = "Ali Awad Nasser"
-TOTAL = 37
+TOTAL = 38
 
 prs = Presentation()
 prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
@@ -182,20 +184,21 @@ def maroon_slide():
     return s
 
 
-PARTS = [("Why this problem", "AI load growth, grid room and clean supply"),
-         ("What is known", "My earlier work, the literature and the gap"),
-         ("The proposal and method", "External Energy Flexibility and the planning model"),
+PARTS = [("Introduction and motivation", "AI data centers, the Saudi grid and clean supply"),
+         ("Background and previous work", "My earlier work, what is known, and the gap"),
+         ("Problem statement and research questions", "What this dissertation solves and what it asks"),
+         ("Proposed approach and methodology", "External Energy Flexibility and the planning model"),
          ("Preliminary results", "Riyadh and NEOM, ten weather years"),
-         ("Plan to completion", "Chapters 4 to 6 and the timeline")]
+         ("Proposed work and timeline", "Chapters 4 to 6, the timeline and the expected contributions")]
 
 
 def divider(k):
-    """Section divider: maroon background, part number, title, and a five-step progress mark."""
+    """Section divider: maroon background, part number, title, and a progress mark for the sections."""
     s = maroon_slide()
     title, sub = PARTS[k - 1]
     text(s, 0.9, 2.2, 11.0, 0.4, [f"PART {k} OF {len(PARTS)}"], size=14, color=ON_MAROON, space=0)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
-    text(s, 0.9, 2.65, 11.5, 1.0, [title], size=44, color=WHITE, space=0)
+    text(s, 0.9, 2.65, 11.9, 1.0, [title], size=42, color=WHITE, space=0)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
     text(s, 0.9, 3.7, 11.5, 0.5, [sub], size=22, color=ON_MAROON, space=0)
     for j in range(len(PARTS)):
@@ -228,7 +231,7 @@ def _cell_xml(cell, fill, top=None, bottom=None):
 
 
 def table(slide, x, y, widths, rows, size=15, row_h=0.46, header=True, hl_col=None, hl_row=None, bold_col0=False,
-          align_cols=None, color_fn=None):
+          align_cols=None, color_fn=None, head_h=None):
     nr, nc = len(rows), len(rows[0])
     shp = slide.shapes.add_table(nr, nc, Inches(x), Inches(y), Inches(sum(widths)), Inches(row_h * nr))
     tbl = shp.table
@@ -241,7 +244,7 @@ def table(slide, x, y, widths, rows, size=15, row_h=0.46, header=True, hl_col=No
     for j, w in enumerate(widths):
         tbl.columns[j].width = Inches(w)
     for i in range(nr):
-        tbl.rows[i].height = Inches(row_h)
+        tbl.rows[i].height = Inches(head_h if (head_h and i == 0) else row_h)
         for j in range(nc):
             c = tbl.cell(i, j)
             val = rows[i][j]
@@ -294,14 +297,14 @@ text(s, 0.9, 5.95, 11.5, 0.7, ["Department of Electrical and Computer Engineerin
 # ================================================================== 2 Outline
 s = new_slide("Outline")
 for k, (a, b) in enumerate(PARTS):
-    y = 1.65 + k * 0.98
-    text(s, 1.2, y, 0.7, 0.6, [str(k + 1)], size=32, color=MAROON)
-    text(s, 2.0, y + 0.02, 9.5, 0.45, [a], size=24, color=DARK)
+    y = 1.5 + k * 0.86
+    text(s, 1.2, y, 0.7, 0.6, [str(k + 1)], size=28, color=MAROON)
+    text(s, 2.0, y + 0.02, 10.0, 0.42, [a], size=22, color=DARK)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
-    text(s, 2.0, y + 0.47, 9.5, 0.4, [b], size=17, color=GRAY)
+    text(s, 2.0, y + 0.44, 10.0, 0.36, [b], size=16, color=GRAY)
 
 # ================================================================== 3
-SEC = "Why this problem"
+SEC = "Introduction and motivation"
 divider(1)
 s = new_slide("AI data centers are large loads that never rest", SEC)
 picture(s, "f03_flat_load.png", 0.55, 1.45, w=7.4)
@@ -334,7 +337,7 @@ s = new_slide("Every supply option today fails at least one pillar", SEC)
 rows = [["Supply option", "Reliability", "Low cost", "Clean every hour"],
         ["Grid supply", "✓  grid", "✓  tariff", "✗  0%"],
         ["Annual matching (certificates)", "✓  grid", "✓  low", "✗  40% of hours"],
-        ["PV + battery", "✓  grid", "✗  storage grows above 80%", "✓"],
+        ["PV + battery", "✓  grid", "✗  1,320 MWh battery at 90%", "✓"],
         ["Data-center flexibility", "✓", "✓", "✗  only ≈ 6% is flexible"],
         ["On-site microgrid", "◐  sized for it", "✗  storage, hydrogen", "✓  but capped at 50 MW per site"]]
 table(s, 0.6, 1.6, [3.6, 2.2, 3.1, 3.2], rows, size=17, row_h=0.62, bold_col0=True, color_fn=mark_color)
@@ -342,17 +345,8 @@ text(s, 0.6, 5.65, 12.1, 0.5, ["The three pillars must hold at the same time. No
      size=19, color=DARK)
 source(s, "Nasser and Ehsani, TPEC 2027 review (under review); SERA self-consumption framework (Nov 2026 update).")
 
-# ================================================================== 6 Problem statement
-s = new_slide("Problem statement", SEC)
-text(s, 1.2, 2.0, 10.9, 3.5,
-     ["An AI data center needs clean power every hour, with grid reliability and at low cost.",
-      "Large flexible loads already on the grid could follow the sun.",
-      [("But no framework lets the data center use their flexibility for its own hourly clean supply.",
-        {"color": MAROON, "bold": True})]],
-     size=28, color=DARK, space=22, line=1.05)
-
 # ================================================================== 7 Research path
-SEC = "What is known"
+SEC = "Background and previous work"
 divider(2)
 s = new_slide("My research path: from microgrid to smart-grid service", SEC)
 steps = [("2025  ·  INTELEC", "Off-grid DC microgrid with hydrogen, 1 MW, NEOM",
@@ -378,32 +372,26 @@ text(s, 0.6, 5.55, 12.1, 0.9, ["Self-supply does not scale, and annual accountin
                                "outside the data center, coordinated by the smart grid rather than a microgrid."], size=18, color=DARK)
 source(s, "A. A. Nasser and M. Ehsani: IEEE INTELEC 2025; IEEE TPEC 2026 (two papers); IEEE TPEC 2027 (two papers, under review).")
 
-# ================================================================== 8 Literature review
-s = new_slide("Literature review: 53 studies in three research streams", SEC)
-fun = [("1,365 records", "Crossref, IEEE Xplore, Semantic Scholar, arXiv, 2010–2026"),
-       ("1,217 screened", None), ("≈ 85 after title and abstract", None), ("≈ 45 read in full", None),
-       ("53 studies analyzed", "+ 26 sources on grid impact, cost and market design")]
-y = 1.55
-for k, (a, b) in enumerate(fun):
-    last = k == len(fun) - 1
-    h = 0.78 if b else 0.5
-    paras = [[(a, {"bold": True, "color": WHITE if last else DARK})]]
-    if b:
-        paras.append([(b, {"size": 12.5, "color": WHITE if last else MID})])
-    box(s, 0.6, y, 4.6, h, paras, fill=MAROON if last else PALE, size=16, align=PP_ALIGN.CENTER,
-        anchor=MSO_ANCHOR.MIDDLE, pad=0.08, space=1)
-    if not last:
-        arrow(s, 2.9, y + h + 0.01, 2.9, y + h + 0.17)
-    y += h + 0.18
-streams = [("A   Internal data-center flexibility", "Small for AI loads: about 6% of power is curtailable"),
-           ("B   Hourly clean-energy matching", "Relies on storage, whose size grows fast above about 80%"),
-           ("C   Flexibility of other grid loads", "Large (7.1–29.9 GW in Saudi Arabia by 2030), but bought only for system services and capacity")]
-for k, (a, b) in enumerate(streams):
-    yy = 1.55 + k * 1.55
-    text(s, 5.9, yy, 6.8, 0.45, [a], size=19, color=DARK)
-    s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
-    text(s, 6.3, yy + 0.48, 6.4, 0.9, [b], size=16.5, color=MID)
-source(s, "Nasser and Ehsani, TPEC 2027 review (under review); dissertation Chapter 2.")
+# ================================================================== What is known
+s = new_slide("What is known: three research streams", SEC)
+rows = [["Research stream", "What is known", "What it does not cover"],
+        ["A   Internal data-center flexibility",
+         "Data centers can shift or curtail part of their load, but an AI facility can cut only about 6% of its power at once "
+         "(Li 2026; Khanal et al. 2026)",
+         "Too small to give a constant load clean supply every hour"],
+        ["B   Hourly clean-energy matching",
+         "Annual certificates overstate clean supply (Xu et al. 2024; Bjørn et al. 2022); hourly matching with generation and "
+         "storage costs more as the share nears 100% (Riepin and Brown 2024)",
+         "Uses only the buyer's own supply and storage"],
+        ["C   Flexibility of other grid loads",
+         "Desalination, cooling, pumping and industry can shift load: 7.1–29.9 GW in Saudi Arabia by 2030 (KAPSARC 2026)",
+         "Bought only for system services and capacity, not for a consumer's hourly clean supply"]]
+L = PP_ALIGN.LEFT
+table(s, 0.6, 1.5, [3.0, 5.55, 3.55], rows, size=16.5, row_h=1.12, bold_col0=True, align_cols=[L, L, L], head_h=0.48)
+text(s, 0.6, 5.85, 12.1, 0.5, ["Each part exists on its own. No study combines external flexibility with PV for an inflexible data center."],
+     size=18, color=DARK)
+source(s, "Chapter 2: 53 studies from 1,365 records (Crossref, IEEE Xplore, Semantic Scholar, arXiv, 2010–2026); "
+          "Nasser and Ehsani, TPEC 2027 (under review).")
 
 # ================================================================== 9 Closest studies
 s = new_slide("The closest studies cover at most three of four criteria", SEC)
@@ -441,23 +429,50 @@ text(s, 0.6, 5.4, 12.1, 0.9, ["PV supplies clean energy at the wrong hours; flex
      size=19, color=DARK)
 source(s, "Google–Voltus 'Bring Your Own Capacity' agreement, PJM (June 2026); New Jersey Data Center Fair Share Act, P.L. 2026, c.32 (July 2026).")
 
-# ================================================================== 11 Research questions
+# ================================================================== Problem statement
+SEC = "Problem statement and research questions"
+divider(3)
+s = new_slide("Problem statement", SEC)
+rows3 = [("Need", "A grid-connected AI data center is a constant load. It needs clean energy in every hour, with grid "
+                  "reliability and at low cost."),
+         ("Today", "Annual certificates are clean on paper only (40% of hours). A battery can match every hour but needs "
+                   "1,320 MWh per 100 MW at 90%. The data center itself can shift only about 6% of its power."),
+         ("Missing", "Large flexible loads on the grid could absorb the PV at noon and step back at night, but their "
+                     "flexibility is bought only for system services and capacity.")]
+for k, (a, b) in enumerate(rows3):
+    y = 1.55 + k * 1.0
+    text(s, 0.6, y, 1.7, 0.5, [a], size=19, color=MAROON)
+    s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
+    text(s, 2.3, y, 10.4, 0.95, [b], size=18, color=DARK)
+box(s, 0.6, 4.75, 12.1, 1.45,
+    [[("Problem:  ", {"bold": True, "color": MAROON}),
+      ("no framework lets an inflexible data center use the flexibility of other grid loads for its own verifiable "
+       "hourly clean supply, without storage and without reducing its reliability.", {"color": DARK})]],
+    fill=TINT, line=None, size=20, anchor=MSO_ANCHOR.MIDDLE, pad=0.25)
+
+# ================================================================== Research questions
 s = new_slide("Research questions", SEC)
-box(s, 0.6, 1.5, 12.1, 1.0, [[("How can External Energy Flexibility give a grid-connected, constant-load AI data center hourly "
-                                "clean supply with grid reliability and at minimum cost?", {"italic": True})]],
+box(s, 0.6, 1.45, 12.1, 1.05,
+    [[("Main question:  ", {"bold": True, "color": MAROON}),
+      ("How can External Energy Flexibility give a grid-connected, constant-load AI data center hourly clean supply "
+       "with grid reliability and at minimum cost?", {"italic": True})]],
     fill=PALE, size=19, anchor=MSO_ANCHOR.MIDDLE, pad=0.2)
-rows = [["", "Question", "Chapter", "Status"],
-        ["RQ1", "Framework and joint evaluation against grid supply, annual matching and storage", "3", "Preliminary results"],
-        ["RQ2", "Control under forecast and delivery uncertainty", "4", "Proposed"],
-        ["RQ3", "Conditions, contracts and hourly accounting", "5", "Proposed"],
-        ["RQ4", "Limits at national scale", "6", "Proposed"]]
-table(s, 0.6, 2.85, [0.9, 7.6, 1.3, 2.3], rows, size=17, row_h=0.55, bold_col0=True,
-      align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER], color_fn=lambda i, j, v: MAROON if (j == 0 and i > 0) else None)
-text(s, 0.6, 5.85, 12.1, 0.4, ["Chapter 2, the literature review, is complete."], size=16, color=GRAY)
+rows = [["", "Sub-question", "Chapter", "Status"],
+        ["RQ1", "How can EEF be defined (actors, contracts, hourly accounting), and how does it compare with grid supply, "
+                "annual matching and storage on reliability, cost and emissions?", "3", "Preliminary results"],
+        ["RQ2", "How should EEF be controlled in operation, and how much matching survives forecast errors and partial "
+                "delivery by the loads?", "4", "Proposed"],
+        ["RQ3", "Under what conditions does EEF cost less than storage, and which contracts and accounting rule make it work?",
+         "5", "Proposed"],
+        ["RQ4", "At what scale does external flexibility run out, and what supply mix is best beyond it?", "6", "Proposed"]]
+table(s, 0.6, 2.75, [0.85, 8.25, 1.1, 1.9], rows, size=15.5, row_h=0.72, bold_col0=True,
+      align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER],
+      color_fn=lambda i, j, v: MAROON if (j == 0 and i > 0) else None)
+source(s, "Chapter 2 (literature review) is complete; Chapter 3 holds the preliminary results.")
 
 # ================================================================== 12 EEF in one day
-SEC = "The proposal and method"
-divider(3)
+SEC = "Proposed approach and methodology"
+divider(4)
 s = new_slide("EEF over one day: the PV is absorbed elsewhere, and the night is freed", SEC)
 picture(s, "f12_eef_day.png", 0.5, 1.4, w=12.3)
 text(s, 0.6, 6.2, 12.1, 0.45, ["The data center is never curtailed: its supply, and so its reliability, is the grid's."],
@@ -540,7 +555,7 @@ source(s, "Sources: SERA and KAPSARC (tariff), Saudi DNA (emission factor), NREL
 
 # ================================================================== 18 Annual matching
 SEC = "Preliminary results"
-divider(4)
+divider(5)
 s = new_slide("Annual matching covers only 40% of the hours", SEC)
 picture(s, "f18_annual_matching.png", 0.55, 1.45, w=8.0)
 text(s, 9.0, 1.75, 3.8, 0.9, ["40.4%"], size=54, color=MAROON)
@@ -615,8 +630,10 @@ text(s, 0.6, 4.95, 5.3, 1.6, ["2020 was Riyadh's sunniest year of the decade. Wi
 picture(s, "f24_weather_years.png", 6.0, 1.45, w=6.75)
 source(s, "PVGIS-SARAH3, 2014–2023 (the latest ten years available). NEOM: same contract reaches 89.0–90.2% in every year.")
 
-# ================================================================== 25 Limits
-s = new_slide("What these results do not yet show", SEC)
+# ================================================================== 25 Limits (opens the proposed work)
+SEC = "Proposed work and timeline"
+divider(6)
+s = new_slide("What the preliminary results do not yet show", SEC)
 rows = [["Limitation of the planning results", "Addressed in"],
         ["Perfect foresight; one generic flexible load", "Chapter 4: control under uncertainty, real load types"],
         ["Average emission factor", "Chapter 5: marginal emissions"],
@@ -626,8 +643,6 @@ rows = [["Limitation of the planning results", "Addressed in"],
 table(s, 0.6, 1.6, [6.0, 6.1], rows, size=18, row_h=0.66, align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT])
 
 # ================================================================== 26-28 Chapters
-SEC = "Plan to completion"
-divider(5)
 
 
 def chapter_slide(title, rq, method, expected, hyp, output):
@@ -723,7 +738,7 @@ text(s, 0.6, 6.2, 12.1, 0.45,
        ("Planned  ", {"bold": True, "color": MAROON}), ("three journal papers", {})]], size=15.5, color=DARK)
 
 # ================================================================== 31 Contributions
-s = new_slide("Expected contributions", SEC)
+s = new_slide("Expected contributions", "Summary")
 contrib = ["External Energy Flexibility: a smart-grid service in which a consumer contracts other loads' flexibility for its own hourly clean supply",
            "An hourly accounting rule and six contracts that make the credits verifiable",
            "A planning model and a three-pillar comparison with grid supply, annual matching and storage",
