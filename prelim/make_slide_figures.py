@@ -234,6 +234,10 @@ _lay = Image.open(OUT / "f13_layers.png")
 for nm, box_ in (("f13a_power", (0, 0, 947, 862)), ("f13b_control", (966, 0, 1911, 862)), ("f13c_money", (1930, 0, 2873, 862))):
     _lay.crop(box_).save(OUT / f"{nm}.png")
 print("wrote f13a/b/c panels")
+# first page of each TPEC 2027 paper (under review), for the paper slides
+for nm, pdf in (("paper1_p1", "tpec2027/review_paper/eef_review_tpec2027.pdf"), ("paper2_p1", "tpec2027/paper/eef_tpec2027.pdf")):
+    subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "170", "-png", "-singlefile", str(REPO / pdf), str(OUT / nm)], check=True)
+print("wrote paper first pages")
 
 EQ = {
     "eq_cfe": r"""$\displaystyle \mathrm{CFE}=\frac{\sum_t \min(L_t,P_t)\;+\;\sum_t m_t}{\sum_t L_t}$""",

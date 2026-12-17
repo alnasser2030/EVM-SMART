@@ -219,11 +219,11 @@ def maroon_slide(title, sub=None, title_size=40):
 
 
 PARTS = [("Statement of the Problem", ["AI data centers and the Saudi grid", "Prior work and its limitations",
-                                       "The challenge and the research questions"]),
+                                       "The challenge and the research questions (Paper 1)"]),
          ("Our New Concept: External Energy Flexibility", ["The idea, and how EEF works over one day",
                                                           "Three layers and hourly accounting",
                                                           "Methodology, planning model and case study"]),
-         ("What We Have Done So Far", ["Our earlier work", "Results for Riyadh", "NEOM and ten weather years"]),
+         ("What We Have Done So Far", ["Our earlier work", "Results for Riyadh and NEOM (Paper 2)", "Ten weather years"]),
          ("What Remains to Be Done", ["Limitations of the preliminary results", "Chapters 4, 5 and 6",
                                       "Implementation in Saudi Arabia, and the timeline"]),
          ("Conclusion", ["Conclusions", "Expected contributions"])]
@@ -245,6 +245,24 @@ def closing_slide(title, sub):
     r = s.shapes.title.text_frame.add_paragraph()
     r.alignment = PP_ALIGN.CENTER
     _run(r, sub, 22, GRAY)
+    return s
+
+
+def paper_slide(n, short, title, venue, does, finding, sec):
+    """A submitted paper: its first page, what it does, and its main finding (as the group shows its papers)."""
+    s = new_slide(f"Paper {n}: {short}", sec)
+    pic = picture(s, f"paper{n}_p1.png", 0.6, 1.42, h=5.2)
+    pic.line.color.rgb = RULE
+    pic.line.width = Pt(0.75)
+    x, w = 5.15, 7.6
+    text(s, x, 1.5, w, 1.1, [title], size=19, color=DARK)
+    s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
+    text(s, x, 2.62, w, 0.4, [[("A. A. Nasser and M. Ehsani  ·  " + venue + "  ·  ", {"color": MID}),
+                               ("Under review", {"bold": True, "color": MAROON})]], size=16)
+    text(s, x, 3.2, w, 0.4, ["What this paper does"], size=17, color=MAROON)
+    s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
+    text(s, x, 3.62, w, 1.8, does, size=16.5, color=DARK, bullets=True, space=6)
+    callout(s, x, 5.55, w, 0.95, finding, size=16.5)
     return s
 
 
@@ -511,6 +529,15 @@ table(s, 0.6, 1.55, [0.9, 8.2, 1.1, 1.9], rows, size=17.5, row_h=1.0, bold_col0=
       color_fn=lambda i, j, v: MAROON if (j == 0 and i > 0) else None)
 source(s, "Chapter 2 (literature review) is complete; Chapter 3 holds the preliminary results.")
 
+paper_slide(1, "A Review of Flexibility Options",
+            "Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers: A Review of Flexibility Options with a "
+            "Saudi Perspective", "IEEE TPEC 2027",
+            ["A structured search of 1,365 records gives 53 studies in three streams",
+             "Scores the supply options and the closest studies on reliability, cost, hourly clean supply and grid impact",
+             "Defines External Energy Flexibility and derives the four research questions"],
+            ["No study covers all four criteria, and none contracts the flexibility",
+             "of other grid loads for an inflexible data center"], 1)
+
 # =========================================================================================== 2 Our New Concept
 divider(2)
 s = new_slide("External Energy Flexibility (EEF)", 2)
@@ -767,11 +794,21 @@ text(s, 2.87, 5.0, 7.6, 0.4, ["* PV × 1.25 and the daily window from 09:00 at N
 callout(s, 2.4, 5.5, 8.5, 0.75, ["The same picture at NEOM: 157 MW for 90%, break-even US$0.086"], size=19)
 source(s, "NEOM: PVGIS-SARAH3, 2020 weather.")
 
+paper_slide(2, "External Energy Flexibility",
+            "External Energy Flexibility: Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers in Saudi Arabia",
+            "IEEE TPEC 2027",
+            ["Defines the actors, the hourly accounting rule and the control architecture of EEF",
+             "Formulates linear programs and compares EEF with grid supply, annual matching and PV with batteries",
+             "Sweeps targets of 42–99.9% and sizes of 0.1 MW–1.5 GW in Riyadh, and repeats the analysis at NEOM"],
+            ["At 90%: 203 MW of flexibility instead of a 1,320-MWh battery,",
+             "and cheaper whenever flexibility costs less than US$0.089 per kWh"], 3)
+
 s = new_slide("Results: Ten Weather Years", 3)
 picture(s, "f24_weather_years.png", 0.55, 1.45, w=7.4)
 callout(s, 8.4, 1.65, 4.35, 1.4, ["90% in 9 of 10 years,", "with the PV sized on the", "ten-year mean + 5%"], size=17)
 text(s, 8.4, 3.35, 4.35, 3.2,
-     ["2020 was Riyadh's sunniest year of the decade",
+     ["Paper 2 used one weather year (2020); this check, new for the dissertation, uses 2014–2023",
+      "2020 was Riyadh's sunniest year of the decade",
       "Contract needed: 183–241 MW, depending on the year",
       "The break-even stays near US$0.09 per kWh"],
      size=17, color=DARK, bullets=True, space=12)
