@@ -122,8 +122,8 @@ story += [P("1   Overall verdict", "h1"),
                 "results are rigorous for a planning study and robust across two sites and ten weather years. The committee "
                 "would press hardest on three points: (1) how much of the emission benefit is physical rather than an "
                 "accounting result; (2) whether real Saudi loads can supply about 2 MW of 8-hour flexibility per MW of data "
-                "center at a price below the break-even; and (3) whether three journal papers can be finished between the "
-                "prelim and October 2027.", "body")),
+                "center at a price below the break-even; and (3) the cost of flexibility, which is still unknown and is "
+                "reported only as a break-even price.", "body")),
           Spacer(1, 10)]
 
 story += [P("2   Evaluation by criterion", "h1"),
@@ -142,10 +142,11 @@ story += [P("2   Evaluation by criterion", "h1"),
                  "evidence yet that loads can shift up to 8 h every day."],
                 ["Proposed work (RQ2–RQ4)", "Good", "Follows directly from the stated limitations. Access to real load data "
                  "is a risk."],
-                ["Timeline", "Risky", "Three journal papers in about seven months after the prelim."],
+                ["Timeline", "Feasible", "No journal requirement before graduation: RQ2–RQ4 go into the dissertation "
+                 "(January–August, writing from July); journal versions after graduation."],
                 ["Presentation", "Good", "Clear sections, titles and one idea per slide. 70 slides is long: pace it."]],
                [1.55, 0.85, 4.5],
-               hl=[(5, 1, TINT), (6, 1, TINT), (8, 1, TINT)])]
+               hl=[(5, 1, TINT), (6, 1, TINT)])]
 
 story += [P("3   Strengths the committee will recognize", "h1")] + bullets([
     "<b>A simple, new idea with a strong reliability argument.</b> The data center is always fully grid-supplied and is "
@@ -177,7 +178,8 @@ story += [P("4   Weaknesses and risks, ranked", "h1"),
                  "US$191–235/kW-yr); RQ3 estimates costs per load type (F1)."],
                 ["5", "Perfect foresight; no network constraints.", "RQ2 and RQ4; errors lower matching, never "
                  "reliability (D1, G1)."],
-                ["6", "Timeline.", "Have a fallback: RQ2 and RQ3 are the core papers; RQ4 can be narrower (H3)."],
+                ["6", "Scope: three new research questions before October 2027.", "No journal is required, so the "
+                 "time is enough; keep RQ4 focused and plan journal versions after graduation (H3)."],
                 ["7", "Length: 70 slides.", "If the slot is 45–60 minutes, rehearse to about 50 minutes; move quickly "
                  "through dividers and NEOM slides that repeat Riyadh."],
                 ["8", "No slide states what RQ1 answered, and no 'discussion against prior work' slide.",
@@ -194,7 +196,7 @@ story += [P("5   Fix before the exam", "h1")] + bullets([
     "title) so the Paper 2 slide shows the submitted title.",
     "Check the primary sources for the 2026 capacity deals (Google–Voltus BYOC, New Jersey Data Center Fair Share Act) "
     "before you mention them; the notes so far rely on secondary reports.",
-    "Rehearse the five hardest questions out loud: B1, B2, C1, F1 and H3."])
+    "Rehearse the five hardest questions out loud: B1, B2, C1, F1 and H7."])
 
 # ================================================================== questions
 story += [Spacer(1, 6), P("6   Expected questions and answers", "h1"),
@@ -454,11 +456,14 @@ story += [P("H.  Proposed work, timeline and contributions", "h2"),
              "product-water storage, district-cooling plants with thermal storage) and to seek operating data through "
              "KAPSARC or the operators. If plant data are not available, I will use profiles calibrated to published "
              "capacities and state it."),
-          qa("H3", "Three journal papers by October 2027. Is that realistic?", ["Hard", "Very likely"],
-             "The models and data pipeline are built, and RQ2 extends the existing program. The plan is RQ2 from January to "
-             "May, RQ3 from April to July, RQ4 from June to August, and writing from July, with the defense in October. If "
-             "time is short, RQ2 and RQ3 are the core journal papers, and RQ4 becomes narrower.",
-             push="Agree the minimum publication requirement with the committee now, so the plan is judged against it."),
+          qa("H3", "Can you finish RQ2–RQ4 by October 2027, and will you publish them?", ["Likely"],
+             "Yes. Journal publication is not required before graduation, so the work goes into the dissertation, and the "
+             "time is enough. The models and data pipeline are built, and RQ2 extends the existing program: RQ2 from January "
+             "to May, RQ3 from April to July, RQ4 from June to August, and writing from July, with the defense in October. "
+             "After graduation I plan journal versions, starting with an extended Paper 2 with the ten-year, NEOM and size "
+             "analyses.",
+             push="If the committee would like a submission before the defense, the extended Paper 2 is the first candidate, "
+                  "because most of its new analyses are already done."),
           qa("H4", "What if the TPEC papers are rejected?", ["Possible"],
              "The work stands on its own, and the reviews would improve it. I would resubmit an extended version with the "
              "ten-year, NEOM and size analyses."),
@@ -484,6 +489,7 @@ story += [P("7   What not to say", "h1")] + bullets([
     "Do not present US$0.05 per kWh as a known price; the result is the break-even.",
     "Do not describe the flexible-load pool as guaranteed; it is an estimate (7.1–29.9 GW).",
     "Do not describe the cases as '100-MW cases'; say 'per MW, from 0.1 MW to 6 GW'.",
+    "Do not promise journal papers before the defense; say journal versions are planned after graduation.",
     "If you do not know: 'I have not analyzed that yet; it fits in RQx, and I expect ...'. Do not guess numbers."])
 
 story += [KeepTogether([P("8   Key numbers", "h1"),

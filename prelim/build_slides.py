@@ -521,10 +521,10 @@ rows = [["", "Sub-question", "Output", "Status"],
                 "annual matching and storage on reliability, cost and emissions?", "Papers 1 and 2 (TPEC 2027)",
          "Preliminary results"],
         ["RQ2", "How should EEF be controlled in operation, and how much matching survives forecast errors and partial "
-                "delivery by the loads?", "Journal paper", "Proposed"],
+                "delivery by the loads?", "Dissertation", "Proposed"],
         ["RQ3", "Under what conditions does EEF cost less than storage, and which contracts and accounting rule make it work?",
-         "Journal paper", "Proposed"],
-        ["RQ4", "At what scale does external flexibility run out, and what supply mix is best beyond it?", "Journal paper",
+         "Dissertation", "Proposed"],
+        ["RQ4", "At what scale does external flexibility run out, and what supply mix is best beyond it?", "Dissertation",
          "Proposed"]]
 table(s, 0.6, 1.55, [0.9, 7.2, 2.1, 1.9], rows, size=17.5, row_h=1.0, bold_col0=True, head_h=0.48,
       align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER],
@@ -970,7 +970,7 @@ def proposed_slides(rq, name, question, method, hyp, expected, output):
     s = new_slide(f"{rq}: Hypothesis and Expected Outcome", 4)
     box(s, 0.6, 1.6, 12.1, 1.3, [[("Hypothesis:  ", {"bold": True, "color": MAROON}), (hyp, {})]],
         fill=TINT, size=21, anchor=MSO_ANCHOR.MIDDLE, pad=0.3)
-    for k, (a, b) in enumerate((("Expected outcome", expected), ("Publication", output))):
+    for k, (a, b) in enumerate((("Expected outcome", expected), ("Output", output))):
         y = 3.35 + k * 1.45
         text(s, 0.9, y, 3.0, 0.6, [a], size=20, color=MAROON)
         s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
@@ -986,7 +986,7 @@ proposed_slides("RQ2", "Control Under Uncertainty",
                 "Design on some weather years, test on the others"],
                "with day-ahead scheduling and MPC, EEF keeps most of its planned matching, and the data center's supply is never at risk.",
                "Matching between the planning bound (91.2%) and annual matching (40.4%), close to the bound",
-               "Journal paper, IEEE Transactions on Smart Grid")
+               "Dissertation section; journal version after graduation (IEEE Transactions on Smart Grid)")
 proposed_slides("RQ3", "Conditions, Contracts and Accounting",
                "Under what conditions does EEF cost less than storage, and which contracts and accounting rule make it work?",
                ["Decision maps over flexibility price, battery cost, PV price and target",
@@ -995,7 +995,7 @@ proposed_slides("RQ3", "Conditions, Contracts and Accounting",
                 "Contracts for single-buyer and liberalized markets, compared with capacity-only schemes"],
                "EEF beats storage wherever flexibility costs less than the battery's annual cost per kWh shifted.",
                "A decision map and a contract set that a Saudi regulator can adopt",
-               "Journal paper, Applied Energy")
+               "Dissertation section; journal version after graduation (Applied Energy)")
 proposed_slides("RQ4", "Limits at National Scale",
                "At what scale does external flexibility run out, and what supply mix is best beyond it?",
                ["Several data centers competing for one flexibility pool",
@@ -1003,7 +1003,7 @@ proposed_slides("RQ4", "Limits at National Scale",
                 "Best mix beyond saturation: EEF with storage and PV oversizing"],
                "external flexibility saturates only at multi-GW scale; beyond it, a hybrid of EEF and storage is least-cost.",
                "First estimate: 1.6–2.0 GW of flexibility per GW of data centers at 90%, so saturation at about 3.5–19 GW",
-               "Journal paper, IEEE Transactions on Sustainable Energy")
+               "Dissertation section; journal version after graduation (IEEE Transactions on Sustainable Energy)")
 
 # ------------------------------------------------------------------ implementation
 s = new_slide("Implementing EEF in Saudi Arabia", 4)
@@ -1033,21 +1033,15 @@ hline(s, 0.6, gx + 10 * gw, 1.88, color=DARK, width=1.0)
 tasks = [("RQ2   Control under uncertainty", 0, 5, MAROON),
          ("RQ3   Contracts and accounting", 3, 7, MAROON),
          ("RQ4   Limits at scale", 5, 8, MAROON),
-         ("Journal papers (RQ2, RQ3, RQ4)", None, None, None),
          ("Dissertation writing", 6, 9, GRAY)]
-RH = 0.56
+RH = 0.64
 for k, (lab, a, b, col) in enumerate(tasks):
     y = 2.05 + k * RH
     text(s, 0.6, y, lw, 0.42, [lab], size=15.5, color=DARK)
-    if a is not None:
-        bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(gx + a * gw + 0.04), Inches(y + 0.07), Inches((b - a) * gw - 0.08), Inches(0.28))
-        _plain(bar, col)
-    else:
-        for m in (4, 6, 8):
-            d = s.shapes.add_shape(MSO_SHAPE.DIAMOND, Inches(gx + m * gw + gw / 2 - 0.14), Inches(y + 0.06), Inches(0.28), Inches(0.28))
-            _plain(d, MAROON)
+    bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(gx + a * gw + 0.04), Inches(y + 0.07), Inches((b - a) * gw - 0.08), Inches(0.28))
+    _plain(bar, col)
 for k, (lab, m) in enumerate((("Preliminary examination", 2.5), ("Final defense", 9.5))):
-    y = 2.05 + (5 + k) * RH
+    y = 2.05 + (len(tasks) + k) * RH
     text(s, 0.6, y, lw, 0.42, [lab], size=15.5, color=DARK)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
     d = s.shapes.add_shape(MSO_SHAPE.DIAMOND, Inches(gx + m * gw - 0.16), Inches(y + 0.04), Inches(0.32), Inches(0.32))
@@ -1055,7 +1049,7 @@ for k, (lab, m) in enumerate((("Preliminary examination", 2.5), ("Final defense"
 hline(s, 0.6, gx + 10 * gw, 6.08, color=RULE)
 text(s, 0.6, 6.2, 12.1, 0.45,
      [[("Under review  ", {"bold": True, "color": MAROON}), ("TPEC 2027 (two)        ", {}),
-       ("Planned  ", {"bold": True, "color": MAROON}), ("three journal papers", {})]], size=15.5, color=DARK)
+       ("After graduation  ", {"bold": True, "color": MAROON}), ("journal versions of the RQ2–RQ4 work", {})]], size=15.5, color=DARK)
 
 # =========================================================================================== 5 Conclusion
 divider(5)
@@ -1107,8 +1101,8 @@ for head, items in groups:
         text(s, 1.3, y, 11.4, 0.7, [[(AU, {}), (title + " ", {}), (venue, {"color": GRAY})]], size=15, color=DARK, space=0)
         y += 0.64
     y += 0.14
-text(s, 0.75, y, 11.9, 0.7, [[("Planned:  ", {"bold": True, "color": MAROON, "size": 17}),
-                              ("three journal papers from RQ2–RQ4 (IEEE Transactions on Smart Grid, Applied Energy, "
+text(s, 0.75, y, 11.9, 0.7, [[("After graduation:  ", {"bold": True, "color": MAROON, "size": 17}),
+                              ("journal versions of the RQ2–RQ4 work (IEEE Transactions on Smart Grid, Applied Energy, "
                                "IEEE Transactions on Sustainable Energy)", {})]], size=15, color=DARK)
 
 # ================================================================== Thank you
