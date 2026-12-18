@@ -129,7 +129,7 @@ for D, col, lab, ls in (("8", MAROON, "Shifting duration 8 h (12 h is identical)
     ax.plot([float(q["P_F_over_L"]) for q in r], [100 * float(q["cfe"]) for q in r], color=col, lw=3, ls=ls, label=lab)
 ax.axhline(90, color="#9A9A9A", lw=1.2, ls=":")
 ax.plot([2.03], [90], "o", color=MAROON, ms=9, zorder=5)
-ax.annotate("90% needs 203 MW of flexibility\nfor a 100-MW data center", xy=(2.03, 90), xytext=(2.15, 66),
+ax.annotate("90% needs 2.03 MW of flexibility\nper MW of data center", xy=(2.03, 90), xytext=(2.15, 66),
             fontsize=14, color=DARK, arrowprops=dict(arrowstyle="-", color="#7F7F7F", lw=1.2))
 ax.text(0.12, 36.6, "Annual matching alone: 40.4%", fontsize=13.5, color=GRAY)
 ax.text(3.95, 92.3, "ceiling 91.2%", fontsize=13.5, color=MAROON, ha="right")
@@ -250,7 +250,7 @@ ax.plot(yrs, [float(r["eef_with_contract_pct"]) for r in wb], "o-", color=MAROON
 ax.plot(yrs, [float(r["am_pct"]) for r in wa], "s-", color=GRAY, ms=7, lw=1.6, label="Annual matching")
 ax.set_ylim(30, 100); ax.set_xticks(yrs); ax.set_xticklabels([str(y)[2:] for y in yrs])
 ax.set_xlabel("Weather year (20xx), PVGIS-SARAH3"); ax.set_ylabel("Hourly matching (%)")
-ax.text(2014, 92.0, "same 203-MW contract in every year", fontsize=13, color=GRAY)
+ax.text(2014, 92.0, "same contract (2.03 MW per MW) in every year", fontsize=13, color=GRAY)
 ax.legend(loc="center left", bbox_to_anchor=(0, 0.47))
 save(fig, "f24_weather_years.png")
 
@@ -279,7 +279,7 @@ tn = {r["target_cfe"]: r for r in read("targets_neom.csv")}
 pf90 = float(tn["0.9"]["eef8_P_MW"]) / 100
 ax.axhline(90, color="#9A9A9A", lw=1.2, ls=":")
 ax.plot([pf90], [90], "o", color=MAROON, ms=9, zorder=5)
-ax.annotate(f"90% needs {100 * pf90:.0f} MW of flexibility\nwith PV × 1.25", xy=(pf90, 90), xytext=(1.9, 66),
+ax.annotate(f"90% needs {pf90:.2f} MW of flexibility\nper MW, with PV × 1.25", xy=(pf90, 90), xytext=(1.9, 66),
             fontsize=14, color=DARK, arrowprops=dict(arrowstyle="-", color="#7F7F7F", lw=1.2))
 ax.text(0.12, 37.6, "Annual matching alone: 41.5%", fontsize=13.5, color=GRAY)
 ax.text(3.95, 86.0, "ceiling 89.5% with PV = annual use", fontsize=13.5, color=GRAY, ha="right")
@@ -309,11 +309,11 @@ yrs_n = [int(r["year"]) for r in wn]
 fig, ax = plt.subplots(figsize=(7.2, 4.8), constrained_layout=True)
 ax.axhline(90, color="#9A9A9A", lw=1.2, ls=":")
 ax.plot(yrs_n, [float(r["eef_with_contract_pct"]) for r in wn], "o-", color=MAROON, ms=8, lw=2.4,
-        label="EEF, 157-MW contract, PV × 1.25")
+        label="EEF, contract 1.57 MW per MW, PV × 1.25")
 ax.plot(yrs_n, [float(r["am_pct"]) for r in wn], "s-", color=GRAY, ms=7, lw=1.6, label="Annual matching")
 ax.set_ylim(30, 100); ax.set_xticks(yrs_n); ax.set_xticklabels([str(y)[2:] for y in yrs_n])
 ax.set_xlabel("Weather year (20xx), PVGIS-SARAH3"); ax.set_ylabel("Hourly matching (%)")
-ax.text(2014, 92.0, "same 157-MW contract in every year", fontsize=13, color=GRAY)
+ax.text(2014, 92.0, "same contract (1.57 MW per MW) in every year", fontsize=13, color=GRAY)
 ax.legend(loc="center left", bbox_to_anchor=(0, 0.47))
 save(fig, "n24_weather_years.png")
 
