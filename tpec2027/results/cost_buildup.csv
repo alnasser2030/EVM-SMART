@@ -1,0 +1,9 @@
+site,config,matching_USD_per_MWh,contract_fee_USD_per_MWh,reinforcement_USD_per_MWh,carbon_USD_per_MWh,total_USD_per_MWh,total_MUSD_per_yr_100MW
+riyadh,GRID,0.0,0.0,14.27,28.4,42.67,37.38
+riyadh,AM,0.0,0.0,14.27,16.94,31.21,27.34
+riyadh,BATTERY,41.95,0.0,0.66,2.84,45.45,39.82
+riyadh,EEF,24.79,0.29,0.11,2.84,28.02,24.54
+neom,GRID,0.0,0.0,14.27,28.4,42.67,37.38
+neom,AM,0.0,0.0,14.27,16.61,30.88,27.05
+neom,BATTERY,40.99,0.0,0.69,2.84,44.52,39.0
+neom,EEF,23.81,0.29,0.84,2.84,27.78,24.34

@@ -1,0 +1,19 @@
+site,quantity,value
+riyadh,EEF advantage over annual matching (US$/MWh),3.19
+riyadh,"EEF advantage over the battery, mid cost (US$/MWh)",17.43
+riyadh,"Max flexibility price to beat annual matching, base values (US$/MWh shifted)",56.4
+riyadh,"Max flexibility price to beat the battery, low/mid/high (US$/MWh shifted)",51.2/85.2/138.7
+riyadh,"Min grid reinforcement to beat annual matching at pi 50, kappa 50 (US$/kW-yr)",96.5
+riyadh,"Min carbon price to beat annual matching at pi 50, R 125 (US$/t)",39.0
+riyadh,Min grid reinforcement to beat annual matching with no carbon value (US$/kW-yr),221.5
+riyadh,"EEF cost per extra hour-matched MWh, 40% -> 90% (US$/MWh)",50.5
+riyadh,"Battery cost per extra hour-matched MWh, 40% -> 90%, mid (US$/MWh)",84.5
+neom,EEF advantage over annual matching (US$/MWh),3.1
+neom,"EEF advantage over the battery, mid cost (US$/MWh)",16.74
+neom,"Max flexibility price to beat annual matching, base values (US$/MWh shifted)",56.5
+neom,"Max flexibility price to beat the battery, low/mid/high (US$/MWh shifted)",50.6/85.1/139.6
+neom,"Min grid reinforcement to beat annual matching at pi 50, kappa 50 (US$/kW-yr)",96.5
+neom,"Min carbon price to beat annual matching at pi 50, R 125 (US$/t)",39.0
+neom,Min grid reinforcement to beat annual matching with no carbon value (US$/kW-yr),224.5
+neom,"EEF cost per extra hour-matched MWh, 40% -> 90% (US$/MWh)",49.7
+neom,"Battery cost per extra hour-matched MWh, 40% -> 90%, mid (US$/MWh)",84.5

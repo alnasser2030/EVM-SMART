@@ -299,6 +299,93 @@ gn = {float(r["dc_MW"]): r for r in read("scenarios_size_neom.csv") if r["flex_p
 evening_fig({k: [float(gn[s_][f"evening_grid_load_{k}_MW"]) for s_ in (1500.0, 6000.0)] for k in ("GRID", "RE+BESS", "EEF")},
             "n23_evening.png")
 
+# ---------------------------------------------------------------- where the cost comes from (value_sensitivity.py)
+def cost_buildup(site, out):
+    rows = [r for r in read("cost_buildup.csv") if r["site"] == site]
+    order = [("GRID", "Grid only"), ("AM", "Annual matching"), ("BATTERY", "PV + battery"), ("EEF", "EEF")]
+    by = {r["config"]: r for r in rows}
+    fig, ax = plt.subplots(figsize=(7.8, 4.7), constrained_layout=True)
+    comps = (("matching", "Matching payment (battery, or flexibility + contract fee)", MAROON, "white"),
+             ("reinforcement", "Grid reinforcement on the evening load left", "#7A7A7A", "white"),
+             ("carbon", "Carbon on hourly-unmatched energy", "#CFCFCF", DARK))
+    for i, (k, lab) in enumerate(order):
+        r = by[k]
+        vals = {"matching": float(r["matching_USD_per_MWh"]) + float(r["contract_fee_USD_per_MWh"]),
+                "reinforcement": float(r["reinforcement_USD_per_MWh"]), "carbon": float(r["carbon_USD_per_MWh"])}
+        left = 0.0
+        for c, clab, col, tcol in comps:
+            v = vals[c]
+            ax.barh(i, v, left=left, height=0.58, color=col, edgecolor="white", lw=1.5, label=clab if i == 0 else None)
+            if v >= 4:
+                ax.text(left + v / 2, i, f"{v:.1f}", ha="center", va="center", fontsize=13, color=tcol)
+            left += v
+        ax.text(left + 0.8, i, f"{left:.1f}", va="center", fontsize=15, fontweight="bold", color=DARK)
+    ax.set_yticks(range(4)); ax.set_yticklabels([lab for _, lab in order]); ax.invert_yaxis()
+    ax.set_xlim(0, 54); ax.set_xlabel("Cost above the tariff (US$ per MWh of data-center load)")
+    ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0)
+    hand, labs = ax.get_legend_handles_labels()
+    ax.legend(hand, labs, loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=1, fontsize=12.5, handlelength=1.2)
+    save(fig, out)
+
+
+cost_buildup("riyadh", "f25_cost_buildup.png")
+
+# ---------------------------------------------------------------- when EEF beats annual matching and the battery
+th = [r for r in read("value_thresholds.csv") if r["site"] == "riyadh"]
+Rv = np.array([float(r["R_USD_per_kW_yr"]) for r in th])
+fig, ax = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
+k50 = np.array([float(r["pi_eq_AM_kappa50"]) for r in th])
+bm = np.array([float(r["pi_eq_battery_mid"]) for r in th])
+ax.fill_between(Rv, 0, np.clip(np.minimum(k50, bm), 0, None), color="#F2E6E6", lw=0)
+LAB_DY = {"US$75/t": 4.5, "battery mid": -4.5, "US$25/t": 2.5, "battery low": -1.5, "no carbon value": -3.5}
+for col_, lab, lw_, ls_ in (("pi_eq_AM_kappa0", "no carbon value", 2.0, (0, (5, 2.5))), ("pi_eq_AM_kappa25", "US$25/t", 1.6, "-"),
+                            ("pi_eq_AM_kappa50", "US$50/t", 3.0, "-"), ("pi_eq_AM_kappa75", "US$75/t", 1.6, "-")):
+    y = np.array([float(r[col_]) for r in th])
+    ax.plot(Rv, y, color=MAROON, lw=lw_, ls=ls_)
+    ax.text(Rv[-1] + 2, y[-1] + LAB_DY.get(lab, 0), lab, va="center", fontsize=12.5, color=DARK)
+for col_, lab in (("pi_eq_battery_low", "battery low"), ("pi_eq_battery_mid", "battery mid"), ("pi_eq_battery_high", "battery high")):
+    y = np.array([float(r[col_]) for r in th])
+    ax.plot(Rv, y, color=BATT, lw=2.2 if "mid" in col_ else 1.4, ls=(0, (2, 2)))
+    ax.text(Rv[-1] + 2, y[-1] + LAB_DY.get(lab, 0), lab, va="center", fontsize=12.5, color=DARK)
+ax.add_patch(plt.Rectangle((100, 25), 50, 50, fill=False, ec=DARK, lw=1.2, ls=(0, (3, 2))))
+ax.text(100, 77, "ranges in Paper 2", fontsize=12, color=DARK)
+ax.plot([125], [50], "o", color=MAROON, ms=10, mec="white", mew=1.5, zorder=5)
+ax.annotate("base case", xy=(123.5, 49.3), xytext=(97, 40), ha="right", va="center", fontsize=12.5,
+            color=MAROON, fontweight="bold", arrowprops=dict(arrowstyle="-", color=MAROON, lw=1.0))
+ax.text(197, 9, "EEF cheapest of all four at US$50/t\n(below the US$50/t and battery-mid lines)",
+        ha="right", fontsize=12.5, color=MAROON)
+ax.set_xlim(0, 200); ax.set_ylim(0, 160)
+ax.set_xlabel("Value of grid room R (US$ per kW-yr of evening load avoided)")
+ax.set_ylabel("Flexibility price (US$/MWh shifted)")
+ax.text(0, 163, "Lines: price at which EEF costs the same as annual matching (maroon) or the battery (blue)",
+        fontsize=12.5, color=GRAY)
+save(fig, "f26_value_map.png")
+
+# ---------------------------------------------------------------- accounted vs physical emissions
+pe = [r for r in read("physical_emissions.csv") if r["site"] == "riyadh"]
+rr = np.array([float(r["r_midday_over_other"]) for r in pe])
+KG = 1e6 / 876000.0          # kt/yr per 100 MW  ->  kg CO2 per MWh of data-center load
+fig, ax = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
+ax.axvspan(0.9, 1.1, color="#EFEFEF", lw=0)
+ax.text(1.0, 560, "today: thermal\nunits on the\nmargin all day", ha="center", va="top", fontsize=12.5, color=DARK)
+ax.annotate("", xy=(0.05, 520), xytext=(0.5, 520), arrowprops=dict(arrowstyle="->", color=DARK, lw=1.2))
+ax.text(0.275, 532, "more midday PV surplus", ha="center", fontsize=12.5, color=DARK)
+for k, c, lab in (("AM_kt_per_100MW", GRAY, "Annual matching"), ("BESS_kt_per_100MW", BATT, "PV + battery"),
+                  ("EEF_kt_per_100MW", MAROON, "EEF")):
+    y = np.array([float(r[k]) for r in pe]) * KG
+    ax.plot(rr, y, color=c, lw=3 if "EEF" in k else 2.2, label=lab)
+ax.plot([0, 0], [296.4 * KG, 49.8 * KG], "o", color=DARK, ms=7, zorder=5, clip_on=False)
+ax.text(0.02, 296.4 * KG + 20, "= hourly accounting (338)", ha="right", fontsize=12.5, color=DARK)
+ax.text(0.02, 22, "= hourly accounting (57)", ha="right", va="center", fontsize=12.5, color=DARK)
+ax.plot([0.95], [(49.8 - 36.8 * 0.95) * KG], "o", color=MAROON, ms=7, zorder=5)
+ax.annotate("below r = 0.95, EEF emits\nless than annual matching", xy=(0.93, 17 * KG), xytext=(0.56, 100),
+            fontsize=12.5, color=MAROON, va="center", arrowprops=dict(arrowstyle="-", color=MAROON, lw=1.0))
+ax.set_xlim(1.2, 0); ax.set_ylim(-25, 580)
+ax.set_xlabel("Midday marginal emission factor ÷ night factor  (r)")
+ax.set_ylabel("Physical emissions (kg CO₂ per MWh of load)")
+ax.legend(loc="center left", bbox_to_anchor=(0.0, 0.55))
+save(fig, "f27_physical_emissions.png")
+
 # ---------------------------------------------------------------- ten weather years (Riyadh)
 wa = [r for r in read("weather_years.csv") if r["site"] == "riyadh"]
 wb = [r for r in read("weather_years_sizing.csv") if r["sizing"].endswith("1.05")]

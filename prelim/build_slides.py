@@ -223,9 +223,10 @@ PARTS = [("Statement of the Problem", ["AI data centers and the Saudi grid", "Pr
          ("Our New Concept: External Energy Flexibility", ["The idea, and how EEF works over one day",
                                                           "Three layers and hourly accounting",
                                                           "Methodology, the two case studies and sizing"]),
-         ("What We Have Done So Far", ["Case study 1: Riyadh", "Case study 2: NEOM", "Riyadh vs. NEOM, and Paper 2"]),
+         ("What We Have Done So Far", ["Case study 1: Riyadh", "Case study 2: NEOM",
+                                       "Both sites: when EEF wins, physical emissions, and Paper 2"]),
          ("What Remains to Be Done", ["Limitations of the preliminary results", "Proposed work: RQ2, RQ3 and RQ4",
-                                      "Implementation in Saudi Arabia, and the timeline"]),
+                                      "Scope, implementation in Saudi Arabia, and the timeline"]),
          ("Conclusion", ["Conclusions", "Expected contributions", "Publications"])]
 
 
@@ -362,11 +363,11 @@ abstract = [("Problem", "AI data centers are large, constant loads. Annual match
             ("Idea", "External Energy Flexibility (EEF): PV sold to the grid, and contracted flexible loads that absorb it "
                      "at noon and step back by the data-center load at night."),
             ("Results", "In Riyadh and NEOM: 90% hourly matching with 2.03 MW of flexibility per MW of data center (1.57 at "
-                        "NEOM) instead of 13.2 MWh of battery; cheaper than storage below about US$0.09 per kWh shifted, "
-                        "from about 8 MW to 3.5–4.5 GW."),
+                        "NEOM) instead of 13.2 MWh of battery. Cheaper than the battery below about US$0.09 per kWh "
+                        "shifted; cheaper than annual matching only where grid room and hourly carbon have value."),
             ("Remaining", "RQ2–RQ4: control under uncertainty, contracts and accounting, and limits at national scale. "
                           "Final defense in October 2027.")]
-ys = [1.6, 2.75, 3.9, 5.35]
+ys = [1.55, 2.65, 3.75, 5.3]
 for k, (a_, b_) in enumerate(abstract):
     text(s, 0.9, ys[k], 2.2, 0.6, [a_], size=21, color=MAROON)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
@@ -490,6 +491,22 @@ table(s, 0.6, 1.5, [2.2, 1.75, 4.15, 1.35, 0.85, 0.95, 0.85], rows, size=16, row
 text(s, 0.6, 5.95, 12.1, 0.4, ["✓ covered     ◐ partly, or only at system level     – not covered"], size=14, color=GRAY)
 source(s, "Full comparison: Nasser and Ehsani, TPEC 2027 review (under review), Table III.")
 
+# ------------------------------------------------------------------ closest practice
+s = new_slide("Closest Practice: Bring Your Own Capacity", 1)
+rows = [["", "Google–Voltus, PJM (2026)", "EEF (this work)"],
+        ["What is bought", "Load reduction by distributed resources", "Daily shifting: absorb at noon, step back at night"],
+        ["When it is used", "At system peaks, when the grid needs capacity", "Every day, hour by hour"],
+        ["What it gives the data center", "Grid capacity, so it can connect", "Hourly clean supply and grid room"],
+        ["PV", "None", "Sized to annual use, sold to the single buyer"],
+        ["Hourly accounting", "None", "Shifted energy credited hour by hour"],
+        ["Size", "Up to 100 MW, reported ≈ 1 GW", "2.03 MW per MW of data center at 90%"]]
+table(s, 0.6, 1.5, [3.4, 4.2, 4.5], rows, size=17, row_h=0.56, bold_col0=True, hl_col=2,
+      align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.LEFT])
+callout(s, 1.2, 5.6, 10.9, 0.8, ["So, contracting other loads for a data center already exists, for capacity only.",
+                                 "EEF uses such a contract every day, for hourly clean supply."], size=17)
+source(s, "Voltus press release (June 2026): three-year agreement for up to 100 MW of distributed resources in PJM; "
+          "reported expanded to about 1 GW (trade press, Oct 2026).")
+
 # ------------------------------------------------------------------ challenge
 s = new_slide("Challenge", 1)
 cx, cy, cw, ch = 3.55, 1.95, 4.45, 1.55
@@ -499,7 +516,7 @@ text(s, 0.6, cy, 2.75, ch, ["No PV"], size=16, color=GRAY, align=PP_ALIGN.RIGHT,
 text(s, 0.6, cy + ch + 0.15, 2.75, ch, ["PV sized to", "annual use"], size=16, color=GRAY, align=PP_ALIGN.RIGHT,
      anchor=MSO_ANCHOR.MIDDLE, space=0)
 cells = [((0, 0), "Grid only", "Not clean; adds its full load to the peak", PALE, DARK),
-         ((0, 1), "Capacity-only schemes, 2026", "Google–Voltus in PJM; New Jersey law. Grid room, but not clean", PALE, DARK),
+         ((0, 1), "Bring Your Own Capacity, 2026", "Google–Voltus in PJM: grid room, but not clean", PALE, DARK),
          ((1, 0), "Annual matching", "Clean on paper: 40% of hours", PALE, DARK),
          ((1, 1), "EEF (this work)", "Clean every hour, grid room and grid reliability", MAROON, WHITE)]
 for (r, c), a, b, fill, col in cells:
@@ -509,7 +526,8 @@ for (r, c), a, b, fill, col in cells:
 text(s, 0.6, 5.35, 12.1, 0.9,
      [[("So, the data center needs both: the PV gives clean energy at the wrong hours, and flexibility outside the data "
         "center gives the timing. ", {}), ("No one has combined them.", {"bold": True, "color": MAROON})]], size=19, color=DARK)
-source(s, "Google–Voltus 'Bring Your Own Capacity' agreement, PJM (June 2026); New Jersey Data Center Fair Share Act, P.L. 2026, c.32 (July 2026).")
+source(s, "Google–Voltus 'Bring Your Own Capacity': up to 100 MW of distributed resources in PJM (June 2026), reported "
+          "expanded to about 1 GW (Oct 2026).")
 
 # ------------------------------------------------------------------ research questions
 s = new_slide("Main Research Question", 1)
@@ -809,15 +827,25 @@ s = new_slide("Riyadh: The Three Pillars at 90%", 3)
 rows = [["Per 100 MW of data center", "Grid only", "Annual matching", "PV + battery", "EEF"],
         ["Supply of the data center", "grid", "grid", "grid", "grid"],
         ["Hourly matching (%)", "0", "40.4", "90", "90"],
-        ["Emissions (kt CO₂/yr)", "498", "296", "49.8", "49.8"],
+        ["Emissions, hourly accounting (kt CO₂/yr)", "498", "296", "49.8", "49.8"],
         ["New storage (MWh)", "0", "0", "1,320", "0"],
-        ["Matching cost (US$ M/yr)", "0", "≈ 0", "38.7", "21.7*"],
-        ["Evening load added (MW)", "100", "100", "6", "5"]]
-table(s, 0.6, 1.5, [3.9, 2.0, 2.2, 2.0, 2.0], rows, size=17, row_h=0.5, bold_col0=True, hl_col=4)
-callout(s, 1.4, 5.17, 10.5, 0.6, ["EEF: the battery's emissions with no storage, at 56% of the battery's cost (US$21.7 M vs. 38.7 M a year)"], size=16.5)
-text(s, 0.6, 5.95, 12.1, 0.6, ["* At US$0.05 per kWh shifted (US$10.9–32.6 M/yr for US$0.025–0.075). Emissions: hourly unmatched "
-                               "energy × 0.568 kg CO₂/kWh (average factor)."], size=13, color=GRAY)
+        ["Direct matching cost (US$ M/yr)", "0", "≈ 0", "38.7", "21.7*"],
+        ["Summer-evening load added (MW)", "100", "100", "4.1", "0.7"]]
+table(s, 0.6, 1.5, [4.3, 1.85, 2.15, 1.9, 1.9], rows, size=17, row_h=0.5, bold_col0=True, hl_col=4)
+callout(s, 1.4, 5.17, 10.5, 0.6, ["EEF: the battery's hourly matching with no storage, at 56% of its direct cost (US$21.7 M vs. 38.7 M a year)"], size=16.5)
+text(s, 0.6, 5.9, 12.1, 0.7, ["* At US$0.05 per kWh shifted (US$10.9–32.6 M/yr for US$0.025–0.075). Emissions: hourly unmatched "
+                              "energy × 0.568 kg CO₂/kWh. Summer evening: June–September, 18:00–02:00 (Paper 2 reports "
+                              "19:00–23:00 all year: 6 and 5 MW)."], size=13, color=GRAY)
 source(s, "Riyadh, 2020 weather; every value scales with size. Nasser and Ehsani, TPEC 2027 (under review), Table IV.")
+
+fig_slide("Riyadh: Where the Cost Comes From", "f25_cost_buildup.png", 7.6,
+          ["At 90%, EEF costs US$28.0", "per MWh, the lowest of the four"],
+          ["Annual matching pays nothing to match, but keeps the evening load and 60% of the hours unmatched",
+           "EEF pays for flexibility and its contract fee, and removes almost all the rest",
+           "EEF is US$3.2/MWh below annual matching and US$17.4 below the battery"],
+          "Riyadh, 90%, 100 MW; US$50/MWh shifted, US$125/kW-yr, US$50/t. Battery: cheapest design, 12.5 MWh/MW "
+          "(US$36.7 M/yr); Table IV: 13.2 MWh (US$38.7 M).",
+          co_size=17, co_h=1.25)
 
 fig_slide("Riyadh: Break-Even Price of Flexibility", "f21_breakeven.png", 7.0,
           ["EEF is cheaper than storage below", "US$0.089 per kWh shifted"],
@@ -837,8 +865,8 @@ fig_slide("Riyadh: Best Option by Matching Target", "f22a_by_target.png", 7.8,
 
 fig_slide("Riyadh: EEF at Different Data-Center Sizes", "f22b_by_size.png", 7.8,
           ["At 90%, EEF is the cheapest", "from about 8 MW to 3.5 GW"],
-          ["Below 8 MW, the fixed contract overhead (US$0.25 M a year) falls on little energy",
-           "Each MW of data center needs 2.03 MW of flexibility, so today's pool (7.1 GW) is used up at about 3.5 GW",
+          ["Lower limit set by the contract fee: 3.3, 8.2 or 33 MW for US$0.1, 0.25 or 1 M a year",
+           "Upper limit set by the pool: 2.03 MW per MW, so 7.1 GW lasts to 3.5 GW (1.75 GW if only half can be contracted)",
            "Beyond it, a battery covers the rest; the larger pool (29.9 GW) lasts to about 15 GW"],
           "Riyadh, 90% target. Cost above the tariff, with grid reinforcement (US$125/kW-yr) and carbon (US$50/t).")
 
@@ -847,8 +875,8 @@ fig_slide("Riyadh: Best Option at Every Target and Size", "f22c_size_map.png", 7
           ["Below about 10 MW: annual matching, because the contract fee falls on little energy",
            "Below 85%: EEF is the cheapest, but it leaves part of the summer evening on the grid",
            "Above the dashed line, today's pool (7.1 GW) runs out; the larger pool (29.9 GW) keeps EEF best to 6 GW"],
-          "Riyadh, 2020 weather; the model was solved at 14 targets (42–99.5%) and at every size from 0.1 MW to 6 GW, "
-          "with the same cost rule.", co_size=17, co_h=1.4)
+          "Riyadh, 2020 weather; 14 targets (42–99.5%), sizes 0.1 MW–6 GW. Base values: flexibility US$50/MWh, "
+          "US$125/kW-yr, US$50/t, contract fee US$0.25 M/yr.", co_size=17, co_h=1.4)
 
 s = new_slide("Riyadh: The Summer Evening Peak", 3)
 picture(s, "f23_evening.png", 0.55, 1.45, w=7.6)
@@ -900,14 +928,15 @@ s = new_slide("NEOM: The Three Pillars at 90%", 3)
 rows = [["Per 100 MW of data center", "Grid only", "Annual matching", "PV + battery", "EEF"],
         ["Supply of the data center", "grid", "grid", "grid", "grid"],
         ["Hourly matching (%)", "0", "41.5", "90", "90"],
-        ["Emissions (kt CO₂/yr)", "498", "291", "49.8", "49.8"],
+        ["Emissions, hourly accounting (kt CO₂/yr)", "498", "291", "49.8", "49.8"],
         ["New storage (MWh)", "0", "0", "1,223", "0"],
-        ["Matching cost (US$ M/yr)", "0", "≈ 0", "35.9", "20.9*"],
-        ["Evening load added (MW)", "100", "100", "4.4", "5.5"]]
-table(s, 0.6, 1.5, [3.9, 2.0, 2.2, 2.0, 2.0], rows, size=17, row_h=0.5, bold_col0=True, hl_col=4)
-callout(s, 1.4, 5.17, 10.5, 0.6, ["EEF: the battery's emissions with no storage, at 58% of the battery's cost (US$20.9 M vs. 35.9 M a year)"], size=16.5)
-text(s, 0.6, 5.95, 12.1, 0.6, ["* At US$0.05 per kWh shifted (US$10.4–31.3 M/yr for US$0.025–0.075). Battery at the mid cost, "
-                               "US$207/kWh. PV + battery and EEF use the PV 25% larger. Evening: 19:00–23:00."], size=13, color=GRAY)
+        ["Direct matching cost (US$ M/yr)", "0", "≈ 0", "35.9", "20.9*"],
+        ["Summer-evening load added (MW)", "100", "100", "4.8", "5.9"]]
+table(s, 0.6, 1.5, [4.3, 1.85, 2.15, 1.9, 1.9], rows, size=17, row_h=0.5, bold_col0=True, hl_col=4)
+callout(s, 1.4, 5.17, 10.5, 0.6, ["EEF: the battery's hourly matching with no storage, at 58% of its direct cost (US$20.9 M vs. 35.9 M a year)"], size=16.5)
+text(s, 0.6, 5.9, 12.1, 0.7, ["* At US$0.05 per kWh shifted (US$10.4–31.3 M/yr for US$0.025–0.075). Battery at US$207/kWh; both "
+                              "use the PV 25% larger. Summer evening: June–September, 18:00–02:00 (19:00–23:00 all year: "
+                              "4.4 and 5.5 MW)."], size=13, color=GRAY)
 source(s, "NEOM–Oxagon, 2020 weather; every value scales with size. Same method as Table IV of Paper 2 (run_base.py).")
 
 fig_slide("NEOM: Break-Even Price of Flexibility", "n21_breakeven.png", 7.0,
@@ -927,9 +956,9 @@ fig_slide("NEOM: Best Option by Matching Target", "n22a_by_target.png", 7.8,
 
 fig_slide("NEOM: EEF at Different Data-Center Sizes", "n22b_by_size.png", 7.8,
           ["At 90%, EEF is the cheapest", "from about 8.5 MW to 4.5 GW"],
-          ["Each MW of data center needs 1.57 MW of flexibility, less than in Riyadh (2.03 MW)",
-           "So today's pool (7.1 GW) lasts to about 4.5 GW",
-           "The larger pool (29.9 GW) lasts to about 19 GW"],
+          ["Each MW needs 1.57 MW of flexibility, less than in Riyadh (2.03 MW), so today's pool (7.1 GW) lasts to 4.5 GW",
+           "If only half the pool can be contracted: 2.3 GW, or 9.5 GW with the larger pool (29.9 GW)",
+           "Lower limit 3.4–34 MW for a contract fee of US$0.1–1 M a year"],
           "NEOM–Oxagon, 90% target. Cost above the tariff, with grid reinforcement (US$125/kW-yr) and carbon (US$50/t).")
 
 fig_slide("NEOM: Best Option at Every Target and Size", "n22c_size_map.png", 7.8,
@@ -937,8 +966,8 @@ fig_slide("NEOM: Best Option at Every Target and Size", "n22c_size_map.png", 7.8
           ["The same picture as in Riyadh, shifted to larger sizes: NEOM needs less flexibility per MW",
            "Below about 10 MW: annual matching; below 85%: EEF is the cheapest, but the evening is not freed",
            "With the larger pool (29.9 GW), EEF stays best up to 6 GW"],
-          "NEOM–Oxagon, 2020 weather; the model was solved at 14 targets (42–99.5%) and at every size from 0.1 MW to 6 GW, "
-          "with the same cost rule.", co_size=17, co_h=1.4)
+          "NEOM–Oxagon, 2020 weather; 14 targets (42–99.5%), sizes 0.1 MW–6 GW. Base values: flexibility US$50/MWh, "
+          "US$125/kW-yr, US$50/t, contract fee US$0.25 M/yr.", co_size=17, co_h=1.4)
 
 s = new_slide("NEOM: The Summer Evening Peak", 3)
 picture(s, "n23_evening.png", 0.55, 1.45, w=7.6)
@@ -967,15 +996,32 @@ rows = [["At 90%, per MW of data center", "Riyadh", "NEOM"],
         ["Flexibility", "2.03 MW", "1.57 MW"],
         ["Battery (the alternative)", "13.2 MWh", "12.2 MWh"],
         ["EEF cost as a share of the battery's", "56%", "58%"],
-        ["Summer-evening load added: EEF vs. battery", "0.7% vs. 4.6%", "5.9% vs. 4.8%"],
+        ["Total cost: EEF vs. annual matching (US$/MWh)", "28.0 vs. 31.2", "27.8 vs. 30.9"],
+        ["Summer-evening load added: EEF vs. battery", "0.7% vs. 4.1%", "5.9% vs. 4.8%"],
         ["Break-even price of flexibility", "US$0.089/kWh", "US$0.086/kWh"],
         ["EEF is the cheapest, by size", "≈ 8 MW to ≈ 3.5 GW", "≈ 8.5 MW to ≈ 4.5 GW"],
         ["Ten weather years", "90% in 9 of 10 years*", "89.0–90.2% every year"]]
-table(s, 1.15, 1.45, [4.6, 3.3, 3.3], rows, size=16, row_h=0.43, bold_col0=True,
+table(s, 1.15, 1.42, [4.9, 3.15, 3.15], rows, size=15.5, row_h=0.4, bold_col0=True,
       align_cols=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER])
-callout(s, 1.6, 5.9, 10.1, 0.6, ["The same conclusion at both sites, from about 8 MW to 3.5–4.5 GW"], size=17)
+callout(s, 1.6, 5.95, 10.1, 0.55, ["The same conclusion at both sites, from about 8 MW to 3.5–4.5 GW"], size=17)
 source(s, "Summer evening: June–September, 18:00–02:00 (0% at both sites if EEF is dispatched evening-first). "
           "* PV sized on the ten-year mean + 5%. Size range with today's pool (7.1 GW).")
+
+fig_slide("When Does EEF Beat Annual Matching and the Battery?", "f26_value_map.png", 7.6,
+          ["Against the battery: robust", "Against annual matching:", "only with grid and carbon value"],
+          ["Battery: EEF wins below US$51–139 per MWh shifted (low–high battery cost), with or without grid and carbon value",
+           "Annual matching: EEF wins only if grid room is worth ≥ US$97/kW-yr or hourly carbon ≥ US$39/t",
+           "Each extra hour-matched MWh costs US$50 with EEF and US$85 with the battery"],
+          "Riyadh, 90%, 100 MW; NEOM within 1%. Base case: US$50/MWh, US$125/kW-yr, US$50/t. New Jersey's Data Center "
+          "Fair Share Act (July 2026) already makes data centers pay for the grid capacity they use.", co_size=17, co_h=1.4)
+
+fig_slide("Accounted vs. Physical Emissions", "f27_physical_emissions.png", 7.6,
+          ["Physical gain over annual", "matching once midday emissions", "fall below 95% of the night's"],
+          ["Hourly accounting: 57 kg CO₂ per MWh of load with EEF vs. 338 with annual matching",
+           "Today, thermal units are on the margin all day: annual matching ≈ 0, EEF 15, battery 31 (shifting losses)",
+           "The gain grows with the midday PV surplus (duck curve 3× deeper by 2030); RQ4 measures it"],
+          "Riyadh, 90%. Marginal factor 0.568 t/MWh, and r × 0.568 in midday hours when the PV exceeds the load; crossover "
+          "r = 0.95 at both sites. Duck curve: KAPSARC (2026).", co_size=17, co_h=1.4)
 
 paper_slide(2, "External Energy Flexibility",
             "External Energy Flexibility: Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers in Saudi Arabia",
@@ -989,16 +1035,26 @@ paper_slide(2, "External Energy Flexibility",
 # =========================================================================================== 4 What Remains to Be Done
 divider(4)
 s = new_slide("Limitations of the Preliminary Results", 4)
-rows = [["Limitation of the planning results", "Addressed in"],
-        ["Perfect foresight; one generic flexible load", "RQ2: control under uncertainty, real load types"],
-        ["Average emission factor", "RQ3: marginal emissions"],
-        ["Cost of flexibility unknown (break-even only)", "RQ3: cost for each load type"],
-        ["Hourly credits not yet in accounting standards", "RQ3: accounting rule and contracts"],
-        ["One data center; no network limits", "RQ4: national scale and transmission limits"]]
-table(s, 0.6, 1.6, [6.0, 6.1], rows, size=19, row_h=0.72, align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT])
+rows = [["Limitation", "First check, done in this proposal", "Remaining work"],
+        ["Perfect foresight", "Rule with no forecast: within 2.7 points of the plan, ten years, both sites",
+         "RQ2: day-ahead scheduling and MPC"],
+        ["Evening use depends on the dispatch", "Evening-first dispatch frees the whole summer evening, same contract",
+         "RQ2: evening priority in control"],
+        ["Emissions by accounting only", "Physical emissions: EEF gains once midday emissions fall below 95% of the night's",
+         "RQ4: marginal factors from national dispatch"],
+        ["Cost of flexibility unknown", "Value map: beats the battery below US$51–139/MWh; annual matching needs grid or carbon value",
+         "RQ3: cost for each load type"],
+        ["Hourly credits not in standards", "Capacity contracts with other loads already exist (BYOC, 2026)",
+         "RQ3: accounting rule and contracts"],
+        ["One data center; usable pool unknown", "Size limits for fee and pool share: 3–34 MW up to 0.9–19 GW",
+         "RQ4: data centers sharing one pool"]]
+table(s, 0.6, 1.5, [3.3, 5.3, 3.5], rows, size=15, row_h=0.68, head_h=0.45,
+      align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.LEFT], bold_col0=True,
+      color_fn=lambda i, j, v: MAROON if (j == 2 and i > 0) else None)
+source(s, "Checks: check_rule_dispatch.py, check_evening_first.py, physical_emissions.py, value_sensitivity.py.")
 
 
-def proposed_slides(rq, name, question, method, hyp, expected, output):
+def proposed_slides(rq, name, question, method, hyp, expected, output, between=None):
     """Two slides per research question still to answer: the question and the methodology, then the hypothesis and
     the expected outcome. Named by research question, as in the proposal document (the dissertation chapters come later)."""
     s = new_slide(f"{rq}: {name}", 4)
@@ -1007,6 +1063,8 @@ def proposed_slides(rq, name, question, method, hyp, expected, output):
     text(s, 0.9, 2.8, 11.5, 0.5, ["Methodology"], size=20, color=MAROON)
     s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
     text(s, 0.9, 3.35, 11.5, 3.2, method, size=20, color=DARK, bullets=True, space=10)
+    if between:
+        between()
     s = new_slide(f"{rq}: Hypothesis and Expected Outcome", 4)
     box(s, 0.6, 1.6, 12.1, 1.3, [[("Hypothesis:  ", {"bold": True, "color": MAROON}), (hyp, {})]],
         fill=TINT, size=21, anchor=MSO_ANCHOR.MIDDLE, pad=0.3)
@@ -1017,33 +1075,74 @@ def proposed_slides(rq, name, question, method, hyp, expected, output):
         text(s, 3.9, y, 8.8, 1.2, [b], size=20, color=DARK)
 
 
+def rq2_first_test():
+    s = new_slide("RQ2: A First Test Without Perfect Foresight", 4)
+    text(s, 0.6, 1.5, 12.1, 0.75,
+         [[("A simple rule with no forecast:  ", {"bold": True, "color": MAROON}),
+           ("absorb the PV surplus up to the contract while the night ahead can return it; step back by the deficit "
+            "at night.", {})]], size=18, color=DARK)
+    rows = [["2014–2023, contract fixed on 2020", "Riyadh", "NEOM"],
+            ["Plan with perfect foresight", "86.1–90.0%", "89.0–90.2%"],
+            ["Rule with no forecast", "83.7–87.3%", "87.0–88.3%"],
+            ["Gap to the plan", "2.3–2.7 points", "1.8–2.1 points"],
+            ["Rule with yesterday's PV as the forecast", "within 0.06 points", "equal to the plan"],
+            ["Summer evening freed by the rule", "98–100%", "≈ 100%"]]
+    table(s, 1.5, 2.45, [4.9, 2.6, 2.6], rows, size=18, row_h=0.5, bold_col0=True, hl_row=3)
+    callout(s, 1.5, 5.6, 10.1, 0.75, ["Most of the planned matching survives without a forecast;",
+                                      "RQ2 closes the last 2–3 points"], size=17)
+    source(s, "2020 PV and contract (2.03 and 1.57 MW per MW) in every year. With yesterday's PV, 0.1–0.2% of the shifted "
+              "energy in Riyadh is not returned the same day.")
+
+
 proposed_slides("RQ2", "Control Under Uncertainty",
                "How should EEF be controlled in operation, and how much matching survives forecast errors and partial "
                "delivery by the loads?",
                ["Day-ahead schedule of the flexible loads, corrected by intraday model-predictive control",
                 "Forecast errors in PV output and partial delivery by the loads",
                 "Real load types: desalination, district cooling with thermal storage, pumping",
-                "Design on some weather years, test on the others"],
-               "with day-ahead scheduling and MPC, EEF keeps most of its planned matching, and the data center's supply is never at risk.",
-               "Matching between the planning bound (91.2%) and annual matching (40.4%), close to the bound",
-               "Dissertation section; journal version after graduation (IEEE Transactions on Smart Grid)")
+                "Evening priority: free the summer evening first, with the same contract",
+                "Design on some weather years, test on the others (2014–2023)"],
+               "with day-ahead scheduling and MPC, EEF comes within 1 point of the plan, and the data center's supply is never at risk.",
+               "Matching between the no-forecast rule (83.7–87.3% in Riyadh) and the plan (86.1–90.0%), close to the plan",
+               "Dissertation section; journal version after graduation (IEEE Transactions on Smart Grid)",
+               between=rq2_first_test)
 proposed_slides("RQ3", "Conditions, Contracts and Accounting",
                "Under what conditions does EEF cost less than storage, and which contracts and accounting rule make it work?",
-               ["Decision maps over flexibility price, battery cost, PV price and target",
-                "Cost of flexibility for each load type; marginal versus average emissions",
+               ["Decision maps over flexibility price, battery cost, grid-room value and carbon value (first map done)",
+                "Cost of flexibility for each load type, from Saudi operating data",
                 "Hourly accounting rule: baselines, additionality, no double counting",
-                "Contracts for single-buyer and liberalized markets, compared with capacity-only schemes"],
-               "EEF beats storage wherever flexibility costs less than the battery's annual cost per kWh shifted.",
-               "A decision map and a contract set that a Saudi regulator can adopt",
+                "Contracts for single-buyer and liberalized markets, compared with Bring Your Own Capacity"],
+               "EEF beats storage wherever flexibility costs less than the battery per kWh shifted, and annual matching "
+               "only where grid room or hourly carbon is paid for.",
+               "A decision map, with the values of grid room and carbon at which EEF pays, and a contract set that a "
+               "Saudi regulator can adopt",
                "Dissertation section; journal version after graduation (Applied Energy)")
 proposed_slides("RQ4", "Limits at National Scale",
                "At what scale does external flexibility run out, and what supply mix is best beyond it?",
-               ["Several data centers competing for one flexibility pool",
+               ["Several data centers competing for one flexibility pool, with 25–100% of it usable",
+                "Marginal emission factors from a national dispatch model, 2025 and 2030 fleets",
                 "Zonal model of the Saudi grid with transmission limits",
                 "Best mix beyond saturation: EEF with storage and PV oversizing"],
-               "external flexibility saturates only at multi-GW scale; beyond it, a hybrid of EEF and storage is least-cost.",
-               "First estimate: 1.6–2.0 GW of flexibility per GW of data centers at 90%, so saturation at about 3.5–19 GW",
+               "external flexibility saturates only at GW scale; beyond it, a hybrid of EEF and storage is least-cost.",
+               "Saturation size (first estimate 0.9–19 GW, by pool and usable share), and EEF's physical carbon gain with "
+               "the 2025 and 2030 fleets",
                "Dissertation section; journal version after graduation (IEEE Transactions on Sustainable Energy)")
+
+# ------------------------------------------------------------------ scope control
+s = new_slide("Scope for October 2027: Core and Extension", 4)
+rows = [["", "Core: in the dissertation", "Extension: if time allows, or journal"],
+        ["RQ2", "Day-ahead scheduling and MPC with PV forecast errors and partial delivery; three load types; 2014–2023",
+         "Stochastic or robust control; price-responsive loads"],
+        ["RQ3", "Decision maps; hourly accounting rule; contracts for the single-buyer market",
+         "Contracts for liberalized markets; cost data from operators"],
+        ["RQ4", "Data centers sharing one pool; marginal emissions from national dispatch",
+         "Zonal transmission limits; 2030 fleet scenarios"]]
+table(s, 0.6, 1.55, [0.9, 6.2, 5.0], rows, size=17, row_h=1.0, head_h=0.5,
+      align_cols=[PP_ALIGN.LEFT, PP_ALIGN.LEFT, PP_ALIGN.LEFT], hl_col=1,
+      color_fn=lambda i, j, v: MAROON if (j == 0 and i > 0) else None)
+text(s, 0.6, 5.35, 12.1, 0.9,
+     ["Each RQ ends in a dissertation section by its date on the timeline. The core of each RQ uses the model and data "
+      "already built; the extensions do not block the defense."], size=18, color=DARK)
 
 # ------------------------------------------------------------------ implementation
 s = new_slide("Implementing EEF in Saudi Arabia", 4)
@@ -1094,21 +1193,23 @@ text(s, 0.6, 6.2, 12.1, 0.45,
 # =========================================================================================== 5 Conclusion
 divider(5)
 s = new_slide("Conclusions", 5)
-text(s, 0.9, 1.7, 11.6, 4.9,
-     ["EEF lets an inflexible AI data center reach hourly clean supply with the flexibility of other grid loads, "
-      "without storage",
-      "In Riyadh: from 40% to 90% hourly matching with 2.03 MW of flexibility per MW, instead of 13.2 MWh of battery",
-      "Cheaper than storage below about US$0.09 per kWh shifted, and it frees the summer evening peak",
-      "NEOM gives the same picture (1.57 MW per MW, US$0.086); at both sites EEF is cheapest from about 8 MW to 3.5–4.5 GW",
+text(s, 0.9, 1.65, 11.6, 5.0,
+     ["EEF lets an inflexible AI data center go from 40% to 90% hourly matching with the flexibility of other grid "
+      "loads, without storage: 2.03 MW per MW in Riyadh and 1.57 at NEOM, instead of 13.2 MWh of battery",
+      "It beats the battery below about US$0.09 per kWh shifted, with no value assumed for grid room or carbon",
+      "It beats annual matching only where grid room (≥ US$97/kW-yr) or hourly carbon (≥ US$39/t) is valued; its "
+      "physical carbon gain needs a midday PV surplus",
+      "The result holds at two sites, over ten weather years, from about 8 MW to 3.5–4.5 GW, and within 2.7 points "
+      "of the plan without a forecast",
       "Remaining: control, contracts and accounting, and limits at scale (RQ2–RQ4); final defense in October 2027"],
-     size=22, color=DARK, bullets=True, space=16)
+     size=20, color=DARK, bullets=True, space=14)
 
 s = new_slide("Expected Contributions", 5)
 contrib = ["External Energy Flexibility: a smart-grid service in which a consumer contracts other loads' flexibility for its own hourly clean supply",
            "An hourly accounting rule and six contracts that make the credits verifiable",
-           "A planning model and a three-pillar comparison with grid supply, annual matching and storage",
+           "A planning model and a three-pillar comparison with grid supply, annual matching and storage, in accounted and physical emissions",
            "Control of EEF under forecast and delivery uncertainty",
-           "Decision maps, limits at scale, and a framework for Saudi Arabia's single-buyer market"]
+           "Decision maps for the value of flexibility, grid room and carbon; limits at scale; a framework for Saudi Arabia's single-buyer market"]
 for k, c in enumerate(contrib):
     y = 1.6 + k * 0.95
     text(s, 0.75, y, 0.6, 0.6, [str(k + 1)], size=26, color=MAROON)

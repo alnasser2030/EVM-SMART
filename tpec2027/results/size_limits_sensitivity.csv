@@ -1,0 +1,21 @@
+site,quantity,parameter,value
+riyadh,min size (MW) for contract fee US$M/yr,0.1,3.3
+riyadh,min size (MW) for contract fee US$M/yr,0.25,8.2
+riyadh,min size (MW) for contract fee US$M/yr,0.5,16.4
+riyadh,min size (MW) for contract fee US$M/yr,1.0,32.9
+riyadh,max size (GW) for usable share of the 7.1-GW pool,0.25,0.87
+riyadh,max size (GW) for usable share of the 7.1-GW pool,0.5,1.75
+riyadh,max size (GW) for usable share of the 7.1-GW pool,1.0,3.5
+riyadh,max size (GW) for usable share of the 29.9-GW pool,0.25,3.68
+riyadh,max size (GW) for usable share of the 29.9-GW pool,0.5,7.37
+riyadh,max size (GW) for usable share of the 29.9-GW pool,1.0,14.74
+neom,min size (MW) for contract fee US$M/yr,0.1,3.4
+neom,min size (MW) for contract fee US$M/yr,0.25,8.4
+neom,min size (MW) for contract fee US$M/yr,0.5,16.9
+neom,min size (MW) for contract fee US$M/yr,1.0,33.7
+neom,max size (GW) for usable share of the 7.1-GW pool,0.25,1.13
+neom,max size (GW) for usable share of the 7.1-GW pool,0.5,2.27
+neom,max size (GW) for usable share of the 7.1-GW pool,1.0,4.53
+neom,max size (GW) for usable share of the 29.9-GW pool,0.25,4.77
+neom,max size (GW) for usable share of the 29.9-GW pool,0.5,9.54
+neom,max size (GW) for usable share of the 29.9-GW pool,1.0,19.08

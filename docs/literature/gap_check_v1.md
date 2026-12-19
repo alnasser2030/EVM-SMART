@@ -43,6 +43,11 @@ Previous version: `gap_check_v0.md` (2026-11-15/16).
 
 **Verification status:** the primary pages (`pub.njleg.state.nj.us`, `blog.google`, `voltus.co`, `utilitydive.com`) could not be opened from the session because the network policy blocks them. The facts above come from consistent search results across several outlets. Check the statute text and the Google/Voltus releases before citing them.
 
+**December 2026 re-check (search results only; primary pages still blocked):**
+- **BYOC: confirmed by several outlets** (Voltus press page, Public Power, ESG Today, Energy-Storage.news, Utility Dive). Confirmed: the agreement was announced 2 June 2026, runs three years, covers up to 100 MW of distributed resources in PJM, and is for capacity. The October 2026 expansion (about 1,070 MW more, reported 22–23 October) appears in several trade reports but not yet in a company release seen here.
+- **New Jersey act: partly confirmed.** Confirmed: S731/A796 was signed on 7 July 2026 (governor's release) and makes data centers pay for the grid capacity they use through their own rate class. **Not confirmed in the re-check:** the voluntary program in which data centers fund other customers' demand flexibility (item 2 above). Until the statute text is read, the prelim deck cites New Jersey only for "data centers pay for the grid capacity they use" (the value of grid room). It does not cite it as a flexibility scheme.
+- Deck change: the Challenge slide's capacity-only cell now names only Google–Voltus. A new slide, "Closest Practice: Bring Your Own Capacity", compares BYOC with EEF row by row.
+
 ## 3. Refined gap statement
 
 > Contracted flexibility of other customers has recently begun to be funded on behalf of specific data centers, but only for capacity [BYOC; NJ]. No study uses it for **hourly clean supply** of an **inflexible** data center, by pairing it with **PV sold to the grid**; models it and compares it with storage on reliability, cost and sustainability; or applies it in a **single-buyer** market.

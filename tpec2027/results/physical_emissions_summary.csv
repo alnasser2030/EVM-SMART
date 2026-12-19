@@ -1,0 +1,3 @@
+site,accounted_GRID_kt,accounted_AM_kt,accounted_BESS_kt,accounted_EEF_kt,r_below_which_shifting_cuts_emissions,eef_up_GWh,eef_down_GWh,midday_hours
+riyadh,497.6,296.4,49.8,49.8,0.945,457.1,434.3,3101
+neom,497.6,290.9,49.8,49.8,0.945,439.2,417.2,3272
