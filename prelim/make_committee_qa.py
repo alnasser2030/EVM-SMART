@@ -113,7 +113,7 @@ story = []
 # ================================================================== cover and verdict
 story += [P("Preliminary Examination: Mock Committee Review", "title"),
           P("External Energy Flexibility: A Smart-Grid Supply Framework for Inflexible AI Data Centers", "sub"),
-          P("Reviewed as the committee would: the 70-slide prelim deck, Paper 1 and Paper 2 (IEEE TPEC 2027, under review), "
+          P("Reviewed as the committee would: the 72-slide prelim deck, Paper 1 and Paper 2 (IEEE TPEC 2027, under review), "
             "the ten-weather-year check, the NEOM case and the size sweep with the national flexible-load pool. "
             "December 2026.", "meta")]
 
@@ -144,7 +144,7 @@ story += [P("2   Evaluation by criterion", "h1"),
                  "is a risk."],
                 ["Timeline", "Feasible", "No journal requirement before graduation: RQ2–RQ4 go into the dissertation "
                  "(January–August, writing from July); journal versions after graduation."],
-                ["Presentation", "Good", "Clear sections, titles and one idea per slide. 70 slides is long: pace it."]],
+                ["Presentation", "Good", "Clear sections, titles and one idea per slide. 72 slides is long: pace it."]],
                [1.55, 0.85, 4.5],
                hl=[(5, 1, TINT), (6, 1, TINT)])]
 
@@ -180,7 +180,7 @@ story += [P("4   Weaknesses and risks, ranked", "h1"),
                  "reliability (D1, G1)."],
                 ["6", "Scope: three new research questions before October 2027.", "No journal is required, so the "
                  "time is enough; keep RQ4 focused and plan journal versions after graduation (H3)."],
-                ["7", "Length: 70 slides.", "If the slot is 45–60 minutes, rehearse to about 50 minutes; move quickly "
+                ["7", "Length: 72 slides.", "If the slot is 45–60 minutes, rehearse to about 50 minutes; move quickly "
                  "through dividers and NEOM slides that repeat Riyadh."],
                 ["8", "No slide states what RQ1 answered, and no 'discussion against prior work' slide.",
                  "Committees often ask 'so what did you answer?'. Prepare a spoken answer (H5) or add one slide."]],
@@ -367,7 +367,8 @@ story += [P("E.  Case studies, data and sizing", "h2"),
              "same contract gives 89.0–90.2% in every year."),
           qa("E3", "How did you size the system? Why 100 MW?", ["Very likely"],
              "Only the data-center size and the target are chosen; the rest follows. The data center is swept from 0.1 MW to "
-             "6 GW. Because the models are linear, every result scales per MW, and 100 MW is only the unit of the plots. The "
+             "6 GW. Because the models are linear, every result scales per MW; the figures are drawn per MW, and the target-by-size "
+             "map shows the best option at every size. The "
              "PV produces the data center's annual energy: 4.77 MWp per MW in Riyadh, 5.85 at NEOM for 90%. The flexible "
              "power and the battery are model outputs, the least that reaches the target: 2.03 MW or 13.2 MWh per MW in "
              "Riyadh. Size enters only through the contract overhead and the national pool."),

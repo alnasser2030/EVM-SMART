@@ -399,11 +399,11 @@ box(s, 0.9, 3.0, 11.5, 2.3,
 s = new_slide("AI Data Centers: Large Loads That Never Rest", 1)
 picture(s, "f03_flat_load.png", 0.55, 1.45, w=8.0)
 text(s, 8.95, 1.8, 3.8, 4.5,
-     ["The data center uses the same power day and night (100 MW shown)",
+     ["The data center uses the same power day and night, at any size (shown per MW)",
       "PV sized to the same annual energy gives power only around noon",
       "So, the PV alone covers only about 40% of the consumption in the same hour"],
      size=19, color=DARK, bullets=True, space=16)
-source(s, "Riyadh, 15 July, PVGIS-SARAH3; shown for 100 MW of data center with 477-MWp PV.")
+source(s, "Riyadh, 15 July, PVGIS-SARAH3; per MW of data center (4.77 MWp of PV per MW), so it holds at every size.")
 
 s = new_slide("AI Data Centers Are Growing Fast", 1)
 facts = [("415 → 945 TWh", "data centers worldwide, 2024 → 2030"),
@@ -582,7 +582,7 @@ text(s, 0.9, 5.9, 5.7, 0.7, ["Left: the data center takes all its power from the
      size=16.5, color=DARK)
 text(s, 6.95, 5.9, 5.7, 0.7, ["Right: the flexible loads absorb the PV at noon and step back by the data-center load at night"],
      size=16.5, color=DARK)
-source(s, "Riyadh, 15 July; shown for 100 MW of data center: 477-MWp PV, 203 MW of contracted flexibility (90% design).")
+source(s, "Riyadh, 15 July; per MW of data center: 4.77 MWp of PV and 2.03 MW of contracted flexibility (90% design).")
 
 
 def layer_slide(title, fig, points, src=None):
@@ -731,7 +731,7 @@ source(s, "At 90% hourly matching. PV and flexibility needed at each size; what 
 
 s = new_slide("Assumptions for Both Case Studies", 2)
 rows = [["", "Assumption"],
-        ["Data center", "0.1 MW – 6 GW, constant, always on the grid; hourly results shown per 100 MW"],
+        ["Data center", "0.1 MW – 6 GW, constant, always on the grid; figures drawn per MW of data center"],
         ["PV plant", "Fixed tilt; annual output equal to annual use; PVGIS-SARAH3, 2020"],
         ["Flexible loads", "One aggregated class; 8-h shifting; efficiency 0.95; each day energy-neutral"],
         ["Battery", "US$124 / 207 / 338 per kWh (NREL 2025); round trip 0.9; 8%, 15 years"],
@@ -786,7 +786,7 @@ s = new_slide("Riyadh: Annual Matching", 3)
 picture(s, "f18_annual_matching.png", 0.55, 1.45, w=8.0)
 big_number(s, 9.0, [("40.4%", 54, "of consumption is matched in the same hour"),
                     ("59.6%", 32, "still comes from the grid's fossil mix, mostly at night")])
-source(s, "Riyadh, PV equal to annual use, 2020 weather; three days in March shown for 100 MW of data center. "
+source(s, "Riyadh, PV equal to annual use, 2020 weather; three days in March, per MW of data center. "
           "The shares are the same at every size.")
 
 fig_slide("Riyadh: Hourly Matching vs. Flexibility", "f19_cfe_vs_flex.png", 8.0,
@@ -827,11 +827,13 @@ fig_slide("Riyadh: Break-Even Price of Flexibility", "f21_breakeven.png", 7.0,
           "Riyadh, 2020 weather. The break-even is the same at every size.")
 
 fig_slide("Riyadh: Best Option by Matching Target", "f22a_by_target.png", 7.8,
-          ["EEF is the best option for", "85–99.5% hourly matching"],
-          ["Cost above the tariff, with grid reinforcement and carbon included, shown for 100 MW",
-           "Below 85%, EEF is still the cheapest, but it leaves part of the summer evening on the grid",
-           "Other sizes: next slide"],
-          "Grid reinforcement US$125/kW-yr; carbon US$50/t. 'Best' also requires freeing ≥ 90% of the summer-evening load.")
+          ["From 100 MW up, EEF is best", "for 85–99.5% hourly matching"],
+          ["Per MWh, the grid, annual matching and the battery cost the same at every size",
+           "EEF adds a fixed contract fee (US$0.25 M a year), so its cost falls with size",
+           "At 1 MW, EEF costs more than annual matching; 100 MW and 1 GW overlap",
+           "All targets and sizes together: two slides on"],
+          "Cost above the tariff, with grid reinforcement (US$125/kW-yr) and carbon (US$50/t). 'Best' also requires freeing "
+          "≥ 90% of the summer-evening load.")
 
 fig_slide("Riyadh: EEF at Different Data-Center Sizes", "f22b_by_size.png", 7.8,
           ["At 90%, EEF is the cheapest", "from about 8 MW to 3.5 GW"],
@@ -839,6 +841,14 @@ fig_slide("Riyadh: EEF at Different Data-Center Sizes", "f22b_by_size.png", 7.8,
            "Each MW of data center needs 2.03 MW of flexibility, so today's pool (7.1 GW) is used up at about 3.5 GW",
            "Beyond it, a battery covers the rest; the larger pool (29.9 GW) lasts to about 15 GW"],
           "Riyadh, 90% target. Cost above the tariff, with grid reinforcement (US$125/kW-yr) and carbon (US$50/t).")
+
+fig_slide("Riyadh: Best Option at Every Target and Size", "f22c_size_map.png", 7.8,
+          ["EEF is best for 85–99.5%,", "from about 8–11 MW", "to about 3–5 GW"],
+          ["Below about 10 MW: annual matching, because the contract fee falls on little energy",
+           "Below 85%: EEF is the cheapest, but it leaves part of the summer evening on the grid",
+           "Above the dashed line, today's pool (7.1 GW) runs out; the larger pool (29.9 GW) keeps EEF best to 6 GW"],
+          "Riyadh, 2020 weather; the model was solved at 14 targets (42–99.5%) and at every size from 0.1 MW to 6 GW, "
+          "with the same cost rule.", co_size=17, co_h=1.4)
 
 s = new_slide("Riyadh: The Summer Evening Peak", 3)
 picture(s, "f23_evening.png", 0.55, 1.45, w=7.6)
@@ -848,7 +858,7 @@ text(s, 8.65, 1.75, 4.1, 4.5,
       [("45 MW", {"bold": True, "size": 30, "color": MAROON})],
       [("under EEF, leaving the margin to other growth", {"color": MID})]],
      size=17, color=DARK, space=10)
-source(s, "Load added 19:00–23:00, June–September, at 90%. Linear scale-up of the 100-MW results; 2025 peak 77.1 GW.")
+source(s, "Load added 19:00–23:00, June–September, at 90%. Per-MW results scaled to each size; 2025 peak 77.1 GW.")
 
 fig_slide("Riyadh: Ten Weather Years", "f24_weather_years.png", 7.4,
           ["90% in 9 of 10 years,", "with the PV sized on the", "ten-year mean + 5%"],
@@ -866,7 +876,7 @@ s = new_slide("NEOM: Annual Matching", 3)
 picture(s, "n18_annual_matching.png", 0.55, 1.45, w=8.0)
 big_number(s, 9.0, [("41.5%", 54, "of consumption is matched in the same hour"),
                     ("58.5%", 32, "still comes from the grid's fossil mix, mostly at night")])
-source(s, "NEOM–Oxagon, PV equal to annual use, 2020 weather; three days in March shown for 100 MW of data center. "
+source(s, "NEOM–Oxagon, PV equal to annual use, 2020 weather; three days in March, per MW of data center. "
           "The shares are the same at every size.")
 
 fig_slide("NEOM: Hourly Matching vs. Flexibility", "n19_cfe_vs_flex.png", 8.0,
@@ -907,11 +917,12 @@ fig_slide("NEOM: Break-Even Price of Flexibility", "n21_breakeven.png", 7.0,
           "NEOM–Oxagon, 2020 weather. The break-even is the same at every size.")
 
 fig_slide("NEOM: Best Option by Matching Target", "n22a_by_target.png", 7.8,
-          ["EEF is the best option for", "85–99.5% hourly matching"],
+          ["From 100 MW up, EEF is best", "for 85–99.5% hourly matching"],
           ["The same range as in Riyadh",
-           "Cost above the tariff, with grid reinforcement and carbon included, shown for 100 MW",
-           "Other sizes: next slide"],
-          "Grid reinforcement US$125/kW-yr; carbon US$50/t. 'Best' also requires freeing ≥ 90% of the summer-evening load.")
+           "At 1 MW, the contract fee puts EEF above annual matching; at 10 MW, EEF is best for most targets from 85% up",
+           "All targets and sizes together: two slides on"],
+          "Cost above the tariff, with grid reinforcement (US$125/kW-yr) and carbon (US$50/t). 'Best' also requires freeing "
+          "≥ 90% of the summer-evening load.")
 
 fig_slide("NEOM: EEF at Different Data-Center Sizes", "n22b_by_size.png", 7.8,
           ["At 90%, EEF is the cheapest", "from about 8.5 MW to 4.5 GW"],
@@ -919,6 +930,14 @@ fig_slide("NEOM: EEF at Different Data-Center Sizes", "n22b_by_size.png", 7.8,
            "So today's pool (7.1 GW) lasts to about 4.5 GW",
            "The larger pool (29.9 GW) lasts to about 19 GW"],
           "NEOM–Oxagon, 90% target. Cost above the tariff, with grid reinforcement (US$125/kW-yr) and carbon (US$50/t).")
+
+fig_slide("NEOM: Best Option at Every Target and Size", "n22c_size_map.png", 7.8,
+          ["EEF is best for 85–99.5%,", "from about 7–12 MW", "to about 3.5–6 GW"],
+          ["The same picture as in Riyadh, shifted to larger sizes: NEOM needs less flexibility per MW",
+           "Below about 10 MW: annual matching; below 85%: EEF is the cheapest, but the evening is not freed",
+           "With the larger pool (29.9 GW), EEF stays best up to 6 GW"],
+          "NEOM–Oxagon, 2020 weather; the model was solved at 14 targets (42–99.5%) and at every size from 0.1 MW to 6 GW, "
+          "with the same cost rule.", co_size=17, co_h=1.4)
 
 fig_slide("NEOM: Ten Weather Years", "n24_weather_years.png", 7.4,
           ["89.0–90.2% in every year,", "with the same contract"],

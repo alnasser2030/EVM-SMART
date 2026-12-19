@@ -11,8 +11,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import sys
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "tpec2027" / "model"))
+import plot_displacement as pdp            # the cost rule of Paper 2 (same as run_scenarios.py)
 RES = REPO / "tpec2027" / "results"
 OUT = Path(__file__).resolve().parent / "figs"
 OUT.mkdir(exist_ok=True)
@@ -53,9 +56,11 @@ def hours_axis(ax):
 # ---------------------------------------------------------------- one summer day (Jul 15, sized for 90%)
 day = read("base_scenario_day.csv")
 hr = np.array([int(r["hour"]) for r in day])
-pv = np.array([float(r["pv_MW"]) for r in day])
-up = np.array([float(r["eef_up_MW"]) for r in day])
-dn = np.array([float(r["eef_down_MW"]) for r in day])
+DAY_MW = 100.0                              # base_scenario_day.csv is for 100 MW; plotted per MW of data center
+pv = np.array([float(r["pv_MW"]) for r in day]) / DAY_MW
+up = np.array([float(r["eef_up_MW"]) for r in day]) / DAY_MW
+dn = np.array([float(r["eef_down_MW"]) for r in day]) / DAY_MW
+PER_MW = "MW per MW of data center"
 x = np.append(hr, 24) - 0.0
 pv_c = np.append(pv, pv[0])
 
@@ -63,28 +68,28 @@ pv_c = np.append(pv, pv[0])
 fig, ax = plt.subplots(figsize=(7.4, 4.6), constrained_layout=True)
 ax.fill_between(x, pv_c, step=None, color=PV_FILL, alpha=0.9, lw=0)
 ax.plot(x, pv_c, color=PV_EDGE, lw=1.6)
-ax.plot([0, 24], [100, 100], color=MAROON, lw=3)
-ax.text(0.4, 112, "AI data center: 100 MW, day and night", color=MAROON, fontsize=15, fontweight="bold")
-ax.text(12, 334, "PV sized to the same annual energy", ha="center", color=PV_EDGE, fontsize=14)
+ax.plot([0, 24], [1, 1], color=MAROON, lw=3)
+ax.text(0.4, 1.12, "AI data center: the same load day and night", color=MAROON, fontsize=15, fontweight="bold")
+ax.text(12, 3.34, "PV sized to the same annual energy", ha="center", color=PV_EDGE, fontsize=14)
 hours_axis(ax)
-ax.set_ylim(0, 360)
-ax.set_ylabel("MW")
+ax.set_ylim(0, 3.6)
+ax.set_ylabel(PER_MW)
 save(fig, "f03_flat_load.png")
 
 # Slide 12: EEF over one day
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.3, 4.7), constrained_layout=True)
 a1.fill_between(x, pv_c, color=PV_FILL, lw=0)
 a1.plot(x, pv_c, color=PV_EDGE, lw=1.6, label="PV output $P_t$, sold to the grid")
-a1.plot([0, 24], [100, 100], color=MAROON, lw=3, label="Data-center load $L_t$, all from the grid")
+a1.plot([0, 24], [1, 1], color=MAROON, lw=3, label="Data-center load $L_t$, all from the grid")
 a1.legend(loc="upper left", handlelength=1.6)
 a1.set_title("Power: the data center and its PV")
-hours_axis(a1); a1.set_ylim(0, 380); a1.set_ylabel("MW")
+hours_axis(a1); a1.set_ylim(0, 3.8); a1.set_ylabel(PER_MW)
 a2.bar(hr + 0.5, up, width=0.85, color=UP, label="$+u_t$: absorb the PV")
 a2.bar(hr + 0.5, -dn, width=0.85, color=DOWN, label="$-d_t$: step back by $L_t$")
 a2.axhline(0, color="#8C8C8C", lw=1)
 a2.legend(loc="upper left", handlelength=1.2)
 a2.set_title("Flexible loads elsewhere on the grid: net shift")
-hours_axis(a2); a2.set_ylim(-130, 290); a2.set_ylabel("MW")
+hours_axis(a2); a2.set_ylim(-1.3, 2.9); a2.set_ylabel(PER_MW)
 save(fig, "f12_eef_day.png")
 
 # ---------------------------------------------------------------- Saudi summer peak
@@ -105,19 +110,19 @@ save(fig, "f04_saudi_peak.png")
 
 # ---------------------------------------------------------------- annual matching: three days in March
 pv20 = np.loadtxt(REPO / "tpec2027/data/pv_riyadh_2020_local_per_kWp.csv")
-cap = 100.0 * 8760 / pv20.sum()
+cap = 8760 / pv20.sum()                     # MWp of PV per MW of data center (4.77)
 d0 = (31 + 28 + 19) * 24
 seg = cap * pv20[d0:d0 + 72]
 t = np.arange(73)
 seg = np.append(seg, seg[-1])
 fig, ax = plt.subplots(figsize=(8.0, 4.7), constrained_layout=True)
 ax.fill_between(t, seg, color=PV_FILL, lw=0, label="PV output")
-ax.fill_between(t, np.minimum(seg, 100), color="#8FA9C9", lw=0, label="Matched in the same hour")
-ax.plot([0, 72], [100, 100], color=MAROON, lw=3, label="Data-center load")
-ax.set_xlim(0, 72); ax.set_ylim(0, 470)
+ax.fill_between(t, np.minimum(seg, 1), color="#8FA9C9", lw=0, label="Matched in the same hour")
+ax.plot([0, 72], [1, 1], color=MAROON, lw=3, label="Data-center load")
+ax.set_xlim(0, 72); ax.set_ylim(0, 4.7)
 ax.set_xticks([0, 12, 24, 36, 48, 60, 72])
 ax.set_xticklabels(["Day 1", "12:00", "Day 2", "12:00", "Day 3", "12:00", ""])
-ax.set_ylabel("MW")
+ax.set_ylabel(PER_MW)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.4, columnspacing=1.2)
 save(fig, "f18_annual_matching.png")
 
@@ -162,22 +167,72 @@ OVERHEAD = 0.25e6 / 8760          # EEF contract overhead, US$/yr spread over th
 
 
 def by_target(csv_name, out, title):
+    """Cost vs target. GRID, annual matching and PV + battery cost the same per MWh at every size (linear models);
+    EEF carries the fixed contract overhead, so it is drawn at three sizes (100 MW and 1 GW overlap)."""
     rt = [r for r in read(csv_name) if r["cost_GRID_USD_per_MWh"]]
     xt = np.array([float(r["displacement_pct"]) for r in rt])
-    ok = [float(r["displacement_pct"]) for r in rt if r["EEF_works"] == "yes"]
-    lo_, hi_ = min(ok), max(ok)
     fig, a1 = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
-    a1.axvspan(lo_, hi_, color="#F2E6E6", lw=0)
-    a1.text((lo_ + hi_) / 2, 66.0, f"EEF best\n{lo_:g}–{hi_:g}%", ha="center", fontsize=14, color=MAROON, fontweight="bold")
-    for k, (c, lab) in cols.items():
-        y = np.array([float(r[f"cost_{k}_USD_per_MWh"]) for r in rt])
-        a1.plot(xt, y, color=c, lw=3 if k == "EEF" else 2.2, label=lab)
+    for k in ("GRID", "AM", "RE+BESS"):
+        c, lab = cols[k]
+        a1.plot(xt, [float(r[f"cost_{k}_USD_per_MWh"]) for r in rt], color=c, lw=2.2, label=lab + " (any size)")
+    eef100 = np.array([float(r["cost_EEF_USD_per_MWh"]) for r in rt]) - OVERHEAD / 100.0     # CSV is at 100 MW
+    for S, ls, lw, lab in ((1.0, (0, (1.2, 1.6)), 2.6, "EEF, 1 MW"), (10.0, (0, (5, 2.5)), 2.6, "EEF, 10 MW"),
+                           (100.0, "-", 3.2, "EEF, 100 MW – 1 GW")):
+        a1.plot(xt, eef100 + OVERHEAD / S, color=MAROON, lw=lw, ls=ls, label=lab)
     a1.set_xlim(42, 99.5); a1.set_ylim(20, 72)
     a1.set_xlabel("Hourly-matching target (%)"); a1.set_ylabel("Cost above the tariff (US$/MWh)")
-    a1.set_title(title)
-    a1.legend(loc="upper left", ncol=2, fontsize=13)
+    a1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=12.5, handlelength=1.8, columnspacing=1.0)
     save(fig, out)
-    return lo_, hi_
+
+
+def size_map(site, out, pool=7100.0):
+    """Best option for every hourly-matching target and data-center size (the same cost rule as Paper 2:
+    reinforcement US$125/kW-yr, carbon US$50/t, flexibility US$50/MWh shifted, battery mid, overhead US$0.25 M/yr).
+    'EEF best' = EEF cheapest AND >= 90% of the summer-evening load freed. Above the pool line, the national pool of
+    flexible loads (low estimate 7.1 GW) is used up and a battery covers the rest (EEF + storage)."""
+    ph, amx = pdp.load_phys(site), pdp.AM_SITE[site]
+    xs = np.array(sorted(ph))
+    ss = np.logspace(-1, np.log10(6000), 220)
+    code = {"AM": 0, "Battery": 1, "EEF_eve": 2, "EEF": 3}
+    Z = np.zeros((len(ss), len(xs)))
+    pool_line = []
+    for j, X in enumerate(xs):
+        for i, S in enumerate(ss):
+            k = pdp.costs(X, S, pdp.R_KW, 50.0, ph=ph, am_x=amx, pool=pool)
+            cost = {"GRID": k["GRID"], "AM": k["AM"], "Battery": k["Battery"], "EEF": k["EEF"]}
+            ch = min(cost, key=cost.get)
+            if ch == "EEF":
+                f, e, b = k["f"], k["e"], k["b"]
+                ch = "EEF" if f * e["cov_e"] + (1 - f) * b["cov_b"] >= 0.9 else "EEF_eve"
+            Z[i, j] = code[ch]
+        pf = pdp.best(X, pdp.R_KW, ph)[0]["pf"]
+        pool_line.append(pool / pf if pf > 0 else 1e9)
+    xp = 100 * xs                                                          # targets in %
+    xe = np.concatenate([[40.0], (xp[1:] + xp[:-1]) / 2, [100.0]])
+    se = np.concatenate([[ss[0]], np.sqrt(ss[1:] * ss[:-1]), [ss[-1]]])
+    from matplotlib.colors import ListedColormap
+    cmap = ListedColormap(["#D9D9D9", "#5B8FC7", "#D98C8C", MAROON])        # palette checked for colour-blind separation
+    fig, ax = plt.subplots(figsize=(7.8, 4.9), constrained_layout=True)
+    ax.pcolormesh(xe, se, Z, cmap=cmap, vmin=-0.5, vmax=3.5, shading="flat", edgecolors="none", rasterized=True)
+    pl = np.array(pool_line)
+    ax.fill_between(np.repeat(xe, 2)[1:-1], np.repeat(pl, 2), 6000, facecolor="none", edgecolor="white",
+                    hatch="///", lw=0)
+    ax.plot(np.repeat(xe, 2)[1:-1], np.repeat(pl, 2), color=DARK, lw=1.4, ls=(0, (4, 2)))
+    ax.set_yscale("log"); ax.set_xlim(40, 100); ax.set_ylim(0.1, 6000)
+    ax.set_yticks([0.1, 1, 10, 100, 1000, 6000]); ax.set_yticklabels(["0.1", "1", "10", "100", "1,000", "6,000"])
+    ax.set_xticks([40, 50, 60, 70, 80, 90, 100])
+    ax.set_xlabel("Hourly-matching target (%)"); ax.set_ylabel("Data-center size (MW)")
+    from matplotlib.patches import Patch
+    hand = [Patch(color=MAROON, label="EEF best"), Patch(color="#D98C8C", label="EEF cheapest, evening not freed"),
+            Patch(color="#5B8FC7", label="PV + battery"), Patch(color="#D9D9D9", label="Annual matching"),
+            Patch(facecolor="#BFBFBF", edgecolor="white", hatch="///", label="Pool of 7.1 GW used up")]
+    ax.legend(handles=hand, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, fontsize=12.5, handlelength=1.4,
+              columnspacing=1.0)
+    ax.text(92, 120, "EEF\nbest", color="white", fontsize=16, fontweight="bold", ha="center", va="center")
+    ax.text(66, 300, "EEF cheapest,\nevening not freed", color=DARK, fontsize=13.5, ha="center", va="center")
+    ax.text(72, 0.6, "Annual matching", color=DARK, fontsize=14, ha="center", va="center")
+    save(fig, out)
+    return Z, xs, ss, pl
 
 
 def by_size(csv_name, out, title):
@@ -211,11 +266,12 @@ def by_size(csv_name, out, title):
     return s_lo, s_hi, flex_per_mw
 
 
-band_r = by_target("scenarios_displacement.csv", "f22a_by_target.png", "Riyadh, 100-MW data center")
+by_target("scenarios_displacement.csv", "f22a_by_target.png", "Riyadh")
 size_r = by_size("scenarios_size.csv", "f22b_by_size.png", "Riyadh, 90% hourly-matching target")
-band_n = by_target("scenarios_displacement_neom.csv", "n22a_by_target.png", "NEOM, 100-MW data center")
+by_target("scenarios_displacement_neom.csv", "n22a_by_target.png", "NEOM")
 size_n = by_size("scenarios_size_neom.csv", "n22b_by_size.png", "NEOM, 90% hourly-matching target")
-print("EEF best (target):", band_r, band_n)
+map_r = size_map("riyadh", "f22c_size_map.png")
+map_n = size_map("neom", "n22c_size_map.png")
 print("EEF cheapest from / low pool used up at (MW), flexibility per MW:", [round(v, 2) for v in size_r], [round(v, 2) for v in size_n])
 
 # ---------------------------------------------------------------- summer-evening load added to the grid
@@ -256,16 +312,16 @@ save(fig, "f24_weather_years.png")
 
 # ---------------------------------------------------------------- NEOM, the second case study (same model and assumptions)
 pvn = np.loadtxt(REPO / "tpec2027/data/pv_neom_2020_local_per_kWp.csv")
-capn = 100.0 * 8760 / pvn.sum()
+capn = 8760 / pvn.sum()                     # MWp of PV per MW of data center (4.68)
 segn = np.append(capn * pvn[d0:d0 + 72], capn * pvn[d0 + 71])
 fig, ax = plt.subplots(figsize=(8.0, 4.7), constrained_layout=True)
 ax.fill_between(t, segn, color=PV_FILL, lw=0, label="PV output")
-ax.fill_between(t, np.minimum(segn, 100), color="#8FA9C9", lw=0, label="Matched in the same hour")
-ax.plot([0, 72], [100, 100], color=MAROON, lw=3, label="Data-center load")
-ax.set_xlim(0, 72); ax.set_ylim(0, 470)
+ax.fill_between(t, np.minimum(segn, 1), color="#8FA9C9", lw=0, label="Matched in the same hour")
+ax.plot([0, 72], [1, 1], color=MAROON, lw=3, label="Data-center load")
+ax.set_xlim(0, 72); ax.set_ylim(0, 4.7)
 ax.set_xticks([0, 12, 24, 36, 48, 60, 72])
 ax.set_xticklabels(["Day 1", "12:00", "Day 2", "12:00", "Day 3", "12:00", ""])
-ax.set_ylabel("MW")
+ax.set_ylabel(PER_MW)
 ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=3, handlelength=1.4, columnspacing=1.2)
 save(fig, "n18_annual_matching.png")
 
@@ -318,8 +374,13 @@ ax.legend(loc="center left", bbox_to_anchor=(0, 0.47))
 save(fig, "n24_weather_years.png")
 
 # ---------------------------------------------------------------- three-layer figure (TikZ, page 1) and equations
+_lb = OUT / "layers_build"
+_lb.mkdir(exist_ok=True)
+(_lb / "fig_eef_layers.tex").write_text((REPO / "tpec2027/figures/fig_eef_layers.tex").read_text()
+                                        .replace("{$L_t$ = 100 MW}", "{$L_t$, any size}"))
+subprocess.run(["pdflatex", "-interaction=batchmode", "fig_eef_layers.tex"], cwd=_lb, check=True, stdout=subprocess.DEVNULL)
 subprocess.run(["pdftoppm", "-f", "1", "-l", "1", "-r", "400", "-png", "-singlefile",
-                str(REPO / "tpec2027/figures/fig_eef_layers.pdf"), str(OUT / "f13_layers")], check=True)
+                str(_lb / "fig_eef_layers.pdf"), str(OUT / "f13_layers")], check=True)
 print("wrote f13_layers.png")
 # one panel per slide: (a) power, (b) control and data, (c) money and credits; the legend row is left out
 from PIL import Image

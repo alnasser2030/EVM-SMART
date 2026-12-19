@@ -2,3 +2,4 @@ docs/literature/pdfs/*.pdf
 __pycache__/
 *.pyc
 prelim/figs/eq_build/
+prelim/figs/layers_build/
