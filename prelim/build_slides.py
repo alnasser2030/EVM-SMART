@@ -223,7 +223,8 @@ PARTS = [("Statement of the Problem", ["AI data centers and the Saudi grid", "Pr
          ("Our New Concept: External Energy Flexibility", ["The idea, and how EEF works over one day",
                                                           "Three layers and hourly accounting",
                                                           "Methodology, the two case studies and sizing"]),
-         ("What We Have Done So Far", ["Case study 1: Riyadh", "Case study 2: NEOM",
+         ("What We Have Done So Far", ["Case study 1: Riyadh, applied to HEXAGON (480 MW)",
+                                       "Case study 2: NEOM, applied to the Oxagon campus (1.5 GW)",
                                        "Both sites: when EEF wins, physical emissions, and Paper 2"]),
          ("What Remains to Be Done", ["Limitations of the preliminary results", "Proposed work: RQ2, RQ3 and RQ4",
                                       "Scope, implementation in Saudi Arabia, and the timeline"]),
@@ -796,9 +797,27 @@ def fig_slide(title, fig, w, co, pts, src, co_size=18, co_h=1.15):
     return s
 
 
+def applied_slide(title, facts, rows, widths, note, co, src):
+    """A case study applied to an announced project: public facts on the left, the per-MW results scaled to its size
+    on the right (the model is linear, so no new run is needed)."""
+    s = new_slide(title, 3)
+    box(s, 0.6, 1.5, 3.85, 3.95,
+        [[("Announced project", {"bold": True, "color": MAROON, "size": 18})]] + [[(f, {})] for f in facts] +
+        [[("", {"size": 6})], [("Only public specifications are used; the load is taken as constant.",
+                                 {"color": MID, "size": 14})]],
+        fill=PALE, size=16.5, pad=0.22, space=7)
+    table(s, 4.75, 1.5, widths, rows, size=15.5, row_h=0.5, bold_col0=True, hl_col=len(rows[0]) - 1,
+          align_cols=[PP_ALIGN.LEFT] + [PP_ALIGN.CENTER] * (len(rows[0]) - 1))
+    text(s, 4.75, 1.5 + 0.5 * len(rows) + 0.1, sum(widths), 0.6, [note], size=14, color=MID)
+    callout(s, 1.2, 5.8, 10.9, 0.7, co, size=17)
+    source(s, src)
+    return s
+
+
 # ------------------------------------------------------------------ case study 1: Riyadh
 case_divider(1, "Riyadh", ["Inland desert  ·  PV capacity factor 20.96%",
-                           "Data centers of 0.1 MW – 6 GW  ·  PV 4.77 MWp per MW  ·  2020 weather"])
+                           "Data centers of 0.1 MW – 6 GW  ·  PV 4.77 MWp per MW  ·  2020 weather",
+                           "Applied to an announced campus: HEXAGON, 480 MW"])
 
 s = new_slide("Riyadh: Annual Matching", 3)
 picture(s, "f18_annual_matching.png", 0.55, 1.45, w=8.0)
@@ -897,9 +916,28 @@ fig_slide("Riyadh: Ten Weather Years", "f24_weather_years.png", 7.4,
            "The break-even stays near US$0.09 per kWh"],
           "PVGIS-SARAH3, 2014–2023 (the latest ten years available).", co_size=17, co_h=1.4)
 
+# per-MW results of this case study x 480 MW (Table IV designs: 202.9 MW and 1,319.5 MWh per 100 MW)
+applied_slide("Riyadh Applied: HEXAGON, a 480-MW Tier IV Campus",
+              ["HEXAGON, government data center of SDAIA, Riyadh", "Up to 480 MW", "Uptime Tier IV",
+               "Foundation stone: January 2026"],
+              [["At 90% hourly matching", "PV + battery", "EEF"],
+               ["PV", "2.29 GWp", "2.29 GWp"],
+               ["New storage", "6.3 GWh", "0"],
+               ["Contracted flexibility", "0", "974 MW"],
+               ["Direct matching cost (US$ M/yr)", "186", "104"],
+               ["Summer-evening load added (MW)", "20", "3.6"],
+               ["Emissions, hourly accounting (kt CO₂/yr)", "239", "239"]],
+              [3.95, 1.95, 1.95],
+              "On grid supply alone: 480 MW on summer evenings and 2,390 kt CO₂/yr. EEF uses 14% of today's "
+              "flexibility pool (7.1 GW).",
+              ["Tier IV stays Tier IV: EEF never controls the data center"],
+              "SDAIA announcement, January 2026 (Saudi Gazette; W.Media). Per-MW results of this case study × 480 MW; "
+              "at this size the contract fee is negligible.")
+
 # ------------------------------------------------------------------ case study 2: NEOM
 case_divider(2, "NEOM", ["Red Sea coast  ·  PV capacity factor 21.37%",
-                         "Data centers of 0.1 MW – 6 GW  ·  PV 5.85 MWp per MW  ·  2020 weather"])
+                         "Data centers of 0.1 MW – 6 GW  ·  PV 5.85 MWp per MW  ·  2020 weather",
+                         "Applied to an announced campus: Oxagon, 1.5 GW"])
 
 s = new_slide("NEOM: Annual Matching", 3)
 picture(s, "n18_annual_matching.png", 0.55, 1.45, w=8.0)
@@ -938,6 +976,14 @@ text(s, 0.6, 5.9, 12.1, 0.7, ["* At US$0.05 per kWh shifted (US$10.4–31.3 M/yr
                               "use the PV 25% larger. Summer evening: June–September, 18:00–02:00 (19:00–23:00 all year: "
                               "4.4 and 5.5 MW)."], size=13, color=GRAY)
 source(s, "NEOM–Oxagon, 2020 weather; every value scales with size. Same method as Table IV of Paper 2 (run_base.py).")
+
+fig_slide("NEOM: Where the Cost Comes From", "n25_cost_buildup.png", 7.6,
+          ["At 90%, EEF costs US$27.8", "per MWh, the lowest of the four"],
+          ["Almost the same build-up as in Riyadh (US$28.0)",
+           "EEF pays less for flexibility here (1.57 MW per MW), but leaves more of the evening (US$0.8 of reinforcement)",
+           "EEF is US$3.1/MWh below annual matching and US$16.7 below the battery"],
+          "NEOM–Oxagon, 90%, 100 MW; US$50/MWh shifted, US$125/kW-yr, US$50/t. Battery (12.2 MWh/MW) and EEF use the "
+          "PV 25% larger, as in the pillars table.", co_size=17, co_h=1.25)
 
 fig_slide("NEOM: Break-Even Price of Flexibility", "n21_breakeven.png", 7.0,
           ["EEF is cheaper than storage below", "US$0.086 per kWh shifted"],
@@ -987,6 +1033,24 @@ fig_slide("NEOM: Ten Weather Years", "n24_weather_years.png", 7.4,
            "2020 is a typical year at NEOM, not the sunniest",
            "Holding exactly 90% in every year needs 1.56–1.61 MW per MW"],
           "PVGIS-SARAH3, 2014–2023 (the latest ten years available).", co_size=17, co_h=1.25)
+
+# per-MW results of this case study x 360 MW and x 1,500 MW (156.7 MW and 1,223.1 MWh per 100 MW, PV x 1.25)
+applied_slide("NEOM Applied: the 1.5-GW Oxagon Campus",
+              ["AI campus of DataVolt at Oxagon, NEOM", "1.5 GW; US$5 billion agreement, February 2025",
+               "First phase 300–360 MW, expected in 2028", "100 MW of it developed with HUMAIN"],
+              [["At 90% hourly matching", "Phase 1, 360 MW", "Full, 1.5 GW"],
+               ["PV (25% larger)", "2.1 GWp", "8.8 GWp"],
+               ["Contracted flexibility", "564 MW", "2.35 GW"],
+               ["or battery", "4.4 GWh", "18.3 GWh"],
+               ["Matching cost, EEF vs. battery (US$ M/yr)", "75 vs. 129", "313 vs. 539"],
+               ["Summer evening: grid only → EEF (MW)", "360 → 21", "1,500 → 89"],
+               ["Share of today's flexibility pool", "8%", "33%"]],
+              [3.95, 1.95, 1.95],
+              "Evening-first dispatch frees the whole summer evening with the same contract; the flexibility can be "
+              "contracted phase by phase.",
+              ["Oxagon alone would need a third of today's flexibility pool;", "with HEXAGON, almost half (RQ4)"],
+              "NEOM newsroom: DataVolt agreement (Feb 2025); HUMAIN–DataVolt, 100 of 360 MW. Per-MW results of this "
+              "case study × size; pool 7.1 GW (KAPSARC).")
 
 # ------------------------------------------------------------------ comparison and Paper 2
 s = new_slide("Riyadh vs. NEOM", 3)
@@ -1119,7 +1183,7 @@ proposed_slides("RQ3", "Conditions, Contracts and Accounting",
                "Dissertation section; journal version after graduation (Applied Energy)")
 proposed_slides("RQ4", "Limits at National Scale",
                "At what scale does external flexibility run out, and what supply mix is best beyond it?",
-               ["Several data centers competing for one flexibility pool, with 25–100% of it usable",
+               ["Several data centers sharing one pool: HEXAGON and Oxagon alone need 3.3 GW, 47% of today's 7.1 GW",
                 "Marginal emission factors from a national dispatch model, 2025 and 2030 fleets",
                 "Zonal model of the Saudi grid with transmission limits",
                 "Best mix beyond saturation: EEF with storage and PV oversizing"],
@@ -1199,8 +1263,8 @@ text(s, 0.9, 1.65, 11.6, 5.0,
       "It beats the battery below about US$0.09 per kWh shifted, with no value assumed for grid room or carbon",
       "It beats annual matching only where grid room (≥ US$97/kW-yr) or hourly carbon (≥ US$39/t) is valued; its "
       "physical carbon gain needs a midday PV surplus",
-      "The result holds at two sites, over ten weather years, from about 8 MW to 3.5–4.5 GW, and within 2.7 points "
-      "of the plan without a forecast",
+      "The result holds at two sites, over ten weather years, from about 8 MW to 3.5–4.5 GW (HEXAGON, 480 MW, and "
+      "Oxagon, 1.5 GW, lie inside), and within 2.7 points of the plan without a forecast",
       "Remaining: control, contracts and accounting, and limits at scale (RQ2–RQ4); final defense in October 2027"],
      size=20, color=DARK, bullets=True, space=14)
 

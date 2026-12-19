@@ -329,6 +329,7 @@ def cost_buildup(site, out):
 
 
 cost_buildup("riyadh", "f25_cost_buildup.png")
+cost_buildup("neom", "n25_cost_buildup.png")
 
 # ---------------------------------------------------------------- when EEF beats annual matching and the battery
 th = [r for r in read("value_thresholds.csv") if r["site"] == "riyadh"]

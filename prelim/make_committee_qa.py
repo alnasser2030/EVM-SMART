@@ -113,7 +113,7 @@ story = []
 # ================================================================== cover and verdict
 story += [P("Preliminary Examination: Mock Committee Review", "title"),
           P("External Energy Flexibility: A Smart-Grid Supply Framework for Inflexible AI Data Centers", "sub"),
-          P("Reviewed as the committee would: the 79-slide prelim deck, Paper 1 and Paper 2 (IEEE TPEC 2027, under review), "
+          P("Reviewed as the committee would: the 82-slide prelim deck, Paper 1 and Paper 2 (IEEE TPEC 2027, under review), "
             "the ten-weather-year check, the NEOM case, the size sweep, and the December checks that answer the first "
             "review (value thresholds, physical emissions, a no-forecast dispatch rule, evening-first dispatch, size "
             "limits). December 2026.", "meta")]
@@ -143,7 +143,7 @@ story += [P("2   Evaluation by criterion", "h1"),
                  "and 'total cost above the tariff' named apart; a cost build-up; the battery design difference footnoted."],
                 ["Robustness", "7", "8", "Value map over flexibility price, grid room and carbon; size limits against the "
                  "contract fee and the usable pool share; two sites, ten years."],
-                ["Presentation", "7", "7", "One idea per slide, but 79 slides: use the talk plan (Section 6)."],
+                ["Presentation", "7", "7", "One idea per slide, but 82 slides: use the talk plan (Section 6)."],
                 ["Proposed work and plan", "6", "7", "Each RQ split into core and extension; marginal emissions moved to "
                  "RQ4; RQ2 starts from a measured gap."]],
                [1.6, 0.6, 0.5, 4.2],
@@ -164,29 +164,31 @@ story += [P("3   Strengths the committee will recognize", "h1")] + bullets([
     "favors storage, and the flexibility cost is reported as a break-even price instead of an assumed value.",
     "<b>Policy relevance.</b> In the single-buyer market no wheeling is needed; a 6-GW campus adds about 45 MW to the "
     "summer evening under EEF instead of 6,000 MW.",
+    "<b>Anchored on announced projects.</b> Each case study ends on a real announced campus, HEXAGON (480 MW, Tier IV, "
+    "Riyadh) and Oxagon (1.5 GW, NEOM); both lie inside the size range where EEF is the cheapest.",
     "<b>Output.</b> Two TPEC 2027 papers under review and three earlier publications."])
 
 story += [P("4   Weaknesses: what was done, and what remains", "h1"),
           grid([["#", "Weakness (first review)", "Done in December", "Remains"],
                 ["1", "Thin margin over annual matching (US$3.2/MWh) that flips with the flexibility price, R or carbon.",
-                 "Stated as a condition: value map (slide 60) and cost build-up (slide 41). Against the battery the margin "
+                 "Stated as a condition: value map (slide 63) and cost build-up (slide 41). Against the battery the margin "
                  "is US$17.4/MWh and needs no value assumption.", "RQ3: flexibility cost per load type."],
-                ["2", "Emissions accounted, not physical.", "Physical check (slide 61): today annual matching ≈ 0, EEF 15, "
+                ["2", "Emissions accounted, not physical.", "Physical check (slide 64): today annual matching ≈ 0, EEF 15, "
                  "battery 31 kg/MWh; EEF beats annual matching once r &lt; 0.95.", "RQ4: marginal factors from national "
                  "dispatch, 2025 and 2030."],
                 ["3", "Two evening metrics and two cost concepts.", "Summer evening (June–Sept, 18:00–02:00) everywhere, "
                  "Paper 2's 19:00–23:00 values in footnotes; 'direct matching cost' vs. 'total cost above the tariff'; "
                  "battery design footnoted.", "Keep the same wording in the proposal document."],
                 ["4", "Dispatch degeneracy (evening hours left at NEOM).", "Evening-first dispatch frees 100% with the same "
-                 "contract; the no-forecast rule frees 98–100% (slide 66).", "RQ2: evening priority in control."],
+                 "contract; the no-forecast rule frees 98–100% (slide 69).", "RQ2: evening priority in control."],
                 ["5", "Novelty against BYOC.", "Slide 14 compares Google–Voltus BYOC with EEF row by row.",
                  "Quote only the primary releases."],
                 ["6", "Weak bases for the contract fee and the pool.", "Size limits for fee US$0.1–1 M (3–34 MW) and usable "
                  "share 25–100% (0.9–19 GW).", "RQ4: data centers sharing one pool."],
                 ["7", "Flexible-load realism and price unknown.", "Not closable with planning data; stated as the main "
                  "open risk.", "RQ2 (load types) and RQ3 (cost)."],
-                ["8", "Length (79 slides) and three RQs in about seven months.", "Talk plan (Section 6); scope slide with "
-                 "core and extension for each RQ (slide 72).", "Rehearse to 50 minutes."]],
+                ["8", "Length (82 slides) and three RQs in about seven months.", "Talk plan (Section 6); scope slide with "
+                 "core and extension for each RQ (slide 75).", "Rehearse to 50 minutes."]],
                [0.25, 1.95, 2.95, 1.75])]
 
 story += [P("5   Fix before the exam", "h1")] + bullets([
@@ -201,21 +203,25 @@ story += [P("5   Fix before the exam", "h1")] + bullets([
     "Quote only what the primary releases say: the Voltus release (June 2026, up to 100 MW in PJM; about 1 GW reported in "
     "October) and the New Jersey governor's release (Data Center Fair Share Act, July 2026). Do not claim the New Jersey "
     "law creates a flexibility program; that is not verified.",
+    "Before the exam, re-check the status of the two announced projects (HEXAGON construction; Oxagon first phase, "
+    "300 or 360 MW, and its start date) and update slides 48 and 61 if it has changed.",
     "Rehearse the hardest questions out loud: B1, F6, C1, F1 and H7."])
 
 # ================================================================== talk plan
-story += [P("6   Talk plan: about 50 minutes for 79 slides", "h1"),
+story += [P("6   Talk plan: about 50 minutes for 82 slides", "h1"),
           grid([["Part", "Slides", "Minutes", "How"],
                 ["Title, abstract, outline", "1–3", "2", "Read the abstract in four sentences."],
-                ["1  Statement of the problem", "4–18", "9", "Dividers in 5 s; spend time on the Challenge, BYOC and the "
+                ["1  Statement of the problem", "4–18", "8", "Dividers in 5 s; spend time on the Challenge, BYOC and the "
                  "research questions."],
-                ["2  New concept and method", "19–34", "10", "One-day figure and three layers in detail; Tools and Why LP "
+                ["2  New concept and method", "19–34", "9", "One-day figure and three layers in detail; Tools and Why LP "
                  "in 30 s each."],
-                ["3  Case study 1: Riyadh", "35–47", "10", "The core results: pillars, cost build-up, break-even, map."],
-                ["3  Case study 2: NEOM", "48–58", "4", "Only what differs: PV 25% larger, 09:00 start, evening."],
-                ["3  Both sites and Paper 2", "59–62", "5", "Value map and physical emissions: say the conditions plainly."],
-                ["4  What remains", "63–74", "8", "Limitations table, RQ2 first test, scope slide, timeline."],
-                ["5  Conclusion", "75–79", "2", "Five conclusions, contributions, publications."]],
+                ["3  Case study 1: Riyadh", "35–48", "11", "The core results: pillars, cost build-up, break-even, map; "
+                 "end on HEXAGON."],
+                ["3  Case study 2: NEOM", "49–61", "5", "Only what differs: PV 25% larger, 09:00 start, evening; end on "
+                 "Oxagon."],
+                ["3  Both sites and Paper 2", "62–65", "5", "Value map and physical emissions: say the conditions plainly."],
+                ["4  What remains", "66–77", "8", "Limitations table, RQ2 first test, scope slide, timeline."],
+                ["5  Conclusion", "78–82", "2", "Five conclusions, contributions, publications."]],
                [1.9, 0.7, 0.7, 3.6]),
           Spacer(1, 4),
           P("If the slot is 40 minutes: show NEOM through its map and evening slides only, skip Tools and Why LP, and take "
@@ -266,7 +272,7 @@ story += [P("A.  Concept and novelty", "h2"),
              "evening: 0.7 MW instead of 100 MW per 100 MW, in the hours the grid operator worries about. It pays for this: "
              "about US$21.7 M a year per 100 MW at US$0.05 per kWh shifted. In total cost above the tariff, EEF is US$28.0 "
              "per MWh against US$31.2 for annual matching, but only because grid room (US$125/kW-yr) and hourly carbon "
-             "(US$50/t) are valued. With neither valued, annual matching is cheaper, and I say so (slide 60).",
+             "(US$50/t) are valued. With neither valued, annual matching is cheaper, and I say so (slide 63).",
              push="Against the battery the answer needs no such values: EEF reaches the same 90% for US$21.7 M instead of "
                   "US$38.7 M a year."),
           qa("A6", "Why is this a smart-grid contribution, and why in ECE?", ["Possible"],
@@ -282,7 +288,7 @@ story += [P("A.  Concept and novelty", "h2"),
 
 story += [P("B.  Emissions and accounting (the hardest part)", "h2"),
           qa("B1", "Physically, does EEF reduce emissions, or only on paper?", ["Hard", "Very likely"],
-             "I report both (slide 61). Under hourly accounting, EEF emits 57 kg CO<sub>2</sub> per MWh of load against 338 "
+             "I report both (slide 64). Under hourly accounting, EEF emits 57 kg CO<sub>2</sub> per MWh of load against 338 "
              "for annual matching; that is the 24/7 metric, the same one the battery is judged by. Physically, it depends on "
              "the midday marginal factor relative to the night's, r. Today thermal units are on the margin all day, r ≈ 1: "
              "exported PV displaces as much as the data center adds, so annual matching is physically about zero, EEF 15 "
@@ -292,7 +298,7 @@ story += [P("B.  Emissions and accounting (the hardest part)", "h2"),
              "and 2030 fleets. The summer-evening relief is physical today.",
              push="I do not claim a physical cut over annual matching today. I claim the battery's hourly result at lower "
                   "cost, physical evening relief now, and a physical carbon gain that grows with the midday PV surplus.",
-             why="the 49.8 kt figure is easy to attack; slide 61 answers it with numbers."),
+             why="the 49.8 kt figure is easy to attack; slide 64 answers it with numbers."),
           qa("B2", "The loads get the PV certificates and the data center gets credits. Isn't that double counting?",
              ["Hard", "Likely"],
              "Take one day. The loads absorb the PV and give up the same amount of grid energy, so their total consumption "
@@ -356,7 +362,7 @@ story += [P("D.  Model and methodology", "h2"),
           qa("D1", "Why linear programming? Perfect foresight overstates the result.", ["Very likely"],
              "Linear programs give exact optima for a full year in seconds, so the results are bounds and thousands of cases "
              "can be swept, and every constraint is a physical or contractual limit. The price is perfect foresight, so 90% "
-             "is a planning bound. A first test (slide 66): a simple rule with no forecast, using the 2020 contract in every "
+             "is a planning bound. A first test (slide 69): a simple rule with no forecast, using the 2020 contract in every "
              "year from 2014 to 2023, stays within 2.3–2.7 points of the plan in Riyadh and 1.8–2.1 at NEOM; with "
              "yesterday's PV as the forecast, within 0.06 points. RQ2 adds day-ahead scheduling and intraday MPC to close "
              "the rest. Control never touches the data center, so errors lower matching, not reliability."),
@@ -388,8 +394,9 @@ story += [P("D.  Model and methodology", "h2"),
 
 story += [P("E.  Case studies, data and sizing", "h2"),
           qa("E1", "Why Riyadh and NEOM?", ["Likely"],
-             "Two climates and two regions. Riyadh is the inland capital and the largest load center. NEOM–Oxagon is on the "
-             "Red Sea coast, where a 1.5-GW AI campus has been announced that will initially draw power from thermal plants. "
+             "Two climates and two regions, each with an announced campus. Riyadh is the inland capital and the largest load "
+             "center, where SDAIA began building HEXAGON (480 MW, Tier IV) in January 2026. NEOM–Oxagon is on the Red Sea "
+             "coast, where DataVolt and NEOM agreed in February 2025 on a 1.5-GW AI campus. "
              "The same model and sizing rule at both show the results are not tied to one site: 2.03 against 1.57 MW of "
              "flexibility per MW, and a break-even of US$0.089 against US$0.086 per kWh."),
           qa("E2", "Why the year 2020?", ["Likely"],
@@ -403,7 +410,9 @@ story += [P("E.  Case studies, data and sizing", "h2"),
              "map shows the best option at every size. The "
              "PV produces the data center's annual energy: 4.77 MWp per MW in Riyadh, 5.85 at NEOM for 90%. The flexible "
              "power and the battery are model outputs, the least that reaches the target: 2.03 MW or 13.2 MWh per MW in "
-             "Riyadh. Size enters only through the contract overhead and the national pool."),
+             "Riyadh. Size enters only through the contract fee and the national pool. To show the results at real sizes, "
+             "each case ends on an announced campus: HEXAGON, 480 MW, and Oxagon, 360 MW in its first phase and 1.5 GW in "
+             "full."),
           qa("E4", "At what size does EEF work, and why does it stop?", ["Likely"],
              "At 90%, EEF is the cheapest option from about 8 MW in Riyadh and 8.5 MW at NEOM; below that, the fixed "
              "contract fee of US$0.25 M a year falls on too little energy (it already beats the battery from 1.6 MW). The "
@@ -428,6 +437,20 @@ story += [P("E.  Case studies, data and sizing", "h2"),
           qa("E8", "How accurate is PVGIS-SARAH3?", ["Possible"],
              "It is a satellite-based, validated dataset widely used for planning. Any bias affects all four configurations "
              "alike, and the 5% PV margin and the ten-year check cover the year-to-year spread, which is larger."),
+          qa("E10", "You show HEXAGON and Oxagon. Do you have their data?", ["Very likely"],
+             "No, and I do not claim to. I use only what is announced publicly: the size, the site, the reliability tier and "
+             "the phases. The load is taken as constant, the same assumption as in the case studies, and the results are the "
+             "per-MW results of each site multiplied by the size, which is exact because the model is linear. So these "
+             "slides show what EEF would mean at the scale of real projects, not their actual designs. For HEXAGON at 90%: "
+             "974 MW of flexibility instead of 6.3 GWh of battery, US$104 M instead of US$186 M a year, and 3.6 MW on "
+             "summer evenings instead of 480 MW.",
+             push="HEXAGON is rated Tier IV. EEF never controls the data center, so it keeps its Tier IV supply; that is "
+                  "the point of putting the flexibility outside it."),
+          qa("E11", "Oxagon at 90% needs 8.8 GWp of PV. Is that realistic?", ["Likely"],
+             "It is what 90% hourly matching of a 1.5-GW constant load needs with PV alone at NEOM: 5.85 MWp per MW. It is "
+             "set by the hourly target, not by EEF: the battery option needs the same PV. Annual matching alone needs 7.0 "
+             "GWp. The campus is phased, so the first phase (360 MW) needs about 2.1 GWp and 564 MW of flexibility. Wind "
+             "would reduce the PV, and a PV–wind mix is a natural extension (E7)."),
           qa("E9", "At NEOM, EEF leaves more of the summer evening on the grid than the battery. Why?", ["Likely"],
              "At 90%, EEF leaves 5.9% of the summer-evening load (June–September, 18:00–02:00) on the grid and the battery "
              "4.8%; in Riyadh EEF leaves 0.7%. NEOM's design starts each energy-neutral day at 09:00, so the shifted energy "
@@ -455,7 +478,7 @@ story += [P("F.  Costs", "h2"),
              "ranking does not change."),
           qa("F4", "Reinforcement, carbon price and the contract fee are assumptions. Do they drive the result?",
              ["Very likely"],
-             "Against annual matching, yes, and I show where (slide 60). At the base values EEF is US$3.2/MWh cheaper; it "
+             "Against annual matching, yes, and I show where (slide 63). At the base values EEF is US$3.2/MWh cheaper; it "
              "stays cheaper while flexibility costs less than US$56/MWh, grid room is worth at least US$97/kW-yr, or carbon "
              "at least US$39/t; with no carbon value, grid room must be worth US$222/kW-yr. Against the battery, no: both "
              "reach the same matching and free almost the same evening load, so grid room and carbon nearly cancel, and EEF "
@@ -508,7 +531,14 @@ story += [P("G.  Grid and implementation", "h2"),
              "Yes, and the planning model does not capture that beyond the pool cap: it uses one price. As more data centers "
              "compete, the cheapest flexibility is used first and the price rises along a supply curve. RQ4 models several "
              "data centers sharing one pool, with 25–100% of it usable, and finds the best mix beyond saturation, including "
-             "storage and PV oversizing. A first estimate puts saturation at 0.9–19 GW of data centers.")]
+             "storage and PV oversizing. A first estimate puts saturation at 0.9–19 GW of data centers."),
+          qa("G6", "Two announced projects would use half of the flexibility pool. Doesn't that limit EEF?",
+             ["Likely"],
+             "It is exactly why RQ4 exists. HEXAGON needs 974 MW and the full Oxagon campus 2.35 GW, together 3.3 GW: "
+             "47% of the low estimate of the pool (7.1 GW) and 11% of the high one (29.9 GW). If only half of the low "
+             "estimate can be contracted, the two projects alone nearly use it up. So the binding question at national "
+             "scale is not cost but the pool and its usable share. RQ4 models data centers sharing one pool and the best mix "
+             "beyond it, EEF with storage, and the phasing helps: Oxagon's first phase needs only 564 MW.")]
 
 story += [P("H.  Proposed work, timeline and contributions", "h2"),
           qa("H1", "What is new in RQ2 compared with a standard MPC paper?", ["Likely"],
@@ -526,7 +556,7 @@ story += [P("H.  Proposed work, timeline and contributions", "h2"),
              "time is enough. The models and data pipeline are built, and RQ2 extends the existing program: RQ2 from January "
              "to May, RQ3 from April to July, RQ4 from June to August, and writing from July, with the defense in October. "
              "Each RQ has a core that goes into the dissertation and an extension that does not block the defense "
-             "(slide 72). "
+             "(slide 75). "
              "After graduation I plan journal versions, starting with an extended Paper 2 with the ten-year, NEOM and size "
              "analyses.",
              push="If the committee would like a submission before the defense, the extended Paper 2 is the first candidate, "
@@ -559,6 +589,8 @@ story += [P("8   What not to say", "h1")] + bullets([
     "storage; physical gain once midday emissions fall below 95% of the night's'.",
     "Do not say EEF is always cheaper than annual matching; say 'cheaper where grid room or hourly carbon is valued'.",
     "Do not say the New Jersey law creates a flexibility program; it makes data centers pay for grid capacity.",
+    "Do not say you modeled the real HEXAGON or Oxagon designs, or that SDAIA or DataVolt took part; say 'applied to "
+    "the announced sizes, with public specifications only'.",
     "Do not present US$0.05 per kWh as a known price; the result is the break-even.",
     "Do not describe the flexible-load pool as guaranteed; it is an estimate (7.1–29.9 GW).",
     "Do not describe the cases as '100-MW cases'; say 'per MW, from 0.1 MW to 6 GW'.",
@@ -567,7 +599,6 @@ story += [P("8   What not to say", "h1")] + bullets([
 
 story += [KeepTogether([P("9   Key numbers", "h1"),
           grid([["Quantity (90% target, per MW of data center unless stated)", "Riyadh", "NEOM"],
-                ["PV capacity factor (2020)", "20.96%", "21.37%"],
                 ["PV, MWp per MW", "4.77", "5.85 (4.68 × 1.25)"],
                 ["Annual matching alone", "40.4%", "41.5%"],
                 ["EEF ceiling with PV = annual use", "91.2%", "89.5%"],
@@ -585,11 +616,13 @@ story += [KeepTogether([P("9   Key numbers", "h1"),
                 ["Summer-evening load added per 100 MW: EEF / battery", "0.7 / 4.1 MW", "5.9 / 4.8 MW"],
                 ["No-forecast rule, ten years (gap to plan)", "83.7–87.3% (2.3–2.7 pts)", "87.0–88.3% (1.8–2.1 pts)"],
                 ["Size limits: fee US$0.1–1 M; 25–100% of 7.1 GW", "3.3–33 MW; 0.87–3.5 GW", "3.4–34 MW; 1.1–4.5 GW"],
+                ["Announced project", "HEXAGON, 480 MW", "Oxagon, 360 MW / 1.5 GW"],
+                ["Flexibility, or battery", "974 MW, or 6.3 GWh", "564 MW / 2.35 GW, or 4.4 / 18.3 GWh"],
+                ["Matching cost, EEF vs. battery (US$ M/yr)", "104 vs. 186", "75 vs. 129 / 313 vs. 539"],
+                ["Share of the 7.1-GW pool", "14%", "8% / 33% (both projects: 47%)"],
                 ["EEF is the best option (target)", "85–99.5%", "85–99.5%"],
                 ["EEF is the cheapest (size, low pool 7.1 GW)", "≈ 8 MW to ≈ 3.5 GW", "≈ 8.5 MW to ≈ 4.5 GW"],
-                ["Ten weather years", "90% in 9 of 10 years*", "89.0–90.2% every year"],
-                ["Shifting: 8 h = 12 h; 4 h needs", "1.7 × the power", "—"],
-                ["Efficiency 0.85: ceiling", "89.3%", "—"]],
+                ["Ten weather years", "90% in 9 of 10 years*", "89.0–90.2% every year"]],
                [3.2, 1.85, 1.85]),
           Spacer(1, 4),
           P("* With the PV sized on the ten-year mean + 5% (contract 1.83–2.41 MW per MW). Saudi grid: peak 77.1 GW (2025), "
