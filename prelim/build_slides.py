@@ -5,7 +5,7 @@
     soffice --headless --convert-to pdf --outdir prelim prelim/EEF_prelim_Nasser.pptx
 
 Template: prelim/template/tamu_template.pptx (the Texas A&M slide masters used in Prof. Ehsani's group, with no slides).
-Order as in prelim talks in Prof. Ehsani's group: introduction, outline, statement of the problem (background, prior
+Order as in prelim talks in Prof. Ehsani's group: abstract, outline, statement of the problem (background, prior
 state of the art and its limitations, the gap, research questions), the new concept, what has been done so far, what
 remains to be done, conclusion. Style as in the group: short topic titles, spoken first-person text ("This work is
 about...", "So, we want..."), each prior method with its limitations, a "Challenge" slide before the new concept,
@@ -355,16 +355,24 @@ text(s, 0.75, 5.85, 8.0, 1.3,
       "Department of Electrical and Computer Engineering (ECEN)", "PhD Preliminary Examination  ·  Spring 2027"],
      size=13, color=ON_MAROON, space=1)
 
-# ================================================================== Introduction
-s = new_slide("Introduction")
-text(s, 0.9, 1.75, 11.6, 4.8,
-     ["This work is about a new way to give AI data centers clean energy in every hour: by contracting the flexibility "
-      "of other loads on the grid",
-      "In this presentation, I will state the problem, review the prior state of the art, present External Energy "
-      "Flexibility (EEF), and compare it with grid supply, annual matching and batteries",
-      "Two case studies in Saudi Arabia: Riyadh and NEOM",
-      "I will close with what remains to be done before the final defense in October 2027"],
-     size=24, color=DARK, bullets=True, space=20)
+# ================================================================== Abstract
+s = new_slide("Abstract")
+abstract = [("Problem", "AI data centers are large, constant loads. Annual matching leaves their nights on fossil power, "
+                        "and batteries are costly."),
+            ("Idea", "External Energy Flexibility (EEF): PV sold to the grid, and contracted flexible loads that absorb it "
+                     "at noon and step back by the data-center load at night."),
+            ("Results", "In Riyadh and NEOM: 90% hourly matching with 2.03 MW of flexibility per MW of data center (1.57 at "
+                        "NEOM) instead of 13.2 MWh of battery; cheaper than storage below about US$0.09 per kWh shifted, "
+                        "from about 8 MW to 3.5–4.5 GW."),
+            ("Remaining", "RQ2–RQ4: control under uncertainty, contracts and accounting, and limits at national scale. "
+                          "Final defense in October 2027.")]
+ys = [1.6, 2.75, 3.9, 5.35]
+for k, (a_, b_) in enumerate(abstract):
+    text(s, 0.9, ys[k], 2.2, 0.6, [a_], size=21, color=MAROON)
+    s.shapes[-1].text_frame.paragraphs[0].runs[0].font.bold = True
+    text(s, 3.1, ys[k] + 0.02, 9.6, 1.3, [b_], size=19.5, color=DARK)
+    if k < len(abstract) - 1:
+        hline(s, 0.9, 12.7, ys[k + 1] - 0.15)
 
 # ================================================================== Outline: one row per section
 s = new_slide("Outline of the Presentation")
