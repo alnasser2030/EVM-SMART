@@ -275,23 +275,29 @@ map_n = size_map("neom", "n22c_size_map.png")
 print("EEF cheapest from / low pool used up at (MW), flexibility per MW:", [round(v, 2) for v in size_r], [round(v, 2) for v in size_n])
 
 # ---------------------------------------------------------------- summer-evening load added to the grid
+def evening_fig(vals, out):
+    """vals: {config: [MW at 1.5 GW, MW at 6 GW]} for 'GRID', 'RE+BESS', 'EEF' (90% target, Jun-Sep 19:00-23:00)."""
+    fig, ax = plt.subplots(figsize=(7.6, 4.8), constrained_layout=True)
+    w = 0.26
+    for i, (k, c, lab) in enumerate((("GRID", DARK, "Grid only"), ("RE+BESS", BATT, "PV + battery"), ("EEF", MAROON, "EEF"))):
+        pos = np.arange(2) + (i - 1) * w
+        ax.bar(pos, vals[k], width=w * 0.92, color=c, label=lab)
+        for p_, v in zip(pos, vals[k]):
+            ax.text(p_, v + 90, f"{v:,.0f}", ha="center", fontsize=13.5, color=DARK)
+    ax.text(0 - w, 1500 + 520, "1.9% of\npeak", ha="center", fontsize=12.5, color=GRAY)
+    ax.text(1 - w, 6000 - 1150, "7.8% of\npeak", ha="center", fontsize=12.5, color="white")
+    ax.set_xticks([0, 1]); ax.set_xticklabels(["1.5 GW (2030 national target)", "6 GW"])
+    ax.set_ylim(0, 6700); ax.set_ylabel("Load added, summer evenings (MW)")
+    ax.legend(loc="upper left")
+    save(fig, out)
+
+
 g = {float(r["dc_MW"]): r for r in read("grid_context_dc.csv")}
-sizes = [1500.0, 6000.0]
-fig, ax = plt.subplots(figsize=(7.6, 4.8), constrained_layout=True)
-w = 0.26
-for i, (k, c, lab) in enumerate((("evening_GRID_MW", DARK, "Grid only"), ("evening_RE+BESS_MW", BATT, "PV + battery"),
-                                 ("evening_EEF_MW", MAROON, "EEF"))):
-    vals = [float(g[s][k]) for s in sizes]
-    pos = np.arange(2) + (i - 1) * w
-    ax.bar(pos, vals, width=w * 0.92, color=c, label=lab)
-    for p_, v in zip(pos, vals):
-        ax.text(p_, v + 90, f"{v:,.0f}", ha="center", fontsize=13.5, color=DARK)
-ax.text(0 - w, 1500 + 520, "1.9% of\npeak", ha="center", fontsize=12.5, color=GRAY)
-ax.text(1 - w, 6000 - 1150, "7.8% of\npeak", ha="center", fontsize=12.5, color="white")
-ax.set_xticks([0, 1]); ax.set_xticklabels(["1.5 GW (2030 national target)", "6 GW"])
-ax.set_ylim(0, 6700); ax.set_ylabel("Load added, 19:00–23:00 in summer (MW)")
-ax.legend(loc="upper left")
-save(fig, "f23_evening.png")
+evening_fig({k: [float(g[s_][f"evening_{k}_MW"]) for s_ in (1500.0, 6000.0)] for k in ("GRID", "RE+BESS", "EEF")},
+            "f23_evening.png")
+gn = {float(r["dc_MW"]): r for r in read("scenarios_size_neom.csv") if r["flex_pool"] == "unlimited"}
+evening_fig({k: [float(gn[s_][f"evening_grid_load_{k}_MW"]) for s_ in (1500.0, 6000.0)] for k in ("GRID", "RE+BESS", "EEF")},
+            "n23_evening.png")
 
 # ---------------------------------------------------------------- ten weather years (Riyadh)
 wa = [r for r in read("weather_years.csv") if r["site"] == "riyadh"]

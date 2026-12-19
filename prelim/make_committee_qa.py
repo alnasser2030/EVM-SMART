@@ -113,7 +113,7 @@ story = []
 # ================================================================== cover and verdict
 story += [P("Preliminary Examination: Mock Committee Review", "title"),
           P("External Energy Flexibility: A Smart-Grid Supply Framework for Inflexible AI Data Centers", "sub"),
-          P("Reviewed as the committee would: the 72-slide prelim deck, Paper 1 and Paper 2 (IEEE TPEC 2027, under review), "
+          P("Reviewed as the committee would: the 73-slide prelim deck, Paper 1 and Paper 2 (IEEE TPEC 2027, under review), "
             "the ten-weather-year check, the NEOM case and the size sweep with the national flexible-load pool. "
             "December 2026.", "meta")]
 
@@ -144,7 +144,7 @@ story += [P("2   Evaluation by criterion", "h1"),
                  "is a risk."],
                 ["Timeline", "Feasible", "No journal requirement before graduation: RQ2–RQ4 go into the dissertation "
                  "(January–August, writing from July); journal versions after graduation."],
-                ["Presentation", "Good", "Clear sections, titles and one idea per slide. 72 slides is long: pace it."]],
+                ["Presentation", "Good", "Clear sections, titles and one idea per slide. 73 slides is long: pace it."]],
                [1.55, 0.85, 4.5],
                hl=[(5, 1, TINT), (6, 1, TINT)])]
 
@@ -180,7 +180,7 @@ story += [P("4   Weaknesses and risks, ranked", "h1"),
                  "reliability (D1, G1)."],
                 ["6", "Scope: three new research questions before October 2027.", "No journal is required, so the "
                  "time is enough; keep RQ4 focused and plan journal versions after graduation (H3)."],
-                ["7", "Length: 72 slides.", "If the slot is 45–60 minutes, rehearse to about 50 minutes; move quickly "
+                ["7", "Length: 73 slides.", "If the slot is 45–60 minutes, rehearse to about 50 minutes; move quickly "
                  "through dividers and NEOM slides that repeat Riyadh."],
                 ["8", "No slide states what RQ1 answered, and no 'discussion against prior work' slide.",
                  "Committees often ask 'so what did you answer?'. Prepare a spoken answer (H5) or add one slide."]],
@@ -385,15 +385,24 @@ story += [P("E.  Case studies, data and sizing", "h2"),
           qa("E6", "Why does NEOM need less flexibility per MW than Riyadh?", ["Possible"],
              "Because NEOM's 90% design has a 25% larger PV plant, which covers more of the day directly and leaves less to "
              "shift. With PV equal to annual use, NEOM cannot reach 90% at all (ceiling 89.5%).",
-             push="At NEOM the battery adds 4.4 MW to the summer evening and EEF 5.5 MW per 100 MW; both are small next "
-                  "to 100 MW on grid supply."),
+             push="At NEOM, in the evening hours (19:00–23:00, all year), the battery adds 4.4 MW and EEF 5.5 MW per "
+                  "100 MW; both are small next to 100 MW on grid supply."),
           qa("E7", "Why PV only? NEOM has good wind.", ["Possible"],
              "PV is the cheapest resource in Saudi Arabia and the hardest case, because it gives nothing at night. Wind "
              "would cover part of the night and cut the flexibility needed; EEF works with any variable source. A PV–wind "
              "mix is a natural extension of the decision maps in RQ3."),
           qa("E8", "How accurate is PVGIS-SARAH3?", ["Possible"],
              "It is a satellite-based, validated dataset widely used for planning. Any bias affects all four configurations "
-             "alike, and the 5% PV margin and the ten-year check cover the year-to-year spread, which is larger.")]
+             "alike, and the 5% PV margin and the ten-year check cover the year-to-year spread, which is larger."),
+          qa("E9", "At NEOM, EEF leaves more of the summer evening on the grid than the battery. Why?", ["Likely"],
+             "At 90%, EEF leaves 5.9% of the summer-evening load (June–September, 18:00–02:00) on the grid and the battery "
+             "4.8%; in Riyadh EEF leaves 0.7%. NEOM's design starts each energy-neutral day at 09:00, so the shifted energy "
+             "must cover the whole night, and the planning LP fixes only the yearly total: it does not care which night "
+             "hours stay on the grid. Keeping the same contract (1.57 MW per MW) and the same 90%, an evening-first "
+             "dispatch frees 100% of the summer evening (check_evening_first.py). So the gap is a dispatch choice, not a "
+             "physical limit, and dispatch priority is part of RQ2.",
+             push="For a 6-GW campus that is 355 MW under EEF and 291 MW with a battery, against 6,000 MW on grid supply "
+                  "alone (7.8% of the 2025 peak).")]
 
 story += [P("F.  Costs", "h2"),
           qa("F1", "Where does US$0.05 per kWh shifted come from?", ["Hard", "Very likely"],

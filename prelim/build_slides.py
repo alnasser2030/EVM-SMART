@@ -858,7 +858,8 @@ text(s, 8.65, 1.75, 4.1, 4.5,
       [("45 MW", {"bold": True, "size": 30, "color": MAROON})],
       [("under EEF, leaving the margin to other growth", {"color": MID})]],
      size=17, color=DARK, space=10)
-source(s, "Load added 19:00–23:00, June–September, at 90%. Per-MW results scaled to each size; 2025 peak 77.1 GW.")
+source(s, "Mean load added on summer evenings (June–September, 18:00–02:00), at 90%. Per-MW results scaled to each size; "
+          "2025 peak 77.1 GW.")
 
 fig_slide("Riyadh: Ten Weather Years", "f24_weather_years.png", 7.4,
           ["90% in 9 of 10 years,", "with the PV sized on the", "ten-year mean + 5%"],
@@ -939,6 +940,18 @@ fig_slide("NEOM: Best Option at Every Target and Size", "n22c_size_map.png", 7.8
           "NEOM–Oxagon, 2020 weather; the model was solved at 14 targets (42–99.5%) and at every size from 0.1 MW to 6 GW, "
           "with the same cost rule.", co_size=17, co_h=1.4)
 
+s = new_slide("NEOM: The Summer Evening Peak", 3)
+picture(s, "n23_evening.png", 0.55, 1.45, w=7.6)
+text(s, 8.65, 1.75, 4.1, 4.5,
+     [[("6,000 MW", {"bold": True, "size": 30, "color": MAROON})],
+      [("added at the summer-evening peak by a 6-GW campus on grid supply alone: 7.8% of the 2025 peak", {"color": MID})],
+      [("355 MW", {"bold": True, "size": 30, "color": MAROON})],
+      [("under EEF, close to the battery (291 MW); dispatched evening-first, the same contract frees the whole evening",
+        {"color": MID})]],
+     size=17, color=DARK, space=10)
+source(s, "NEOM–Oxagon, 90%, PV × 1.25. Mean load added on summer evenings (June–September, 18:00–02:00); 2025 peak "
+          "77.1 GW. Evening-first: same contract and target (check_evening_first.py).")
+
 fig_slide("NEOM: Ten Weather Years", "n24_weather_years.png", 7.4,
           ["89.0–90.2% in every year,", "with the same contract"],
           ["The PV and the contract (1.57 MW per MW) are sized on 2020, then kept unchanged for 2014–2023",
@@ -954,15 +967,15 @@ rows = [["At 90%, per MW of data center", "Riyadh", "NEOM"],
         ["Flexibility", "2.03 MW", "1.57 MW"],
         ["Battery (the alternative)", "13.2 MWh", "12.2 MWh"],
         ["EEF cost as a share of the battery's", "56%", "58%"],
-        ["Evening load added: EEF vs. battery", "5% vs. 6%", "5.5% vs. 4.4%"],
+        ["Summer-evening load added: EEF vs. battery", "0.7% vs. 4.6%", "5.9% vs. 4.8%"],
         ["Break-even price of flexibility", "US$0.089/kWh", "US$0.086/kWh"],
         ["EEF is the cheapest, by size", "≈ 8 MW to ≈ 3.5 GW", "≈ 8.5 MW to ≈ 4.5 GW"],
         ["Ten weather years", "90% in 9 of 10 years*", "89.0–90.2% every year"]]
 table(s, 1.15, 1.45, [4.6, 3.3, 3.3], rows, size=16, row_h=0.43, bold_col0=True,
       align_cols=[PP_ALIGN.LEFT, PP_ALIGN.CENTER, PP_ALIGN.CENTER])
 callout(s, 1.6, 5.9, 10.1, 0.6, ["The same conclusion at both sites, from about 8 MW to 3.5–4.5 GW"], size=17)
-source(s, "Evening load: share of the data-center load added 19:00–23:00. * PV sized on the ten-year mean + 5%. "
-          "Size range with today's flexible-load pool (7.1 GW).")
+source(s, "Summer evening: June–September, 18:00–02:00 (0% at both sites if EEF is dispatched evening-first). "
+          "* PV sized on the ten-year mean + 5%. Size range with today's pool (7.1 GW).")
 
 paper_slide(2, "External Energy Flexibility",
             "External Energy Flexibility: Reliable, Low-Cost and 24/7 Carbon-Free Power for AI Data Centers in Saudi Arabia",
